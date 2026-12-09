@@ -1,0 +1,25 @@
+package fr.ece.project_management_service.wbs.dtos.request;
+
+import fr.ece.project_management_service.enums.WorkItemType;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.Size;
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.UUID;
+
+/**
+ * Création d'un élément WBS (PMS-WBS-001/002). Le projet est fourni par le chemin d'API ; l'acteur
+ * est l'acteur authentifié (jamais fourni par le client).
+ */
+public record WorkItemCreateRequest(
+    UUID parentId,
+    @NotNull(message = "Le type d'élément WBS est obligatoire.") WorkItemType type,
+    @NotBlank(message = "Le nom est obligatoire.")
+        @Size(max = 200, message = "Le nom est trop long.")
+        String name,
+    @Size(max = 10000, message = "La description est trop longue.") String description,
+    @PositiveOrZero(message = "La durée ne peut pas être négative.") BigDecimal duration,
+    Instant plannedStart,
+    Instant plannedEnd) {}
