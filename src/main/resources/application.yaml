@@ -1,3 +1,96 @@
 spring:
   application:
-    name: demo
+    name: project_management_service
+  profiles:
+    default: local
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+  jackson:
+    default-property-inclusion: non_null
+  servlet:
+    multipart:
+      max-file-size: 1MB
+      max-request-size: 2MB
+  web:
+    error:
+      include-message: never
+      include-stacktrace: never
+
+server:
+  port: 8080
+  tomcat:
+    max-http-form-post-size: 2MB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+  health:
+    db:
+      enabled: true
+
+app:
+  api:
+    version: v1
+  correlation-id:
+    header: X-Correlation-Id
+  payload:
+    max-size-bytes: 1048576
+  security:
+    jwt:
+      issuer: ${JWT_ISSUER:https://keycloak.local/realms/aspen}
+      audience: ${JWT_AUDIENCE:aspen-api}
+      jwk-set-uri: ${JWT_JWK_SET_URI:https://keycloak.local/realms/aspen/protocol/openid-connect/certs}
+    # TLS exigé hors local (SEC-012) : activé en profil prod.
+    require-https: ${SECURITY_REQUIRE_HTTPS:false}
+    hsts-max-age-seconds: 31536000
+    cors:
+      # Aucune origine autorisée par défaut (SEC-004). Renseigner une liste explicite non joker via
+      # APP_SECURITY_CORS_ALLOWED_ORIGINS (ex. "https://app.example.com").
+      allow-credentials: ${CORS_ALLOW_CREDENTIALS:false}
+  integration:
+    security:
+      mode: ${SECURITY_CLIENT_MODE:stub}
+      base-url: ${SECURITY_BASE_URL:}
+      decision-path: /api/v1/decisions
+      stub-decision: ${SECURITY_STUB_DECISION:DENY}
+    identity:
+      mode: ${IDENTITY_CLIENT_MODE:stub}
+      base-url: ${IDENTITY_BASE_URL:}
+      profile-path: "/api/v1/users/{userId}"
+      stub-status: ${IDENTITY_STUB_STATUS:INACTIVE}
+    client-credentials:
+      token-uri: ${PMS_TOKEN_URI:}
+      client-id: ${PMS_CLIENT_ID:}
+      client-secret: ${PMS_CLIENT_SECRET:}
+      scopes: security.decide,identity.read
+    resilience:
+      max-attempts: 3
+      wait-duration: 200ms
+      failure-rate-threshold: 50
+      sliding-window-size: 10
+      open-state-duration: 10s
+      connect-timeout: 1s
+      read-timeout: 2s
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html

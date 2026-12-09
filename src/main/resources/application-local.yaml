@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/project_manage_db
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:}
+  jpa:
+    show-sql: true
+
+logging:
+  level:
+    root: INFO
+    fr.ece.project_management_service: DEBUG

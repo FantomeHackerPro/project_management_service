@@ -1,0 +1,75 @@
+package fr.ece.project_management_service.wbs.services;
+
+import fr.ece.project_management_service.common.exception.ResourceNotFoundException;
+import fr.ece.project_management_service.configs.security.CurrentActor;
+import fr.ece.project_management_service.projet.services.ProjectService;
+import fr.ece.project_management_service.wbs.entities.Milestone;
+import fr.ece.project_management_service.wbs.entities.WorkItem;
+import fr.ece.project_management_service.wbs.repository.MilestoneRepository;
+import fr.ece.project_management_service.wbs.repository.WorkItemRepository;
+import java.util.UUID;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.stereotype.Component;
+
+/**
+ * Garde d'autorisation locale du module {@code wbs} (SEC-016/017, CON-003).
+ *
+ * <p>Le périmètre projet est vérifié <strong>exclusivement</strong> via le contrat inter-modules
+ * {@link ProjectService} ({@code isAccessible}), jamais par accès aux repositories du module {@code
+ * projet} (ARC-012). L'existence d'un élément WBS ou jalon est cloisonnée au projet : un
+ * identifiant d'un autre projet est traité comme <strong>introuvable</strong> (404) afin de ne rien
+ * révéler (anti-IDOR).
+ *
+ * <p><strong>OQ-001</strong> : la matrice exacte des droits sur le WBS est un point ouvert. Le
+ * défaut retenu est « tout acteur ayant accès au projet (créateur ou membre actif) », derrière le
+ * contrat {@link ProjectService} — remplaçable par une décision du Security Service.
+ */
+@Component
+public class WorkItemAuthorization {
+
+  private final ProjectService projectService;
+  private final CurrentActor currentActor;
+  private final WorkItemRepository workItemRepository;
+  private final MilestoneRepository milestoneRepository;
+
+  public WorkItemAuthorization(
+      ProjectService projectService,
+      CurrentActor currentActor,
+      WorkItemRepository workItemRepository,
+      MilestoneRepository milestoneRepository) {
+    this.projectService = projectService;
+    this.currentActor = currentActor;
+    this.workItemRepository = workItemRepository;
+    this.milestoneRepository = milestoneRepository;
+  }
+
+  /** Identifiant de l'acteur authentifié (claim {@code sub}). */
+  public String actorId() {
+    return currentActor.userId();
+  }
+
+  /**
+   * Exige que l'acteur ait accès au projet (créateur ou membre actif) — sinon 403 (fail closed).
+   */
+  public void requireProjectAccess(UUID projectId) {
+    if (!projectService.isAccessible(projectId, actorId())) {
+      throw new AccessDeniedException("Accès refusé à ce projet.");
+    }
+  }
+
+  /** Charge un élément WBS non supprimé du projet donné, ou lève 404 (cloisonnement projet). */
+  public WorkItem requireWorkItem(UUID projectId, UUID workItemId) {
+    return workItemRepository
+        .findByIdAndDeletedAtIsNull(workItemId)
+        .filter(item -> item.getProjectId().equals(projectId))
+        .orElseThrow(() -> new ResourceNotFoundException("Élément WBS introuvable."));
+  }
+
+  /** Charge un jalon non supprimé du projet donné, ou lève 404 (cloisonnement projet). */
+  public Milestone requireMilestone(UUID projectId, UUID milestoneId) {
+    return milestoneRepository
+        .findByIdAndDeletedAtIsNull(milestoneId)
+        .filter(milestone -> milestone.getProjectId().equals(projectId))
+        .orElseThrow(() -> new ResourceNotFoundException("Jalon introuvable."));
+  }
+}

@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    show-sql: false
+
+# TLS terminé en amont (ingress/LB) : le protocole réel est lu dans X-Forwarded-Proto (SEC-012).
+server:
+  forward-headers-strategy: framework
+
+app:
+  security:
+    # HTTPS exigé hors local (SEC-012) : toute requête non sécurisée est redirigée.
+    require-https: true
+
+logging:
+  level:
+    root: INFO
+    fr.ece.project_management_service: INFO
+
+management:
+  endpoint:
+    health:
+      show-details: never
