@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Configuration Logback du PMS (BP-036 / SEC-014).
+
+  Format uniforme : horodatage, niveau, identifiant de corrélation (MDC, posé par
+  CorrelationIdFilter ; « - » si absent), thread, logger, message.
+  Masquage des secrets : le mot-clé %maskedMsg applique MaskingConverter, qui remplace tout jeton
+  Bearer, JWT ou champ sensible (client_secret, password, token…) par « *** » avant écriture.
+  Les niveaux par profil restent pilotés par les propriétés logging.level.* des application-*.yaml.
+-->
+<configuration>
+  <conversionRule
+      conversionWord="maskedMsg"
+      converterClass="fr.ece.project_management_service.configs.logging.MaskingConverter"/>
+
+  <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+
+  <property name="CONSOLE_LOG_PATTERN"
+      value="%clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint} %clr(%5p) %clr([%X{correlationId:-}]){magenta} %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %maskedMsg%n%wEx"/>
+
+  <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+
+  <root level="INFO">
+    <appender-ref ref="CONSOLE"/>
+  </root>
+</configuration>
