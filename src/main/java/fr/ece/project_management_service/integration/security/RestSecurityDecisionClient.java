@@ -1,5 +1,6 @@
 package fr.ece.project_management_service.integration.security;
 
+import fr.ece.project_management_service.configs.logging.CorrelationId;
 import fr.ece.project_management_service.integration.auth.ServiceTokenProvider;
 import fr.ece.project_management_service.integration.resilience.ResilienceExecutor;
 import org.slf4j.Logger;
@@ -16,6 +17,9 @@ import org.springframework.web.client.RestClient;
  * illisible) ou décision non reconnue produit {@link SecurityDecision#DENY} (SEC-019 / KCB-014).
  * Aucun secret ou jeton n'est journalisé (PMS §15).
  *
+ * <p>L'identifiant de corrélation de la requête courante est propagé à l'appel sortant (BP-036 /
+ * KC-PM-011).
+ *
  * <p>Le contrat REST/JSON reste provisoire (CON-008 / OQ-002) : chemin et corps sont paramétrés.
  */
 public class RestSecurityDecisionClient implements SecurityDecisionClient {
@@ -25,16 +29,19 @@ public class RestSecurityDecisionClient implements SecurityDecisionClient {
   private final RestClient restClient;
   private final ServiceTokenProvider tokenProvider;
   private final String decisionPath;
+  private final String correlationIdHeader;
   private final ResilienceExecutor resilience;
 
   public RestSecurityDecisionClient(
       RestClient restClient,
       ServiceTokenProvider tokenProvider,
       String decisionPath,
+      String correlationIdHeader,
       ResilienceExecutor resilience) {
     this.restClient = restClient;
     this.tokenProvider = tokenProvider;
     this.decisionPath = decisionPath;
+    this.correlationIdHeader = correlationIdHeader;
     this.resilience = resilience;
   }
 
@@ -48,6 +55,7 @@ public class RestSecurityDecisionClient implements SecurityDecisionClient {
                       .post()
                       .uri(decisionPath)
                       .header(HttpHeaders.AUTHORIZATION, "Bearer " + tokenProvider.bearerToken())
+                      .header(correlationIdHeader, CorrelationId.current())
                       .contentType(MediaType.APPLICATION_JSON)
                       .body(request)
                       .retrieve()

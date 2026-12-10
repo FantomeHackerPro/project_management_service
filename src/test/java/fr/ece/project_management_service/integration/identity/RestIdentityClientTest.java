@@ -7,11 +7,13 @@ import static org.springframework.test.web.client.match.MockRestRequestMatchers.
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withServerError;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
 
+import fr.ece.project_management_service.configs.logging.CorrelationId;
 import fr.ece.project_management_service.integration.config.IntegrationProperties;
 import fr.ece.project_management_service.integration.resilience.ResilienceExecutor;
 import java.time.Duration;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.slf4j.MDC;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
@@ -25,6 +27,7 @@ class RestIdentityClientTest {
 
   private static final String PROFILE_PATH = "https://identity.local/api/v1/users/{userId}";
   private static final String USER_URL = "https://identity.local/api/v1/users/u-1";
+  private static final String CORRELATION_HEADER = "X-Correlation-Id";
 
   private RestClient.Builder builder;
   private MockRestServiceServer server;
@@ -48,7 +51,8 @@ class RestIdentityClientTest {
   }
 
   private RestIdentityClient client() {
-    return new RestIdentityClient(builder.build(), () -> "service-token", PROFILE_PATH, resilience);
+    return new RestIdentityClient(
+        builder.build(), () -> "service-token", PROFILE_PATH, CORRELATION_HEADER, resilience);
   }
 
   @Test
@@ -83,6 +87,24 @@ class RestIdentityClientTest {
     assertThat(profile.userId()).isEqualTo("u-1");
     assertThat(profile.userIdentityId()).isNull();
     assertThat(profile.status()).isEqualTo(AspenAccountStatus.ACTIVE);
+  }
+
+  @Test
+  void propagatesCorrelationIdHeader() {
+    MDC.put(CorrelationId.MDC_KEY, "corr-abc-123");
+    try {
+      server
+          .expect(requestTo(USER_URL))
+          .andExpect(header(CORRELATION_HEADER, "corr-abc-123"))
+          .andRespond(
+              withSuccess(
+                  "{\"userId\":\"u-1\",\"status\":\"ACTIVE\"}", MediaType.APPLICATION_JSON));
+
+      assertThat(client().resolve("u-1").status()).isEqualTo(AspenAccountStatus.ACTIVE);
+      server.verify();
+    } finally {
+      MDC.remove(CorrelationId.MDC_KEY);
+    }
   }
 
   @Test

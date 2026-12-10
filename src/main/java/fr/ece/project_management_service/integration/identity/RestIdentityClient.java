@@ -1,5 +1,6 @@
 package fr.ece.project_management_service.integration.identity;
 
+import fr.ece.project_management_service.configs.logging.CorrelationId;
 import fr.ece.project_management_service.integration.auth.ServiceTokenProvider;
 import fr.ece.project_management_service.integration.resilience.ResilienceExecutor;
 import org.slf4j.Logger;
@@ -15,6 +16,9 @@ import org.springframework.web.client.RestClient;
  * {@link AspenAccountStatus#UNKNOWN} (refus des opérations protégées). Aucun jeton n'est
  * journalisé.
  *
+ * <p>L'identifiant de corrélation de la requête courante est propagé à l'appel sortant (BP-036 /
+ * KC-PM-011).
+ *
  * <p>Le contrat REST/JSON reste provisoire (CON-008 / OQ-002) : chemin paramétré par {@code
  * app.integration.identity.profile-path}.
  */
@@ -25,16 +29,19 @@ public class RestIdentityClient implements IdentityClient {
   private final RestClient restClient;
   private final ServiceTokenProvider tokenProvider;
   private final String profilePath;
+  private final String correlationIdHeader;
   private final ResilienceExecutor resilience;
 
   public RestIdentityClient(
       RestClient restClient,
       ServiceTokenProvider tokenProvider,
       String profilePath,
+      String correlationIdHeader,
       ResilienceExecutor resilience) {
     this.restClient = restClient;
     this.tokenProvider = tokenProvider;
     this.profilePath = profilePath;
+    this.correlationIdHeader = correlationIdHeader;
     this.resilience = resilience;
   }
 
@@ -48,6 +55,7 @@ public class RestIdentityClient implements IdentityClient {
                       .get()
                       .uri(profilePath, userId)
                       .header(HttpHeaders.AUTHORIZATION, "Bearer " + tokenProvider.bearerToken())
+                      .header(correlationIdHeader, CorrelationId.current())
                       .retrieve()
                       .body(IdentityProfile.class));
       if (profile == null || profile.userId() == null) {

@@ -7,12 +7,14 @@ import static org.springframework.test.web.client.match.MockRestRequestMatchers.
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withServerError;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
 
+import fr.ece.project_management_service.configs.logging.CorrelationId;
 import fr.ece.project_management_service.integration.config.IntegrationProperties;
 import fr.ece.project_management_service.integration.resilience.ResilienceExecutor;
 import java.time.Duration;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.slf4j.MDC;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
@@ -23,6 +25,7 @@ import org.springframework.web.client.RestClient;
 class RestSecurityDecisionClientTest {
 
   private static final String DECISION_URL = "https://security.local/api/v1/decisions";
+  private static final String CORRELATION_HEADER = "X-Correlation-Id";
 
   private static final SecurityDecisionRequest REQUEST =
       new SecurityDecisionRequest(
@@ -51,7 +54,7 @@ class RestSecurityDecisionClientTest {
 
   private RestSecurityDecisionClient client() {
     return new RestSecurityDecisionClient(
-        builder.build(), () -> "service-token", DECISION_URL, resilience);
+        builder.build(), () -> "service-token", DECISION_URL, CORRELATION_HEADER, resilience);
   }
 
   @Test
@@ -64,6 +67,22 @@ class RestSecurityDecisionClientTest {
 
     assertThat(client().decide(REQUEST)).isEqualTo(SecurityDecision.ALLOW);
     server.verify();
+  }
+
+  @Test
+  void propagatesCorrelationIdHeader() {
+    MDC.put(CorrelationId.MDC_KEY, "corr-abc-123");
+    try {
+      server
+          .expect(requestTo(DECISION_URL))
+          .andExpect(header(CORRELATION_HEADER, "corr-abc-123"))
+          .andRespond(withSuccess("{\"decision\":\"ALLOW\"}", MediaType.APPLICATION_JSON));
+
+      assertThat(client().decide(REQUEST)).isEqualTo(SecurityDecision.ALLOW);
+      server.verify();
+    } finally {
+      MDC.remove(CorrelationId.MDC_KEY);
+    }
   }
 
   @Test

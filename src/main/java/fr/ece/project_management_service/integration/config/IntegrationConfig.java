@@ -1,5 +1,6 @@
 package fr.ece.project_management_service.integration.config;
 
+import fr.ece.project_management_service.configs.properties.AppProperties;
 import fr.ece.project_management_service.integration.auth.ClientCredentialsTokenProvider;
 import fr.ece.project_management_service.integration.auth.ServiceTokenProvider;
 import fr.ece.project_management_service.integration.identity.AspenAccountStatus;
@@ -28,7 +29,7 @@ import org.springframework.web.client.RestClient;
  * implémentations REST + Client Credentials + Resilience4j sont instanciées.
  */
 @Configuration
-@EnableConfigurationProperties(IntegrationProperties.class)
+@EnableConfigurationProperties({IntegrationProperties.class, AppProperties.class})
 public class IntegrationConfig {
 
   @Bean
@@ -48,11 +49,12 @@ public class IntegrationConfig {
       name = "mode",
       havingValue = IntegrationProperties.MODE_REST)
   SecurityDecisionClient restSecurityDecisionClient(
-      ServiceTokenProvider tokenProvider, IntegrationProperties properties) {
+      ServiceTokenProvider tokenProvider, IntegrationProperties properties, AppProperties app) {
     return new RestSecurityDecisionClient(
         client(properties.security().baseUrl(), properties.resilience()),
         tokenProvider,
         properties.security().decisionPath(),
+        app.correlationId().header(),
         ResilienceExecutor.from("securityDecision", properties.resilience()));
   }
 
@@ -72,11 +74,12 @@ public class IntegrationConfig {
       name = "mode",
       havingValue = IntegrationProperties.MODE_REST)
   IdentityClient restIdentityClient(
-      ServiceTokenProvider tokenProvider, IntegrationProperties properties) {
+      ServiceTokenProvider tokenProvider, IntegrationProperties properties, AppProperties app) {
     return new RestIdentityClient(
         client(properties.identity().baseUrl(), properties.resilience()),
         tokenProvider,
         properties.identity().profilePath(),
+        app.correlationId().header(),
         ResilienceExecutor.from("identityLookup", properties.resilience()));
   }
 

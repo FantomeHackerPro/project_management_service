@@ -94,7 +94,9 @@ Le format de log est défini une seule fois, dans
 ```
 
 - **Identifiant de corrélation** : `%X{correlationId:-}` (MDC posé par `CorrelationIdFilter` ; `-` si
-  absent) — traçabilité KC-PM-011.
+  absent) — traçabilité KC-PM-011. Le même identifiant est **propagé aux appels sortants** vers
+  Identity et Security via l'en-tête configuré par `app.correlation-id.header` (défaut
+  `X-Correlation-Id`), afin de corréler bout en bout la chaîne d'autorisation.
 - **Masquage des secrets** : le mot-clé `%maskedMsg` applique
   [MaskingConverter.java](file:///c:/Users/LENOVO%20T14S/Desktop/project-management-service/src/main/java/fr/ece/project_management_service/configs/logging/MaskingConverter.java),
   qui remplace par `***` tout jeton précédé de `Bearer`, tout JWT compact (`eyJ…`) et toute
