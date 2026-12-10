@@ -30,6 +30,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class BudgetVarianceServiceProvider implements BudgetVarianceService {
 
+  private static final String RESOURCE_TYPE = "FINANCE_VARIANCE";
+  private static final String ACTION = "finance.variance.read";
+
   private final BudgetRepository budgetRepository;
   private final CostRecordRepository costRecordRepository;
   private final FinanceAuthorization authorization;
@@ -48,6 +51,7 @@ public class BudgetVarianceServiceProvider implements BudgetVarianceService {
 
   @Override
   public List<BudgetVarianceResponse> computeVariance(UUID projectId) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     Map<String, Totals> byCurrency = new TreeMap<>();
     for (Budget budget : budgetRepository.findByProjectIdAndDeletedAtIsNull(projectId)) {

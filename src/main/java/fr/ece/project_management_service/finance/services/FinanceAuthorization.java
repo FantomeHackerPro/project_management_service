@@ -6,9 +6,11 @@ import fr.ece.project_management_service.finance.entities.Budget;
 import fr.ece.project_management_service.finance.entities.CostRecord;
 import fr.ece.project_management_service.finance.repository.BudgetRepository;
 import fr.ece.project_management_service.finance.repository.CostRecordRepository;
+import fr.ece.project_management_service.integration.authorization.AuthorizationChain;
 import fr.ece.project_management_service.projet.services.ProjectService;
 import fr.ece.project_management_service.ressource.services.ResourceService;
 import fr.ece.project_management_service.wbs.services.WorkItemService;
+import java.util.Map;
 import java.util.UUID;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Component;
@@ -31,6 +33,7 @@ public class FinanceAuthorization {
   private final CurrentActor currentActor;
   private final BudgetRepository budgetRepository;
   private final CostRecordRepository costRecordRepository;
+  private final AuthorizationChain authorizationChain;
 
   public FinanceAuthorization(
       ProjectService projectService,
@@ -38,18 +41,38 @@ public class FinanceAuthorization {
       ResourceService resourceService,
       CurrentActor currentActor,
       BudgetRepository budgetRepository,
-      CostRecordRepository costRecordRepository) {
+      CostRecordRepository costRecordRepository,
+      AuthorizationChain authorizationChain) {
     this.projectService = projectService;
     this.workItemService = workItemService;
     this.resourceService = resourceService;
     this.currentActor = currentActor;
     this.budgetRepository = budgetRepository;
     this.costRecordRepository = costRecordRepository;
+    this.authorizationChain = authorizationChain;
   }
 
   /** Identifiant de l'acteur authentifié (claim {@code sub}). */
   public String actorId() {
     return currentActor.userId();
+  }
+
+  /**
+   * Maillons 1 et 2 de la chaîne d'autorisation (statut du compte ASPEN puis décision Security —
+   * KC-PM-005/007) pour une opération du module {@code finance}.
+   *
+   * <p>Le maillon 3 (accès projet) est porté par {@link #requireProjectAccess}, appliqué
+   * <strong>après</strong> cet appel.
+   *
+   * @param action action soumise à autorisation (par ex. {@code finance.budget.manage})
+   * @param resourceType type de ressource visée (par ex. {@code FINANCE_BUDGET})
+   * @param resourceId identifiant de la ressource visée (peut être {@code null})
+   * @param projectId contexte projet
+   */
+  public void requireAuthorized(
+      String action, String resourceType, String resourceId, UUID projectId) {
+    authorizationChain.requireAuthorized(
+        action, resourceType, resourceId, null, projectId, Map.of());
   }
 
   /** Exige que l'acteur ait accès au projet — sinon 403 (fail closed). */

@@ -29,6 +29,8 @@ public class CostServiceProvider implements CostService {
 
   private static final Set<String> SORTABLE =
       Set.of("category", "recordDate", "currency", "amount", "createdAt");
+  private static final String RESOURCE_TYPE = "FINANCE_COST";
+  private static final String ACTION = "finance.cost.manage";
 
   private final CostRecordRepository costRecordRepository;
   private final FinanceAuthorization authorization;
@@ -51,6 +53,7 @@ public class CostServiceProvider implements CostService {
 
   @Override
   public CostRecordResponse create(UUID projectId, CostRecordCreateRequest request) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     authorization.requireWorkItem(projectId, request.workItemId());
@@ -75,6 +78,7 @@ public class CostServiceProvider implements CostService {
   @Override
   @Transactional(readOnly = true)
   public CostRecordResponse get(UUID projectId, UUID costId) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, costId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     return mapper.toResponse(authorization.requireCostRecord(projectId, costId));
   }
@@ -83,6 +87,7 @@ public class CostServiceProvider implements CostService {
   @Transactional(readOnly = true)
   public PageResponse<CostRecordResponse> list(
       UUID projectId, Integer page, Integer size, String sort) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     Pageable pageable = PagingSupport.toPageable(page, size, sort, SORTABLE);
     Page<CostRecord> result =

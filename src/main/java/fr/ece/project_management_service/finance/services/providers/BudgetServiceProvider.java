@@ -35,6 +35,8 @@ public class BudgetServiceProvider implements BudgetService {
 
   private static final Set<String> SORTABLE =
       Set.of("type", "currency", "amount", "createdAt", "updatedAt");
+  private static final String RESOURCE_TYPE = "FINANCE_BUDGET";
+  private static final String ACTION = "finance.budget.manage";
 
   private final BudgetRepository budgetRepository;
   private final FinanceAuthorization authorization;
@@ -57,6 +59,7 @@ public class BudgetServiceProvider implements BudgetService {
 
   @Override
   public BudgetResponse create(UUID projectId, BudgetCreateRequest request) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     Budget budget = new Budget();
@@ -78,6 +81,7 @@ public class BudgetServiceProvider implements BudgetService {
   @Override
   @Transactional(readOnly = true)
   public BudgetResponse get(UUID projectId, UUID budgetId) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, budgetId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     return mapper.toResponse(authorization.requireBudget(projectId, budgetId));
   }
@@ -86,6 +90,7 @@ public class BudgetServiceProvider implements BudgetService {
   @Transactional(readOnly = true)
   public PageResponse<BudgetResponse> list(
       UUID projectId, Integer page, Integer size, String sort) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     Pageable pageable = PagingSupport.toPageable(page, size, sort, SORTABLE);
     Page<Budget> result = budgetRepository.findByProjectIdAndDeletedAtIsNull(projectId, pageable);
@@ -94,6 +99,7 @@ public class BudgetServiceProvider implements BudgetService {
 
   @Override
   public BudgetResponse update(UUID projectId, UUID budgetId, BudgetUpdateRequest request) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, budgetId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     Budget budget = authorization.requireBudget(projectId, budgetId);
@@ -112,6 +118,7 @@ public class BudgetServiceProvider implements BudgetService {
 
   @Override
   public void delete(UUID projectId, UUID budgetId) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, budgetId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     Budget budget = authorization.requireBudget(projectId, budgetId);
