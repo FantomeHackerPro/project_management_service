@@ -3,14 +3,20 @@ package fr.ece.project_management_service.projet.services;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import fr.ece.project_management_service.common.exception.ResourceNotFoundException;
 import fr.ece.project_management_service.configs.security.CurrentActor;
 import fr.ece.project_management_service.enums.MembershipStatus;
+import fr.ece.project_management_service.integration.authorization.AuthorizationChain;
 import fr.ece.project_management_service.projet.entities.Project;
 import fr.ece.project_management_service.projet.repository.ProjectMembershipRepository;
 import fr.ece.project_management_service.projet.repository.ProjectRepository;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
@@ -27,6 +33,7 @@ class ProjectAuthorizationTest {
   @Mock private ProjectRepository projectRepository;
   @Mock private ProjectMembershipRepository membershipRepository;
   @Mock private CurrentActor currentActor;
+  @Mock private AuthorizationChain authorizationChain;
 
   private ProjectAuthorization authorization;
   private UUID projectId;
@@ -34,7 +41,9 @@ class ProjectAuthorizationTest {
 
   @BeforeEach
   void setUp() {
-    authorization = new ProjectAuthorization(projectRepository, membershipRepository, currentActor);
+    authorization =
+        new ProjectAuthorization(
+            projectRepository, membershipRepository, currentActor, authorizationChain);
     projectId = UUID.randomUUID();
     project = new Project();
     project.setId(projectId);
@@ -92,5 +101,27 @@ class ProjectAuthorizationTest {
         .thenReturn(true);
 
     assertThat(authorization.isActiveMember(projectId, "bob")).isTrue();
+  }
+
+  @Test
+  void requireAuthorizedDelegatesToChainWithProjectContext() {
+    authorization.requireAuthorized(
+        "project.read", "PROJECT", projectId.toString(), null, projectId);
+
+    verify(authorizationChain)
+        .requireAuthorized(
+            "project.read", "PROJECT", projectId.toString(), null, projectId, Map.of());
+  }
+
+  @Test
+  void requireAuthorizedPropagatesChainDenial() {
+    doThrow(new AccessDeniedException("refus"))
+        .when(authorizationChain)
+        .requireAuthorized(anyString(), anyString(), any(), any(), any(), any());
+
+    assertThatThrownBy(
+            () ->
+                authorization.requireAuthorized("project.create", "PROJECT", null, projectId, null))
+        .isInstanceOf(AccessDeniedException.class);
   }
 }

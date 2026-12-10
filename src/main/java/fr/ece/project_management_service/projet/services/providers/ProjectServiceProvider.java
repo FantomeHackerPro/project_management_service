@@ -34,6 +34,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class ProjectServiceProvider implements ProjectService {
 
   private static final Set<String> SORTABLE = Set.of("name", "status", "createdAt", "updatedAt");
+  private static final String RESOURCE_TYPE = "PROJECT";
 
   private final ProjectRepository projectRepository;
   private final OrganizationService organizationService;
@@ -56,6 +57,8 @@ public class ProjectServiceProvider implements ProjectService {
 
   @Override
   public ProjectResponse create(ProjectCreateRequest request) {
+    authorization.requireAuthorized(
+        "project.create", RESOURCE_TYPE, null, request.organizationId(), null);
     String actor = authorization.actorId();
     requireOrganizationAffiliation(request.organizationId(), actor);
     requireValidDateRange(request.startDate(), request.endDate());
@@ -78,6 +81,8 @@ public class ProjectServiceProvider implements ProjectService {
   @Override
   @Transactional(readOnly = true)
   public ProjectResponse get(UUID projectId) {
+    authorization.requireAuthorized(
+        "project.read", RESOURCE_TYPE, projectId.toString(), null, projectId);
     Project project = authorization.requireProject(projectId);
     authorization.requireViewable(project, authorization.actorId());
     return mapper.toResponse(project);
@@ -85,6 +90,8 @@ public class ProjectServiceProvider implements ProjectService {
 
   @Override
   public ProjectResponse update(UUID projectId, ProjectUpdateRequest request) {
+    authorization.requireAuthorized(
+        "project.update", RESOURCE_TYPE, projectId.toString(), null, projectId);
     Project project = authorization.requireProject(projectId);
     String actor = authorization.actorId();
     authorization.requireCreator(project, actor);
@@ -107,16 +114,22 @@ public class ProjectServiceProvider implements ProjectService {
 
   @Override
   public ProjectResponse archive(UUID projectId) {
+    authorization.requireAuthorized(
+        "project.archive", RESOURCE_TYPE, projectId.toString(), null, projectId);
     return changeStatus(projectId, ProjectStatus.ARCHIVED, AuditAction.ARCHIVE);
   }
 
   @Override
   public ProjectResponse restore(UUID projectId) {
+    authorization.requireAuthorized(
+        "project.restore", RESOURCE_TYPE, projectId.toString(), null, projectId);
     return changeStatus(projectId, ProjectStatus.ACTIVE, AuditAction.RESTORE);
   }
 
   @Override
   public void delete(UUID projectId) {
+    authorization.requireAuthorized(
+        "project.delete", RESOURCE_TYPE, projectId.toString(), null, projectId);
     Project project = authorization.requireProject(projectId);
     String actor = authorization.actorId();
     authorization.requireCreator(project, actor);
@@ -129,6 +142,7 @@ public class ProjectServiceProvider implements ProjectService {
   @Override
   @Transactional(readOnly = true)
   public PageResponse<ProjectResponse> listVisible(Integer page, Integer size, String sort) {
+    authorization.requireAuthorized("project.read", RESOURCE_TYPE, null, null, null);
     String actor = authorization.actorId();
     Pageable pageable = PagingSupport.toPageable(page, size, sort, SORTABLE);
     Page<Project> result =

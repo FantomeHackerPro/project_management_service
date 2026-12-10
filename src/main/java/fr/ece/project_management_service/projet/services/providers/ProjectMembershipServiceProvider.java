@@ -31,6 +31,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class ProjectMembershipServiceProvider implements ProjectMembershipService {
 
   private static final Set<String> SORTABLE = Set.of("createdAt", "role", "status");
+  private static final String RESOURCE_TYPE = "PROJECT_MEMBERSHIP";
 
   private final ProjectMembershipRepository membershipRepository;
   private final ProjectAuthorization authorization;
@@ -52,6 +53,8 @@ public class ProjectMembershipServiceProvider implements ProjectMembershipServic
   @Transactional(readOnly = true)
   public PageResponse<ProjectMembershipResponse> list(
       UUID projectId, Integer page, Integer size, String sort) {
+    authorization.requireAuthorized(
+        "project.membership.read", RESOURCE_TYPE, null, null, projectId);
     Project project = authorization.requireProject(projectId);
     authorization.requireViewable(project, authorization.actorId());
     Pageable pageable = PagingSupport.toPageable(page, size, sort, SORTABLE);
@@ -61,6 +64,8 @@ public class ProjectMembershipServiceProvider implements ProjectMembershipServic
 
   @Override
   public ProjectMembershipResponse add(UUID projectId, ProjectMemberAddRequest request) {
+    authorization.requireAuthorized(
+        "project.membership.manage", RESOURCE_TYPE, null, null, projectId);
     Project project = authorization.requireProject(projectId);
     String actor = authorization.actorId();
     authorization.requireCreator(project, actor);
@@ -96,6 +101,8 @@ public class ProjectMembershipServiceProvider implements ProjectMembershipServic
   @Override
   public ProjectMembershipResponse update(
       UUID projectId, UUID membershipId, ProjectMembershipUpdateRequest request) {
+    authorization.requireAuthorized(
+        "project.membership.manage", RESOURCE_TYPE, membershipId.toString(), null, projectId);
     Project project = authorization.requireProject(projectId);
     String actor = authorization.actorId();
     authorization.requireCreator(project, actor);
@@ -112,6 +119,8 @@ public class ProjectMembershipServiceProvider implements ProjectMembershipServic
 
   @Override
   public void remove(UUID projectId, UUID membershipId) {
+    authorization.requireAuthorized(
+        "project.membership.manage", RESOURCE_TYPE, membershipId.toString(), null, projectId);
     Project project = authorization.requireProject(projectId);
     String actor = authorization.actorId();
     authorization.requireCreator(project, actor);
