@@ -12,6 +12,7 @@ class StubIdentityClientTest {
     IdentityProfile profile = new StubIdentityClient(AspenAccountStatus.ACTIVE).resolve("u-1");
 
     assertThat(profile.userId()).isEqualTo("u-1");
+    assertThat(profile.userIdentityId()).isEqualTo("u-1");
     assertThat(profile.status()).isEqualTo(AspenAccountStatus.ACTIVE);
     assertThat(new StubIdentityClient(AspenAccountStatus.ACTIVE).isActive("u-1")).isTrue();
   }

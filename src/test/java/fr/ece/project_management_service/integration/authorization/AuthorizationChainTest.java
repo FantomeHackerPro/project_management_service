@@ -8,7 +8,9 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import fr.ece.project_management_service.configs.security.CurrentActor;
+import fr.ece.project_management_service.integration.identity.AspenAccountStatus;
 import fr.ece.project_management_service.integration.identity.IdentityClient;
+import fr.ece.project_management_service.integration.identity.IdentityProfile;
 import fr.ece.project_management_service.integration.security.SecurityDecision;
 import fr.ece.project_management_service.integration.security.SecurityDecisionClient;
 import fr.ece.project_management_service.integration.security.SecurityDecisionRequest;
@@ -40,7 +42,7 @@ class AuthorizationChainTest {
   @Test
   void deniesAndSkipsSecurityWhenAccountIsNotActive() {
     when(currentActor.userId()).thenReturn("alice");
-    when(identityClient.isActive("alice")).thenReturn(false);
+    when(identityClient.resolve("alice")).thenReturn(IdentityProfile.unknown("alice"));
 
     assertThatThrownBy(
             () ->
@@ -53,7 +55,7 @@ class AuthorizationChainTest {
   @Test
   void deniesWhenSecurityDecisionIsDeny() {
     when(currentActor.userId()).thenReturn("alice");
-    when(identityClient.isActive("alice")).thenReturn(true);
+    when(identityClient.resolve("alice")).thenReturn(activeProfile("alice", "asp-uuid-1"));
     when(securityDecisionClient.decide(any(SecurityDecisionRequest.class)))
         .thenReturn(SecurityDecision.DENY);
 
@@ -65,10 +67,10 @@ class AuthorizationChainTest {
   }
 
   @Test
-  void allowsAndForwardsFullContextWhenAccountActiveAndAllowed() {
+  void allowsAndForwardsBusinessIdentityWhenAccountActiveAndAllowed() {
     UUID organizationId = UUID.randomUUID();
     when(currentActor.userId()).thenReturn("alice");
-    when(identityClient.isActive("alice")).thenReturn(true);
+    when(identityClient.resolve("alice")).thenReturn(activeProfile("alice", "asp-uuid-1"));
     when(securityDecisionClient.decide(any(SecurityDecisionRequest.class)))
         .thenReturn(SecurityDecision.ALLOW);
 
@@ -86,11 +88,32 @@ class AuthorizationChainTest {
         ArgumentCaptor.forClass(SecurityDecisionRequest.class);
     verify(securityDecisionClient).decide(captor.capture());
     SecurityDecisionRequest request = captor.getValue();
-    assertThat(request.actorUserId()).isEqualTo("alice");
+    // KC-PM-002 : Security reçoit l'identifiant métier ASPEN résolu, pas le `sub`.
+    assertThat(request.actorUserId()).isEqualTo("asp-uuid-1");
     assertThat(request.action()).isEqualTo("organization.update");
     assertThat(request.resourceType()).isEqualTo("ORGANIZATION");
     assertThat(request.resourceId()).isEqualTo(organizationId.toString());
     assertThat(request.organizationId()).isEqualTo(organizationId);
     assertThat(request.projectId()).isNull();
+  }
+
+  @Test
+  void fallsBackToSubjectWhenBusinessIdentityIsMissing() {
+    when(currentActor.userId()).thenReturn("alice");
+    when(identityClient.resolve("alice")).thenReturn(activeProfile("alice", null));
+    when(securityDecisionClient.decide(any(SecurityDecisionRequest.class)))
+        .thenReturn(SecurityDecision.ALLOW);
+
+    chain.requireAuthorized("organization.read", "ORGANIZATION", null, null, null, Map.of());
+
+    ArgumentCaptor<SecurityDecisionRequest> captor =
+        ArgumentCaptor.forClass(SecurityDecisionRequest.class);
+    verify(securityDecisionClient).decide(captor.capture());
+    // Contrat Identity provisoire (OQ-B/OQ-C) : repli documenté sur le `sub`.
+    assertThat(captor.getValue().actorUserId()).isEqualTo("alice");
+  }
+
+  private static IdentityProfile activeProfile(String sub, String businessIdentity) {
+    return new IdentityProfile(sub, businessIdentity, AspenAccountStatus.ACTIVE, null, null);
   }
 }

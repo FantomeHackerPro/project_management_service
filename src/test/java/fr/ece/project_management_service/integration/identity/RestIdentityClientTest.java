@@ -59,14 +59,30 @@ class RestIdentityClientTest {
         .andExpect(header(HttpHeaders.AUTHORIZATION, "Bearer service-token"))
         .andRespond(
             withSuccess(
-                "{\"userId\":\"u-1\",\"status\":\"ACTIVE\",\"displayName\":\"Alice\"}",
+                "{\"userId\":\"u-1\",\"userIdentityId\":\"asp-1\",\"status\":\"ACTIVE\","
+                    + "\"displayName\":\"Alice\"}",
                 MediaType.APPLICATION_JSON));
 
     IdentityProfile profile = client().resolve("u-1");
 
     assertThat(profile.userId()).isEqualTo("u-1");
+    assertThat(profile.userIdentityId()).isEqualTo("asp-1");
     assertThat(profile.status()).isEqualTo(AspenAccountStatus.ACTIVE);
     server.verify();
+  }
+
+  @Test
+  void leavesBusinessIdentityNullWhenContractDoesNotProvideIt() {
+    server
+        .expect(requestTo(USER_URL))
+        .andRespond(
+            withSuccess("{\"userId\":\"u-1\",\"status\":\"ACTIVE\"}", MediaType.APPLICATION_JSON));
+
+    IdentityProfile profile = client().resolve("u-1");
+
+    assertThat(profile.userId()).isEqualTo("u-1");
+    assertThat(profile.userIdentityId()).isNull();
+    assertThat(profile.status()).isEqualTo(AspenAccountStatus.ACTIVE);
   }
 
   @Test

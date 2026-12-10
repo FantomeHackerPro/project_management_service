@@ -17,6 +17,10 @@ public class StubIdentityClient implements IdentityClient {
 
   @Override
   public IdentityProfile resolve(String userId) {
-    return new IdentityProfile(userId, fixedStatus, null, null);
+    // Contrat provisoire (OQ-002) : le stub ne dispose d'aucune table de correspondance ; il
+    // suppose
+    // une résolution identité (user_identity.id == sub), ce qui préserve le comportement
+    // local/test.
+    return new IdentityProfile(userId, userId, fixedStatus, null, null);
   }
 }

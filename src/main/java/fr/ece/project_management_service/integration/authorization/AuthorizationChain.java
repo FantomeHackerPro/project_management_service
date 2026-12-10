@@ -2,6 +2,7 @@ package fr.ece.project_management_service.integration.authorization;
 
 import fr.ece.project_management_service.configs.security.CurrentActor;
 import fr.ece.project_management_service.integration.identity.IdentityClient;
+import fr.ece.project_management_service.integration.identity.IdentityProfile;
 import fr.ece.project_management_service.integration.security.SecurityDecision;
 import fr.ece.project_management_service.integration.security.SecurityDecisionClient;
 import fr.ece.project_management_service.integration.security.SecurityDecisionRequest;
@@ -64,14 +65,30 @@ public class AuthorizationChain {
       UUID projectId,
       Map<String, Object> attributes) {
     String actor = currentActor.userId();
-    if (!identityClient.isActive(actor)) {
+    IdentityProfile profile = identityClient.resolve(actor);
+    if (!profile.status().allowsAccess()) {
       throw new AccessDeniedException(
           "Compte ASPEN non actif ou statut indéterminé : opération refusée (SEC-023).");
     }
+    // KC-PM-002 : l'identifiant métier ASPEN (user_identity.id) est résolu à la demande via
+    // Identity
+    // et transmis à Security. Tant que le contrat Identity ne l'expose pas (OQ-B/OQ-C), le `sub`
+    // est
+    // utilisé comme repli documenté.
+    String businessActor =
+        profile.userIdentityId() == null || profile.userIdentityId().isBlank()
+            ? actor
+            : profile.userIdentityId();
     SecurityDecision decision =
         securityDecisionClient.decide(
             new SecurityDecisionRequest(
-                actor, action, resourceType, resourceId, organizationId, projectId, attributes));
+                businessActor,
+                action,
+                resourceType,
+                resourceId,
+                organizationId,
+                projectId,
+                attributes));
     if (decision != SecurityDecision.ALLOW) {
       throw new AccessDeniedException("Décision Security refusée : opération refusée (SEC-019).");
     }
