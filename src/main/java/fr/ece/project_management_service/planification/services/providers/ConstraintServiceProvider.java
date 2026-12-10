@@ -29,6 +29,8 @@ public class ConstraintServiceProvider implements ConstraintService {
 
   private static final Set<String> SORTABLE =
       Set.of("type", "constraintDate", "createdAt", "updatedAt");
+  private static final String RESOURCE_TYPE = "PLANNING_CONSTRAINT";
+  private static final String ACTION = "planning.constraint.manage";
 
   private final ConstraintRepository constraintRepository;
   private final PlanificationAuthorization authorization;
@@ -48,6 +50,7 @@ public class ConstraintServiceProvider implements ConstraintService {
 
   @Override
   public ConstraintResponse create(UUID projectId, ConstraintCreateRequest request) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     authorization.requireWorkItem(projectId, request.workItemId());
@@ -67,6 +70,7 @@ public class ConstraintServiceProvider implements ConstraintService {
   @Override
   @Transactional(readOnly = true)
   public ConstraintResponse get(UUID projectId, UUID constraintId) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, constraintId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     return mapper.toResponse(authorization.requireConstraint(projectId, constraintId));
   }
@@ -75,6 +79,7 @@ public class ConstraintServiceProvider implements ConstraintService {
   @Transactional(readOnly = true)
   public PageResponse<ConstraintResponse> list(
       UUID projectId, Integer page, Integer size, String sort) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     Pageable pageable = PagingSupport.toPageable(page, size, sort, SORTABLE);
     Page<Constraint> result =
@@ -85,6 +90,7 @@ public class ConstraintServiceProvider implements ConstraintService {
   @Override
   public ConstraintResponse update(
       UUID projectId, UUID constraintId, ConstraintUpdateRequest request) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, constraintId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     Constraint constraint = authorization.requireConstraint(projectId, constraintId);
@@ -99,6 +105,7 @@ public class ConstraintServiceProvider implements ConstraintService {
 
   @Override
   public void delete(UUID projectId, UUID constraintId) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, constraintId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     Constraint constraint = authorization.requireConstraint(projectId, constraintId);

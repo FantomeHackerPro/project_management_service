@@ -43,6 +43,9 @@ public class BaselineServiceProvider implements BaselineService {
 
   private static final Set<String> SORTABLE =
       Set.of("versionLabel", "referenceDate", "status", "createdAt");
+  private static final String RESOURCE_TYPE = "PLANNING_BASELINE";
+  private static final String ACTION = "planning.baseline.manage";
+  private static final String APPROVE_ACTION = "planning.baseline.approve";
 
   private final BaselineRepository baselineRepository;
   private final BaselineItemRepository baselineItemRepository;
@@ -65,6 +68,7 @@ public class BaselineServiceProvider implements BaselineService {
 
   @Override
   public BaselineResponse create(UUID projectId, BaselineCreateRequest request) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     if (baselineRepository.existsByProjectIdAndVersionLabelAndDeletedAtIsNull(
@@ -101,6 +105,7 @@ public class BaselineServiceProvider implements BaselineService {
   @Override
   @Transactional(readOnly = true)
   public BaselineResponse get(UUID projectId, UUID baselineId) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, baselineId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     Baseline baseline = authorization.requireBaseline(projectId, baselineId);
     long itemCount = baselineItemRepository.countByBaselineIdAndDeletedAtIsNull(baselineId);
@@ -111,6 +116,7 @@ public class BaselineServiceProvider implements BaselineService {
   @Transactional(readOnly = true)
   public PageResponse<BaselineResponse> list(
       UUID projectId, Integer page, Integer size, String sort) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     Pageable pageable = PagingSupport.toPageable(page, size, sort, SORTABLE);
     Page<Baseline> result =
@@ -125,6 +131,8 @@ public class BaselineServiceProvider implements BaselineService {
 
   @Override
   public BaselineResponse approve(UUID projectId, UUID baselineId) {
+    authorization.requireAuthorized(
+        APPROVE_ACTION, RESOURCE_TYPE, baselineId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     Baseline baseline = authorization.requireBaseline(projectId, baselineId);

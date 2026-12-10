@@ -34,6 +34,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class SchedulingServiceProvider implements SchedulingService {
 
+  private static final String RESOURCE_TYPE = "PLANNING_SCHEDULE";
+  private static final String ACTION = "planning.schedule.recalculate";
+
   private final DependencyRepository dependencyRepository;
   private final ConstraintRepository constraintRepository;
   private final PlanificationAuthorization authorization;
@@ -58,6 +61,7 @@ public class SchedulingServiceProvider implements SchedulingService {
 
   @Override
   public SchedulingResultResponse recalculate(UUID projectId) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     ProjectResponse project = projectService.get(projectId);
     Instant projectStart =

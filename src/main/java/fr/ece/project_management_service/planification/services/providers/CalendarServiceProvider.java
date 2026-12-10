@@ -42,6 +42,9 @@ public class CalendarServiceProvider implements CalendarService {
       Set.of("scope", "timezone", "createdAt", "updatedAt");
   private static final Set<String> EXCEPTION_SORTABLE =
       Set.of("periodStart", "type", "createdAt", "updatedAt");
+  private static final String RESOURCE_TYPE = "PLANNING_CALENDAR";
+  private static final String EXCEPTION_RESOURCE_TYPE = "PLANNING_CALENDAR_EXCEPTION";
+  private static final String ACTION = "planning.calendar.manage";
 
   private final CalendarRepository calendarRepository;
   private final CalendarExceptionRepository calendarExceptionRepository;
@@ -67,6 +70,7 @@ public class CalendarServiceProvider implements CalendarService {
 
   @Override
   public CalendarResponse create(UUID projectId, CalendarCreateRequest request) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     Calendar calendar = new Calendar();
@@ -85,6 +89,7 @@ public class CalendarServiceProvider implements CalendarService {
   @Override
   @Transactional(readOnly = true)
   public CalendarResponse get(UUID projectId, UUID calendarId) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, calendarId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     return calendarMapper.toResponse(authorization.requireCalendar(projectId, calendarId));
   }
@@ -93,6 +98,7 @@ public class CalendarServiceProvider implements CalendarService {
   @Transactional(readOnly = true)
   public PageResponse<CalendarResponse> list(
       UUID projectId, Integer page, Integer size, String sort) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     Pageable pageable = PagingSupport.toPageable(page, size, sort, CALENDAR_SORTABLE);
     Page<Calendar> result =
@@ -102,6 +108,7 @@ public class CalendarServiceProvider implements CalendarService {
 
   @Override
   public CalendarResponse update(UUID projectId, UUID calendarId, CalendarUpdateRequest request) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, calendarId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     Calendar calendar = authorization.requireCalendar(projectId, calendarId);
@@ -116,6 +123,7 @@ public class CalendarServiceProvider implements CalendarService {
 
   @Override
   public void delete(UUID projectId, UUID calendarId) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, calendarId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     Calendar calendar = authorization.requireCalendar(projectId, calendarId);
@@ -128,6 +136,7 @@ public class CalendarServiceProvider implements CalendarService {
   @Override
   public CalendarExceptionResponse createException(
       UUID projectId, UUID calendarId, CalendarExceptionCreateRequest request) {
+    authorization.requireAuthorized(ACTION, EXCEPTION_RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     authorization.requireCalendar(projectId, calendarId);
@@ -159,6 +168,7 @@ public class CalendarServiceProvider implements CalendarService {
   @Transactional(readOnly = true)
   public PageResponse<CalendarExceptionResponse> listExceptions(
       UUID projectId, UUID calendarId, Integer page, Integer size, String sort) {
+    authorization.requireAuthorized(ACTION, EXCEPTION_RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     authorization.requireCalendar(projectId, calendarId);
     Pageable pageable = PagingSupport.toPageable(page, size, sort, EXCEPTION_SORTABLE);
@@ -169,6 +179,8 @@ public class CalendarServiceProvider implements CalendarService {
 
   @Override
   public void deleteException(UUID projectId, UUID calendarId, UUID exceptionId) {
+    authorization.requireAuthorized(
+        ACTION, EXCEPTION_RESOURCE_TYPE, exceptionId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     authorization.requireCalendar(projectId, calendarId);

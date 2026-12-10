@@ -42,6 +42,8 @@ import org.springframework.transaction.annotation.Transactional;
 public class DependencyServiceProvider implements DependencyService {
 
   private static final Set<String> SORTABLE = Set.of("type", "createdAt", "updatedAt");
+  private static final String RESOURCE_TYPE = "PLANNING_DEPENDENCY";
+  private static final String ACTION = "planning.dependency.manage";
 
   private final DependencyRepository dependencyRepository;
   private final PlanificationAuthorization authorization;
@@ -61,6 +63,7 @@ public class DependencyServiceProvider implements DependencyService {
 
   @Override
   public DependencyResponse create(UUID projectId, DependencyCreateRequest request) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     if (request.predecessorId().equals(request.successorId())) {
@@ -91,6 +94,7 @@ public class DependencyServiceProvider implements DependencyService {
   @Override
   @Transactional(readOnly = true)
   public DependencyResponse get(UUID projectId, UUID dependencyId) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, dependencyId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     return mapper.toResponse(authorization.requireDependency(projectId, dependencyId));
   }
@@ -99,6 +103,7 @@ public class DependencyServiceProvider implements DependencyService {
   @Transactional(readOnly = true)
   public PageResponse<DependencyResponse> list(
       UUID projectId, Integer page, Integer size, String sort) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     Pageable pageable = PagingSupport.toPageable(page, size, sort, SORTABLE);
     Page<Dependency> result =
@@ -109,6 +114,7 @@ public class DependencyServiceProvider implements DependencyService {
   @Override
   public DependencyResponse update(
       UUID projectId, UUID dependencyId, DependencyUpdateRequest request) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, dependencyId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     Dependency dependency = authorization.requireDependency(projectId, dependencyId);
@@ -127,6 +133,7 @@ public class DependencyServiceProvider implements DependencyService {
 
   @Override
   public void delete(UUID projectId, UUID dependencyId) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, dependencyId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     Dependency dependency = authorization.requireDependency(projectId, dependencyId);
