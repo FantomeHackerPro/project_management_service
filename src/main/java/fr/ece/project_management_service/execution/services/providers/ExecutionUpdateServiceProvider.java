@@ -31,6 +31,8 @@ import org.springframework.transaction.annotation.Transactional;
 public class ExecutionUpdateServiceProvider implements ExecutionUpdateService {
 
   private static final Set<String> SORTABLE = Set.of("progress", "status", "createdAt");
+  private static final String RESOURCE_TYPE = "EXECUTION_UPDATE";
+  private static final String ACTION = "execution.update.create";
 
   private final ExecutionUpdateRepository repository;
   private final ExecutionAuthorization authorization;
@@ -50,6 +52,7 @@ public class ExecutionUpdateServiceProvider implements ExecutionUpdateService {
 
   @Override
   public ExecutionUpdateResponse create(UUID projectId, ExecutionUpdateCreateRequest request) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     // Cloisonnement projet : 404 si l'activité appartient à un autre projet (anti-IDOR).
@@ -84,6 +87,7 @@ public class ExecutionUpdateServiceProvider implements ExecutionUpdateService {
   @Transactional(readOnly = true)
   public PageResponse<ExecutionUpdateResponse> list(
       UUID projectId, UUID workItemId, Integer page, Integer size, String sort) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     Pageable pageable =
         PagingSupport.toPageable(page, size, sort == null ? "createdAt,desc" : sort, SORTABLE);

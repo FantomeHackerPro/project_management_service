@@ -23,6 +23,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class ProgressServiceProvider implements ProgressService {
 
+  private static final String RESOURCE_TYPE = "EXECUTION_PROGRESS";
+  private static final String ACTION = "execution.progress.read";
+
   private final ExecutionAuthorization authorization;
   private final ExecutionUpdateRepository repository;
   private final ProgressStrategy progressStrategy;
@@ -38,6 +41,7 @@ public class ProgressServiceProvider implements ProgressService {
 
   @Override
   public List<ProgressResponse> projectProgress(UUID projectId) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     List<WorkItemResponse> workItems = authorization.allWorkItems(projectId);
     Map<UUID, ExecutionUpdate> latest = latestByWorkItem(workItems);

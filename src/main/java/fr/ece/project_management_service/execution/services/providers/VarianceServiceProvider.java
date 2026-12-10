@@ -27,6 +27,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class VarianceServiceProvider implements VarianceService {
 
+  private static final String RESOURCE_TYPE = "EXECUTION_VARIANCE";
+  private static final String ACTION = "execution.variance.read";
+
   private final ExecutionAuthorization authorization;
   private final ExecutionUpdateRepository repository;
 
@@ -38,6 +41,7 @@ public class VarianceServiceProvider implements VarianceService {
 
   @Override
   public List<VarianceResponse> variances(UUID projectId) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     List<WorkItemResponse> workItems = authorization.allWorkItems(projectId);
     Map<UUID, ExecutionUpdate> latest = latestByWorkItem(workItems);

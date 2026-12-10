@@ -3,11 +3,13 @@ package fr.ece.project_management_service.execution.services;
 import fr.ece.project_management_service.configs.security.CurrentActor;
 import fr.ece.project_management_service.configs.web.PageResponse;
 import fr.ece.project_management_service.configs.web.PagingSupport;
+import fr.ece.project_management_service.integration.authorization.AuthorizationChain;
 import fr.ece.project_management_service.projet.services.ProjectService;
 import fr.ece.project_management_service.wbs.dtos.response.WorkItemResponse;
 import fr.ece.project_management_service.wbs.services.WorkItemService;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Component;
@@ -30,17 +32,40 @@ public class ExecutionAuthorization {
   private final ProjectService projectService;
   private final WorkItemService workItemService;
   private final CurrentActor currentActor;
+  private final AuthorizationChain authorizationChain;
 
   public ExecutionAuthorization(
-      ProjectService projectService, WorkItemService workItemService, CurrentActor currentActor) {
+      ProjectService projectService,
+      WorkItemService workItemService,
+      CurrentActor currentActor,
+      AuthorizationChain authorizationChain) {
     this.projectService = projectService;
     this.workItemService = workItemService;
     this.currentActor = currentActor;
+    this.authorizationChain = authorizationChain;
   }
 
   /** Identifiant de l'acteur authentifié (claim {@code sub}). */
   public String actorId() {
     return currentActor.userId();
+  }
+
+  /**
+   * Maillons 1 et 2 de la chaîne d'autorisation (statut du compte ASPEN puis décision Security —
+   * KC-PM-005/007) pour une opération du module {@code execution}.
+   *
+   * <p>Le maillon 3 (accès projet) est porté par {@link #requireProjectAccess}, appliqué
+   * <strong>après</strong> cet appel.
+   *
+   * @param action action soumise à autorisation (par ex. {@code execution.progress.read})
+   * @param resourceType type de ressource visée (par ex. {@code EXECUTION_PROGRESS})
+   * @param resourceId identifiant de la ressource visée (peut être {@code null})
+   * @param projectId contexte projet
+   */
+  public void requireAuthorized(
+      String action, String resourceType, String resourceId, UUID projectId) {
+    authorizationChain.requireAuthorized(
+        action, resourceType, resourceId, null, projectId, Map.of());
   }
 
   /** Exige que l'acteur ait accès au projet — sinon 403 (fail closed). */
