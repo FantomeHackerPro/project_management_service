@@ -49,7 +49,7 @@ import org.springframework.web.bind.annotation.RestController;
 class JwtValidationIT extends AbstractPostgresIT {
 
   private static final String ISSUER = "https://keycloak.test/realms/aspen";
-  private static final String AUDIENCE = "aspen-api";
+  private static final String AUDIENCE = "aspen-project-api";
   private static final String KID = "test-key";
 
   private static final RSAKey SIGNING_KEY;
@@ -93,6 +93,14 @@ class JwtValidationIT extends AbstractPostgresIT {
   void requestWithoutTokenIsRejectedWith401() throws Exception {
     mockMvc
         .perform(get("/api/v1/_test/ping"))
+        .andExpect(status().isUnauthorized())
+        .andExpect(jsonPath("$.code").value("UNAUTHORIZED"));
+  }
+
+  @Test
+  void malformedTokenIsRejectedWith401() throws Exception {
+    mockMvc
+        .perform(get("/api/v1/_test/ping").header(HttpHeaders.AUTHORIZATION, bearer("not-a-jwt")))
         .andExpect(status().isUnauthorized())
         .andExpect(jsonPath("$.code").value("UNAUTHORIZED"));
   }

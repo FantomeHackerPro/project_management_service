@@ -27,14 +27,14 @@ class ConfigValidationTest {
     runner
         .withPropertyValues(
             "app.security.jwt.issuer=https://keycloak.local/realms/aspen",
-            "app.security.jwt.audience=aspen-api",
+            "app.security.jwt.audience=aspen-project-api",
             "app.security.jwt.jwk-set-uri=https://keycloak.local/realms/aspen/certs")
         .run(
             context -> {
               assertThat(context).hasNotFailed();
               JwtProperties jwt = context.getBean(JwtProperties.class);
               assertThat(jwt.issuer()).isEqualTo("https://keycloak.local/realms/aspen");
-              assertThat(jwt.audience()).isEqualTo("aspen-api");
+              assertThat(jwt.audience()).isEqualTo("aspen-project-api");
               assertThat(context.getBean(AppProperties.class).api().version()).isEqualTo("v1");
             });
   }
@@ -44,7 +44,7 @@ class ConfigValidationTest {
     runner
         .withPropertyValues(
             "app.security.jwt.issuer=",
-            "app.security.jwt.audience=aspen-api",
+            "app.security.jwt.audience=aspen-project-api",
             "app.security.jwt.jwk-set-uri=https://keycloak.local/realms/aspen/certs")
         .run(context -> assertThat(context).hasFailed());
   }
@@ -84,7 +84,7 @@ class ConfigValidationTest {
   private ApplicationContextRunner withRequiredJwtProperties() {
     return runner.withPropertyValues(
         "app.security.jwt.issuer=https://keycloak.local/realms/aspen",
-        "app.security.jwt.audience=aspen-api",
+        "app.security.jwt.audience=aspen-project-api",
         "app.security.jwt.jwk-set-uri=https://keycloak.local/realms/aspen/certs");
   }
 }
