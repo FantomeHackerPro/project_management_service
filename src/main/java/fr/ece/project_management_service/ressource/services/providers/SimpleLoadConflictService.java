@@ -32,6 +32,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class SimpleLoadConflictService implements LoadConflictService {
 
+  private static final String RESOURCE_TYPE = "RESOURCE_LOAD";
+  private static final String ACTION = "resource.load.read";
+
   private final ResourceRepository resourceRepository;
   private final ResourceAssignmentRepository assignmentRepository;
   private final ResourceAuthorization authorization;
@@ -47,6 +50,7 @@ public class SimpleLoadConflictService implements LoadConflictService {
 
   @Override
   public List<LoadConflictResponse> detect(UUID projectId) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     List<LoadConflictResponse> conflicts = new ArrayList<>();
     for (Resource resource : resourceRepository.findByProjectIdAndDeletedAtIsNull(projectId)) {

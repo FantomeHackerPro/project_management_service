@@ -30,6 +30,8 @@ import org.springframework.transaction.annotation.Transactional;
 public class ResourceServiceProvider implements ResourceService {
 
   private static final Set<String> SORTABLE = Set.of("type", "name", "createdAt", "updatedAt");
+  private static final String RESOURCE_TYPE = "RESOURCE";
+  private static final String ACTION = "resource.manage";
 
   private final ResourceRepository resourceRepository;
   private final ResourceAuthorization authorization;
@@ -49,6 +51,7 @@ public class ResourceServiceProvider implements ResourceService {
 
   @Override
   public ResourceResponse create(UUID projectId, ResourceCreateRequest request) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     authorization.requireCalendar(projectId, request.calendarId());
@@ -72,6 +75,7 @@ public class ResourceServiceProvider implements ResourceService {
   @Override
   @Transactional(readOnly = true)
   public ResourceResponse get(UUID projectId, UUID resourceId) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, resourceId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     return mapper.toResponse(authorization.requireResource(projectId, resourceId));
   }
@@ -80,6 +84,7 @@ public class ResourceServiceProvider implements ResourceService {
   @Transactional(readOnly = true)
   public PageResponse<ResourceResponse> list(
       UUID projectId, Integer page, Integer size, String sort) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     Pageable pageable = PagingSupport.toPageable(page, size, sort, SORTABLE);
     Page<Resource> result =
@@ -89,6 +94,7 @@ public class ResourceServiceProvider implements ResourceService {
 
   @Override
   public ResourceResponse update(UUID projectId, UUID resourceId, ResourceUpdateRequest request) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, resourceId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     authorization.requireCalendar(projectId, request.calendarId());
@@ -109,6 +115,7 @@ public class ResourceServiceProvider implements ResourceService {
 
   @Override
   public void delete(UUID projectId, UUID resourceId) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, resourceId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     Resource resource = authorization.requireResource(projectId, resourceId);

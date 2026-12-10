@@ -30,6 +30,8 @@ public class ResourceAssignmentServiceProvider implements ResourceAssignmentServ
 
   private static final Set<String> SORTABLE =
       Set.of("units", "periodStart", "periodEnd", "createdAt", "updatedAt");
+  private static final String RESOURCE_TYPE = "RESOURCE_ASSIGNMENT";
+  private static final String ACTION = "resource.assignment.manage";
 
   private final ResourceAssignmentRepository assignmentRepository;
   private final ResourceAuthorization authorization;
@@ -50,6 +52,7 @@ public class ResourceAssignmentServiceProvider implements ResourceAssignmentServ
   @Override
   public ResourceAssignmentResponse create(
       UUID projectId, UUID resourceId, ResourceAssignmentCreateRequest request) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     authorization.requireResource(projectId, resourceId);
@@ -72,6 +75,7 @@ public class ResourceAssignmentServiceProvider implements ResourceAssignmentServ
   @Override
   @Transactional(readOnly = true)
   public ResourceAssignmentResponse get(UUID projectId, UUID resourceId, UUID assignmentId) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, assignmentId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     authorization.requireResource(projectId, resourceId);
     return mapper.toResponse(authorization.requireAssignment(resourceId, assignmentId));
@@ -81,6 +85,7 @@ public class ResourceAssignmentServiceProvider implements ResourceAssignmentServ
   @Transactional(readOnly = true)
   public PageResponse<ResourceAssignmentResponse> list(
       UUID projectId, UUID resourceId, Integer page, Integer size, String sort) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     authorization.requireResource(projectId, resourceId);
     Pageable pageable = PagingSupport.toPageable(page, size, sort, SORTABLE);
@@ -92,6 +97,7 @@ public class ResourceAssignmentServiceProvider implements ResourceAssignmentServ
   @Override
   public ResourceAssignmentResponse update(
       UUID projectId, UUID resourceId, UUID assignmentId, ResourceAssignmentUpdateRequest request) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, assignmentId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     authorization.requireResource(projectId, resourceId);
@@ -109,6 +115,7 @@ public class ResourceAssignmentServiceProvider implements ResourceAssignmentServ
 
   @Override
   public void delete(UUID projectId, UUID resourceId, UUID assignmentId) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, assignmentId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     authorization.requireResource(projectId, resourceId);

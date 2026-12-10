@@ -2,6 +2,7 @@ package fr.ece.project_management_service.ressource.services;
 
 import fr.ece.project_management_service.common.exception.ResourceNotFoundException;
 import fr.ece.project_management_service.configs.security.CurrentActor;
+import fr.ece.project_management_service.integration.authorization.AuthorizationChain;
 import fr.ece.project_management_service.planification.services.CalendarService;
 import fr.ece.project_management_service.projet.services.ProjectService;
 import fr.ece.project_management_service.ressource.entities.OverloadException;
@@ -11,6 +12,7 @@ import fr.ece.project_management_service.ressource.repository.OverloadExceptionR
 import fr.ece.project_management_service.ressource.repository.ResourceAssignmentRepository;
 import fr.ece.project_management_service.ressource.repository.ResourceRepository;
 import fr.ece.project_management_service.wbs.services.WorkItemService;
+import java.util.Map;
 import java.util.UUID;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Component;
@@ -39,6 +41,7 @@ public class ResourceAuthorization {
   private final ResourceRepository resourceRepository;
   private final ResourceAssignmentRepository assignmentRepository;
   private final OverloadExceptionRepository overloadExceptionRepository;
+  private final AuthorizationChain authorizationChain;
 
   public ResourceAuthorization(
       ProjectService projectService,
@@ -47,7 +50,8 @@ public class ResourceAuthorization {
       CurrentActor currentActor,
       ResourceRepository resourceRepository,
       ResourceAssignmentRepository assignmentRepository,
-      OverloadExceptionRepository overloadExceptionRepository) {
+      OverloadExceptionRepository overloadExceptionRepository,
+      AuthorizationChain authorizationChain) {
     this.projectService = projectService;
     this.workItemService = workItemService;
     this.calendarService = calendarService;
@@ -55,11 +59,30 @@ public class ResourceAuthorization {
     this.resourceRepository = resourceRepository;
     this.assignmentRepository = assignmentRepository;
     this.overloadExceptionRepository = overloadExceptionRepository;
+    this.authorizationChain = authorizationChain;
   }
 
   /** Identifiant de l'acteur authentifié (claim {@code sub}). */
   public String actorId() {
     return currentActor.userId();
+  }
+
+  /**
+   * Maillons 1 et 2 de la chaîne d'autorisation (statut du compte ASPEN puis décision Security —
+   * KC-PM-005/007) pour une opération du module {@code ressource}.
+   *
+   * <p>Le maillon 3 (accès projet) est porté par {@link #requireProjectAccess}, appliqué
+   * <strong>après</strong> cet appel.
+   *
+   * @param action action soumise à autorisation (par ex. {@code resource.manage})
+   * @param resourceType type de ressource visée (par ex. {@code RESOURCE})
+   * @param resourceId identifiant de la ressource visée (peut être {@code null})
+   * @param projectId contexte projet
+   */
+  public void requireAuthorized(
+      String action, String resourceType, String resourceId, UUID projectId) {
+    authorizationChain.requireAuthorized(
+        action, resourceType, resourceId, null, projectId, Map.of());
   }
 
   /** Exige que l'acteur ait accès au projet — sinon 403 (fail closed). */

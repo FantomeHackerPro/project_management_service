@@ -28,6 +28,8 @@ public class OverloadExceptionServiceProvider implements OverloadExceptionServic
 
   private static final Set<String> SORTABLE =
       Set.of("periodStart", "periodEnd", "confirmedByUserId", "createdAt");
+  private static final String RESOURCE_TYPE = "RESOURCE_OVERLOAD_EXCEPTION";
+  private static final String ACTION = "resource.overload.approve";
 
   private final OverloadExceptionRepository overloadExceptionRepository;
   private final ResourceAuthorization authorization;
@@ -47,6 +49,7 @@ public class OverloadExceptionServiceProvider implements OverloadExceptionServic
 
   @Override
   public OverloadExceptionResponse create(UUID projectId, OverloadExceptionCreateRequest request) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireOverloadPermission(projectId);
     String actor = authorization.actorId();
     authorization.requireResource(projectId, request.resourceId());
@@ -71,6 +74,7 @@ public class OverloadExceptionServiceProvider implements OverloadExceptionServic
   @Override
   @Transactional(readOnly = true)
   public OverloadExceptionResponse get(UUID projectId, UUID exceptionId) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, exceptionId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     return mapper.toResponse(authorization.requireOverloadException(projectId, exceptionId));
   }
@@ -79,6 +83,7 @@ public class OverloadExceptionServiceProvider implements OverloadExceptionServic
   @Transactional(readOnly = true)
   public PageResponse<OverloadExceptionResponse> list(
       UUID projectId, Integer page, Integer size, String sort) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     Pageable pageable = PagingSupport.toPageable(page, size, sort, SORTABLE);
     Page<OverloadException> result =
