@@ -84,6 +84,27 @@ Référence : [IntegrationProperties.java](file:///c:/Users/LENOVO%20T14S/Deskto
 | `DB_USER` | `spring.datasource.username` |
 | `DB_PASSWORD` | `spring.datasource.password` |
 
+### 2.6 Journalisation et masquage des secrets (KC-PM-010)
+
+Le format de log est défini une seule fois, dans
+[logback-spring.xml](file:///c:/Users/LENOVO%20T14S/Desktop/project-management-service/src/main/resources/logback-spring.xml) :
+
+```
+%clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint} %clr(%5p) %clr([%X{correlationId:-}]){magenta} %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %maskedMsg%n%wEx
+```
+
+- **Identifiant de corrélation** : `%X{correlationId:-}` (MDC posé par `CorrelationIdFilter` ; `-` si
+  absent) — traçabilité KC-PM-011.
+- **Masquage des secrets** : le mot-clé `%maskedMsg` applique
+  [MaskingConverter.java](file:///c:/Users/LENOVO%20T14S/Desktop/project-management-service/src/main/java/fr/ece/project_management_service/configs/logging/MaskingConverter.java),
+  qui remplace par `***` tout jeton précédé de `Bearer`, tout JWT compact (`eyJ…`) et toute
+  affectation de champ sensible (`client_secret`, `password`, `token`, `api_key`, `credential`…).
+
+Les **niveaux** restent pilotés par les propriétés `logging.level.*` des `application-*.yaml`
+(aucune variable d'environnement supplémentaire). Le masquage s'applique au **message formaté** ;
+la pile d'exception rendue par `%wEx` n'est pas réécrite (limite signalée — extension possible via un
+convertisseur `ThrowableProxy` dédié).
+
 ---
 
 ## 3. Contrôles de démarrage (KC-PM-008)
@@ -159,4 +180,6 @@ Couverture du lot : `JwtProperties` (`@NotBlank`), cohérence `IntegrationProper
 (`IntegrationPropertiesTest`), garde de démarrage
 (`IntegrationStartupValidatorTest` : stub autorisé en local/test ; échec en prod/staging ; échec en
 mode `rest` incomplet), câblage `IntegrationConfigTest`, validation JWT de bout en bout
-(`JwtValidationIT`).
+(`JwtValidationIT`), masquage des secrets (`MaskingConverterTest` — 8 cas : Bearer, JWT nu,
+affectations sensibles, JSON quoté, message inchangé, `null`/vide, `convert()` sur événement, non-fuite
+de bout en bout via `PatternLayout`).
