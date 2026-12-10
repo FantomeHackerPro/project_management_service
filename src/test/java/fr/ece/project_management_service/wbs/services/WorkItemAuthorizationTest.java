@@ -2,15 +2,21 @@ package fr.ece.project_management_service.wbs.services;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import fr.ece.project_management_service.common.exception.ResourceNotFoundException;
 import fr.ece.project_management_service.configs.security.CurrentActor;
+import fr.ece.project_management_service.integration.authorization.AuthorizationChain;
 import fr.ece.project_management_service.projet.services.ProjectService;
 import fr.ece.project_management_service.wbs.entities.Milestone;
 import fr.ece.project_management_service.wbs.entities.WorkItem;
 import fr.ece.project_management_service.wbs.repository.MilestoneRepository;
 import fr.ece.project_management_service.wbs.repository.WorkItemRepository;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
@@ -28,6 +34,7 @@ class WorkItemAuthorizationTest {
   @Mock private CurrentActor currentActor;
   @Mock private WorkItemRepository workItemRepository;
   @Mock private MilestoneRepository milestoneRepository;
+  @Mock private AuthorizationChain authorizationChain;
 
   private WorkItemAuthorization authorization;
   private UUID projectId;
@@ -36,7 +43,11 @@ class WorkItemAuthorizationTest {
   void setUp() {
     authorization =
         new WorkItemAuthorization(
-            projectService, currentActor, workItemRepository, milestoneRepository);
+            projectService,
+            currentActor,
+            workItemRepository,
+            milestoneRepository,
+            authorizationChain);
     projectId = UUID.randomUUID();
   }
 
@@ -102,5 +113,27 @@ class WorkItemAuthorizationTest {
 
     assertThatThrownBy(() -> authorization.requireMilestone(projectId, id))
         .isInstanceOf(ResourceNotFoundException.class);
+  }
+
+  @Test
+  void requireAuthorizedDelegatesToChainWithProjectContext() {
+    UUID workItemId = UUID.randomUUID();
+
+    authorization.requireAuthorized("wbs.item.read", "WBS_ITEM", workItemId.toString(), projectId);
+
+    verify(authorizationChain)
+        .requireAuthorized(
+            "wbs.item.read", "WBS_ITEM", workItemId.toString(), null, projectId, Map.of());
+  }
+
+  @Test
+  void requireAuthorizedPropagatesChainDenial() {
+    doThrow(new AccessDeniedException("refus"))
+        .when(authorizationChain)
+        .requireAuthorized(anyString(), anyString(), any(), any(), any(), any());
+
+    assertThatThrownBy(
+            () -> authorization.requireAuthorized("wbs.item.create", "WBS_ITEM", null, projectId))
+        .isInstanceOf(AccessDeniedException.class);
   }
 }

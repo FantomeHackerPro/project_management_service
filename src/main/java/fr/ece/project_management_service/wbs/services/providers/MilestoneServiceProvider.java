@@ -33,6 +33,8 @@ import org.springframework.transaction.annotation.Transactional;
 public class MilestoneServiceProvider implements MilestoneService {
 
   private static final Set<String> SORTABLE = Set.of("date", "name", "createdAt", "updatedAt");
+  private static final String RESOURCE_TYPE = "WBS_MILESTONE";
+  private static final String ACTION = "wbs.milestone.manage";
 
   private final MilestoneRepository milestoneRepository;
   private final WorkItemAuthorization authorization;
@@ -52,6 +54,7 @@ public class MilestoneServiceProvider implements MilestoneService {
 
   @Override
   public MilestoneResponse create(UUID projectId, MilestoneCreateRequest request) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     if (request.workItemId() != null) {
@@ -73,6 +76,7 @@ public class MilestoneServiceProvider implements MilestoneService {
   @Override
   @Transactional(readOnly = true)
   public MilestoneResponse get(UUID projectId, UUID milestoneId) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, milestoneId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     return mapper.toResponse(authorization.requireMilestone(projectId, milestoneId));
   }
@@ -81,6 +85,7 @@ public class MilestoneServiceProvider implements MilestoneService {
   @Transactional(readOnly = true)
   public PageResponse<MilestoneResponse> list(
       UUID projectId, Integer page, Integer size, String sort) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     String effectiveSort = (sort == null || sort.isBlank()) ? "date,asc" : sort;
     Pageable pageable = PagingSupport.toPageable(page, size, effectiveSort, SORTABLE);
@@ -92,6 +97,7 @@ public class MilestoneServiceProvider implements MilestoneService {
   @Override
   public MilestoneResponse update(
       UUID projectId, UUID milestoneId, MilestoneUpdateRequest request) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, milestoneId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     Milestone milestone = authorization.requireMilestone(projectId, milestoneId);
@@ -109,6 +115,7 @@ public class MilestoneServiceProvider implements MilestoneService {
 
   @Override
   public void delete(UUID projectId, UUID milestoneId) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, milestoneId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     Milestone milestone = authorization.requireMilestone(projectId, milestoneId);

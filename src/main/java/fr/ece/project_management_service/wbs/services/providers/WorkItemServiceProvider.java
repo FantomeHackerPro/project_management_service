@@ -42,6 +42,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class WorkItemServiceProvider implements WorkItemService {
 
   private static final Set<String> SORTABLE = Set.of("sortOrder", "name", "createdAt", "updatedAt");
+  private static final String RESOURCE_TYPE = "WBS_ITEM";
 
   private final WorkItemRepository workItemRepository;
   private final WorkItemAuthorization authorization;
@@ -61,6 +62,7 @@ public class WorkItemServiceProvider implements WorkItemService {
 
   @Override
   public WorkItemResponse create(UUID projectId, WorkItemCreateRequest request) {
+    authorization.requireAuthorized("wbs.item.create", RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     if (request.parentId() != null) {
@@ -88,6 +90,8 @@ public class WorkItemServiceProvider implements WorkItemService {
   @Override
   @Transactional(readOnly = true)
   public WorkItemResponse get(UUID projectId, UUID workItemId) {
+    authorization.requireAuthorized(
+        "wbs.item.read", RESOURCE_TYPE, workItemId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     return mapper.toResponse(authorization.requireWorkItem(projectId, workItemId));
   }
@@ -96,6 +100,7 @@ public class WorkItemServiceProvider implements WorkItemService {
   @Transactional(readOnly = true)
   public PageResponse<WorkItemResponse> list(
       UUID projectId, Integer page, Integer size, String sort) {
+    authorization.requireAuthorized("wbs.item.read", RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     String effectiveSort = (sort == null || sort.isBlank()) ? "sortOrder,asc" : sort;
     Pageable pageable = PagingSupport.toPageable(page, size, effectiveSort, SORTABLE);
@@ -106,6 +111,8 @@ public class WorkItemServiceProvider implements WorkItemService {
 
   @Override
   public WorkItemResponse update(UUID projectId, UUID workItemId, WorkItemUpdateRequest request) {
+    authorization.requireAuthorized(
+        "wbs.item.update", RESOURCE_TYPE, workItemId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     WorkItem item = authorization.requireWorkItem(projectId, workItemId);
@@ -124,6 +131,8 @@ public class WorkItemServiceProvider implements WorkItemService {
 
   @Override
   public WorkItemResponse move(UUID projectId, UUID workItemId, WorkItemMoveRequest request) {
+    authorization.requireAuthorized(
+        "wbs.item.move", RESOURCE_TYPE, workItemId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     WorkItem item = authorization.requireWorkItem(projectId, workItemId);
@@ -149,6 +158,8 @@ public class WorkItemServiceProvider implements WorkItemService {
 
   @Override
   public void delete(UUID projectId, UUID workItemId) {
+    authorization.requireAuthorized(
+        "wbs.item.delete", RESOURCE_TYPE, workItemId.toString(), projectId);
     authorization.requireProjectAccess(projectId);
     String actor = authorization.actorId();
     WorkItem item = authorization.requireWorkItem(projectId, workItemId);
