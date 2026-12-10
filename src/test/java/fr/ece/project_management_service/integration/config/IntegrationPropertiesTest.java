@@ -2,6 +2,8 @@ package fr.ece.project_management_service.integration.config;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import jakarta.validation.Validation;
+import jakarta.validation.Validator;
 import java.time.Duration;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
@@ -10,7 +12,10 @@ import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 class IntegrationPropertiesTest {
 
   private final ApplicationContextRunner runner =
-      new ApplicationContextRunner().withUserConfiguration(IntegrationConfig.class);
+      new ApplicationContextRunner()
+          .withUserConfiguration(IntegrationConfig.class)
+          .withBean(
+              Validator.class, () -> Validation.buildDefaultValidatorFactory().getValidator());
 
   @Test
   void appliesSafeDefaultsWhenNoPropertyIsSet() {

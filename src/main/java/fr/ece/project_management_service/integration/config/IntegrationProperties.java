@@ -1,8 +1,10 @@
 package fr.ece.project_management_service.integration.config;
 
+import jakarta.validation.constraints.AssertTrue;
 import java.time.Duration;
 import java.util.List;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.validation.annotation.Validated;
 
 /**
  * Propriétés du module {@code integration} (clients sortants Identity &amp; Security).
@@ -11,7 +13,12 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * sont pas finalisés (CON-008 / OQ-002) : chaque client fonctionne en mode {@code stub} (défaut,
  * documenté) ou {@code rest} (implémentation réelle, Client Credentials + Resilience4j). Des
  * valeurs par défaut sûres sont appliquées si une sous-propriété est absente (BP-041 / BP-042).
+ *
+ * <p>La cohérence interne (identifiants techniques partiels) est validée par {@code @Validated}
+ * (BP-042) ; l'interdiction du mode stub hors profils autorisés et la présence des paramètres
+ * requis en environnement réel relèvent du contrôle de démarrage dédié (KC-PM-008).
  */
+@Validated
 @ConfigurationProperties(prefix = "app.integration")
 public record IntegrationProperties(
     Security security,
@@ -110,6 +117,27 @@ public record IntegrationProperties(
       connectTimeout = connectTimeout == null ? Duration.ofSeconds(1) : connectTimeout;
       readTimeout = readTimeout == null ? Duration.ofSeconds(2) : readTimeout;
     }
+  }
+
+  /**
+   * Vérifie la cohérence des identifiants techniques (BP-042) : ils doivent être tous renseignés ou
+   * tous absents. Une configuration partielle (ex. {@code client-id} sans secret) fait échouer le
+   * démarrage plutôt que de produire un appel d'authentification invalide.
+   */
+  @AssertTrue(
+      message =
+          "Identifiants techniques incomplets : token-uri, client-id et client-secret doivent être"
+              + " tous renseignés ou tous absents.")
+  public boolean isClientCredentialsConsistent() {
+    boolean anyPresent =
+        !clientCredentials.tokenUri().isBlank()
+            || !clientCredentials.clientId().isBlank()
+            || !clientCredentials.clientSecret().isBlank();
+    boolean allPresent =
+        !clientCredentials.tokenUri().isBlank()
+            && !clientCredentials.clientId().isBlank()
+            && !clientCredentials.clientSecret().isBlank();
+    return !anyPresent || allPresent;
   }
 
   private static String blankTo(String value, String fallback) {

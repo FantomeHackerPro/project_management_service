@@ -43,6 +43,7 @@ public class OrganizationInvitationServiceProvider implements OrganizationInvita
 
   private static final Set<String> SORTABLE = Set.of("status", "createdAt", "expiresAt");
   private static final int TOKEN_BYTES = 32;
+  private static final String RESOURCE_TYPE = "ORGANIZATION_INVITATION";
 
   private final OrganizationInvitationRepository invitationRepository;
   private final OrganizationMembershipRepository membershipRepository;
@@ -70,6 +71,8 @@ public class OrganizationInvitationServiceProvider implements OrganizationInvita
   @Override
   public OrganizationInvitationResponse invite(
       UUID organizationId, OrganizationInvitationRequest request) {
+    authorization.requireAuthorized(
+        "organization.invitation.create", RESOURCE_TYPE, null, organizationId);
     Organization organization = authorization.requireOrganization(organizationId);
     String actor = authorization.actorId();
     authorization.requireOwnerOrPermission(
@@ -107,6 +110,8 @@ public class OrganizationInvitationServiceProvider implements OrganizationInvita
   @Transactional(readOnly = true)
   public PageResponse<OrganizationInvitationResponse> list(
       UUID organizationId, Integer page, Integer size, String sort) {
+    authorization.requireAuthorized(
+        "organization.invitation.read", RESOURCE_TYPE, null, organizationId);
     Organization organization = authorization.requireOrganization(organizationId);
     String actor = authorization.actorId();
     authorization.requireOwnerOrPermission(
@@ -118,6 +123,8 @@ public class OrganizationInvitationServiceProvider implements OrganizationInvita
 
   @Override
   public OrganizationInvitationResponse accept(UUID organizationId, UUID invitationId) {
+    authorization.requireAuthorized(
+        "organization.invitation.respond", RESOURCE_TYPE, invitationId.toString(), organizationId);
     authorization.requireOrganization(organizationId);
     OrganizationInvitation invitation = requireInvitation(organizationId, invitationId);
     String actor = authorization.actorId();
@@ -145,6 +152,8 @@ public class OrganizationInvitationServiceProvider implements OrganizationInvita
 
   @Override
   public OrganizationInvitationResponse decline(UUID organizationId, UUID invitationId) {
+    authorization.requireAuthorized(
+        "organization.invitation.respond", RESOURCE_TYPE, invitationId.toString(), organizationId);
     authorization.requireOrganization(organizationId);
     OrganizationInvitation invitation = requireInvitation(organizationId, invitationId);
     String actor = authorization.actorId();

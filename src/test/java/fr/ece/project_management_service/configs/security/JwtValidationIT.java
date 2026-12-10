@@ -154,6 +154,22 @@ class JwtValidationIT extends AbstractPostgresIT {
         .andExpect(status().isUnauthorized());
   }
 
+  @Test
+  void tokenWithoutSubjectIsRejectedWith401() throws Exception {
+    JWTClaimsSet claims =
+        new JWTClaimsSet.Builder()
+            .issuer(ISSUER)
+            .audience(AUDIENCE)
+            .issueTime(Date.from(Instant.now()))
+            .expirationTime(Date.from(Instant.now().plusSeconds(300)))
+            .build();
+    mockMvc
+        .perform(
+            get("/api/v1/_test/ping")
+                .header(HttpHeaders.AUTHORIZATION, bearer(sign(SIGNING_KEY, claims))))
+        .andExpect(status().isUnauthorized());
+  }
+
   private static JWTClaimsSet.Builder baseClaims() {
     return new JWTClaimsSet.Builder()
         .issuer(ISSUER)

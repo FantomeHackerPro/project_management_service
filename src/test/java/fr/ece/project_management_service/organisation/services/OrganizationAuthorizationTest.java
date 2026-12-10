@@ -2,16 +2,22 @@ package fr.ece.project_management_service.organisation.services;
 
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import fr.ece.project_management_service.common.exception.ResourceNotFoundException;
 import fr.ece.project_management_service.configs.security.CurrentActor;
 import fr.ece.project_management_service.enums.MembershipStatus;
+import fr.ece.project_management_service.integration.authorization.AuthorizationChain;
 import fr.ece.project_management_service.organisation.entities.Organization;
 import fr.ece.project_management_service.organisation.entities.OrganizationPermissionCode;
 import fr.ece.project_management_service.organisation.repository.OrganizationMembershipRepository;
 import fr.ece.project_management_service.organisation.repository.OrganizationPermissionGrantRepository;
 import fr.ece.project_management_service.organisation.repository.OrganizationRepository;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
@@ -29,6 +35,7 @@ class OrganizationAuthorizationTest {
   @Mock private OrganizationMembershipRepository membershipRepository;
   @Mock private OrganizationPermissionGrantRepository permissionGrantRepository;
   @Mock private CurrentActor currentActor;
+  @Mock private AuthorizationChain authorizationChain;
 
   private OrganizationAuthorization authorization;
 
@@ -36,7 +43,11 @@ class OrganizationAuthorizationTest {
   void setUp() {
     authorization =
         new OrganizationAuthorization(
-            organizationRepository, membershipRepository, permissionGrantRepository, currentActor);
+            organizationRepository,
+            membershipRepository,
+            permissionGrantRepository,
+            currentActor,
+            authorizationChain);
   }
 
   private Organization ownedBy(String owner) {
@@ -118,6 +129,37 @@ class OrganizationAuthorizationTest {
             () ->
                 authorization.requireOwnerOrPermission(
                     organization, "bob", OrganizationPermissionCode.MANAGE_MEMBERS))
+        .isInstanceOf(AccessDeniedException.class);
+  }
+
+  @Test
+  void requireAuthorizedDelegatesToChainWithOrganizationContext() {
+    UUID organizationId = UUID.randomUUID();
+
+    authorization.requireAuthorized(
+        "organization.read", "ORGANIZATION", organizationId.toString(), organizationId);
+
+    verify(authorizationChain)
+        .requireAuthorized(
+            "organization.read",
+            "ORGANIZATION",
+            organizationId.toString(),
+            organizationId,
+            null,
+            Map.of());
+  }
+
+  @Test
+  void requireAuthorizedPropagatesChainDenial() {
+    UUID organizationId = UUID.randomUUID();
+    doThrow(new AccessDeniedException("refus"))
+        .when(authorizationChain)
+        .requireAuthorized(anyString(), anyString(), any(), any(), any(), any());
+
+    assertThatThrownBy(
+            () ->
+                authorization.requireAuthorized(
+                    "organization.create", "ORGANIZATION", null, organizationId))
         .isInstanceOf(AccessDeniedException.class);
   }
 }

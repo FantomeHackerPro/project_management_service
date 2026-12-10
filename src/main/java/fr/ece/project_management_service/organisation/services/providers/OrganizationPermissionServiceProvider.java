@@ -29,6 +29,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class OrganizationPermissionServiceProvider implements OrganizationPermissionService {
 
   private static final Set<String> SORTABLE = Set.of("createdAt", "permissionCode", "adminUserId");
+  private static final String RESOURCE_TYPE = "ORGANIZATION_PERMISSION_GRANT";
 
   private final OrganizationPermissionGrantRepository permissionGrantRepository;
   private final OrganizationAuthorization authorization;
@@ -49,6 +50,8 @@ public class OrganizationPermissionServiceProvider implements OrganizationPermis
   @Override
   public OrganizationPermissionResponse grant(
       UUID organizationId, OrganizationPermissionGrantRequest request) {
+    authorization.requireAuthorized(
+        "organization.permission.manage", RESOURCE_TYPE, null, organizationId);
     Organization organization = authorization.requireOrganization(organizationId);
     String actor = authorization.actorId();
     authorization.requireOwner(organization, actor);
@@ -83,6 +86,8 @@ public class OrganizationPermissionServiceProvider implements OrganizationPermis
   @Transactional(readOnly = true)
   public PageResponse<OrganizationPermissionResponse> list(
       UUID organizationId, Integer page, Integer size, String sort) {
+    authorization.requireAuthorized(
+        "organization.permission.read", RESOURCE_TYPE, null, organizationId);
     Organization organization = authorization.requireOrganization(organizationId);
     String actor = authorization.actorId();
     authorization.requireOwner(organization, actor);
@@ -94,6 +99,8 @@ public class OrganizationPermissionServiceProvider implements OrganizationPermis
 
   @Override
   public void revoke(UUID organizationId, UUID grantId) {
+    authorization.requireAuthorized(
+        "organization.permission.manage", RESOURCE_TYPE, grantId.toString(), organizationId);
     Organization organization = authorization.requireOrganization(organizationId);
     String actor = authorization.actorId();
     authorization.requireOwner(organization, actor);

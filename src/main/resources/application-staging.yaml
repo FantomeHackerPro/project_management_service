@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    show-sql: false
+
+# Profil d'intégration (staging) : environnement réel, distinct de local. Le mode stub y est
+# interdit (KC-PM-008) ; les clients Security/Identity doivent être forcés en mode `rest` et
+# entièrement paramétrés (SECURITY_CLIENT_MODE=rest, IDENTITY_CLIENT_MODE=rest, URLs, Client
+# Credentials) sinon le démarrage échoue (IntegrationStartupValidator).
+# TLS terminé en amont (ingress/LB) : le protocole réel est lu dans X-Forwarded-Proto (SEC-012).
+server:
+  forward-headers-strategy: framework
+
+app:
+  security:
+    require-https: true
+
+logging:
+  level:
+    root: INFO
+    fr.ece.project_management_service: INFO
+
+management:
+  endpoint:
+    health:
+      show-details: never

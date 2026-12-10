@@ -30,6 +30,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class OrganizationServiceProvider implements OrganizationService {
 
   private static final Set<String> SORTABLE = Set.of("name", "status", "createdAt", "updatedAt");
+  private static final String RESOURCE_TYPE = "ORGANIZATION";
 
   private final OrganizationRepository organizationRepository;
   private final OrganizationAuthorization authorization;
@@ -49,6 +50,7 @@ public class OrganizationServiceProvider implements OrganizationService {
 
   @Override
   public OrganizationResponse create(OrganizationCreateRequest request) {
+    authorization.requireAuthorized("organization.create", RESOURCE_TYPE, null, null);
     String actor = authorization.actorId();
     Organization organization = new Organization();
     organization.setName(request.name());
@@ -65,6 +67,8 @@ public class OrganizationServiceProvider implements OrganizationService {
   @Override
   @Transactional(readOnly = true)
   public OrganizationResponse get(UUID organizationId) {
+    authorization.requireAuthorized(
+        "organization.read", RESOURCE_TYPE, organizationId.toString(), organizationId);
     Organization organization = authorization.requireOrganization(organizationId);
     authorization.requireViewable(organization, authorization.actorId());
     return mapper.toResponse(organization);
@@ -72,6 +76,8 @@ public class OrganizationServiceProvider implements OrganizationService {
 
   @Override
   public OrganizationResponse update(UUID organizationId, OrganizationUpdateRequest request) {
+    authorization.requireAuthorized(
+        "organization.update", RESOURCE_TYPE, organizationId.toString(), organizationId);
     Organization organization = authorization.requireOrganization(organizationId);
     String actor = authorization.actorId();
     authorization.requireOwnerOrPermission(
@@ -92,6 +98,7 @@ public class OrganizationServiceProvider implements OrganizationService {
   @Override
   @Transactional(readOnly = true)
   public PageResponse<OrganizationResponse> listVisible(Integer page, Integer size, String sort) {
+    authorization.requireAuthorized("organization.read", RESOURCE_TYPE, null, null);
     String actor = authorization.actorId();
     Pageable pageable = PagingSupport.toPageable(page, size, sort, SORTABLE);
     Page<Organization> result =

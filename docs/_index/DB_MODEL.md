@@ -32,7 +32,7 @@
 
 ## 2. Tables (vue d'ensemble)
 
-| Module | Table | Rôle | Migration indicative |
+| Module | Table | Rôle | Migration (réelle) |
 |---|---|---|---|
 | organisation | `organization` | Organisation | `V2__organisation.sql` |
 | organisation | `organization_invitation` | Invitation à rejoindre une organisation | `V2__organisation.sql` |
@@ -40,24 +40,29 @@
 | organisation | `organization_permission_grant` | Permission explicite attribuée à un Admin | `V2__organisation.sql` |
 | projet | `project` | Projet | `V3__projet.sql` |
 | projet | `project_membership` | Adhésion/rôle d'un utilisateur à un projet | `V3__projet.sql` |
-| wbs | `work_item` | Élément WBS (activité/tâche/sous-tâche) | `V4__wbs.sql` |
-| wbs | `milestone` | Jalon | `V4__wbs.sql` |
-| planification | `dependency` | Dépendance FS/SS/FF/SF entre activités | `V5__planification.sql` |
-| planification | `calendar` | Calendrier (projet/équipe/ressource) | `V5__planification.sql` |
-| planification | `calendar_exception` | Exception de calendrier | `V5__planification.sql` |
-| planification | `constraint` | Contrainte de dates | `V5__planification.sql` |
-| planification | `baseline` | Référence de planification approuvée | `V5__planification.sql` |
-| planification | `baseline_item` | Données figées d'un élément de baseline | `V5__planification.sql` |
-| ressource | `resource` | Ressource de projet | `V6__ressource.sql` |
-| ressource | `resource_assignment` | Affectation ressource ↔ activité | `V6__ressource.sql` |
-| ressource | `overload_exception` | Exception de surcharge autorisée et auditée | `V6__ressource.sql` |
-| finance | `budget` | Enveloppe budgétaire d'un projet | `V7__finance.sql` |
-| finance | `cost_record` | Coût planifié/réalisé | `V7__finance.sql` |
-| execution | `execution_update` | Mise à jour d'avancement / exécution | `V8__execution.sql` |
-| audit | `audit_record` | Journal des opérations sensibles | `V9__audit.sql` |
+| audit | `audit_record` | Journal des opérations sensibles | `V4__audit.sql` |
+| wbs | `work_item` | Élément WBS (activité/tâche/sous-tâche) | `V5__wbs.sql` |
+| wbs | `milestone` | Jalon | `V5__wbs.sql` |
+| planification | `dependency` | Dépendance FS/SS/FF/SF entre activités | `V6__planification.sql` |
+| planification | `calendar` | Calendrier (projet/équipe/ressource) | `V6__planification.sql` |
+| planification | `calendar_exception` | Exception de calendrier | `V6__planification.sql` |
+| planification | `constraint` | Contrainte de dates (table `date_constraint` — `constraint` est un mot réservé SQL) | `V6__planification.sql` |
+| planification | `baseline` | Référence de planification approuvée | `V6__planification.sql` |
+| planification | `baseline_item` | Données figées d'un élément de baseline | `V6__planification.sql` |
+| ressource | `resource` | Ressource de projet | `V7__ressource.sql` |
+| ressource | `resource_assignment` | Affectation ressource ↔ activité | `V7__ressource.sql` |
+| ressource | `overload_exception` | Exception de surcharge autorisée et auditée | `V7__ressource.sql` |
+| finance | `budget` | Enveloppe budgétaire d'un projet | `V8__finance.sql` |
+| finance | `cost_record` | Coût planifié/réalisé | `V8__finance.sql` |
+| execution | `execution_update` | Mise à jour d'avancement / exécution | `V9__execution.sql` |
 
 > Total : **21 tables** métier + extensions (`pgcrypto`). Ces tables couvrent le modèle conceptuel
 > §9 et les besoins dérivés (permissions Admin, items de baseline, exceptions de surcharge).
+>
+> **Numérotation Flyway = ordre de construction** (et non l'ordre du modèle conceptuel §9) : `V1`
+> socle, `V2` organisation, `V3` projet, `V4` audit, `V5` wbs, `V6` planification, `V7` ressource,
+> `V8` finance, `V9` execution. Cette colonne reflète la numérotation **réellement** appliquée
+> (cf. journal `TRACEABILITY.md` §10 pour le détail des réajustements).
 
 ## 3. Détail des tables
 

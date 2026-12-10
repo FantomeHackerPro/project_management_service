@@ -10,3 +10,14 @@ logging:
   level:
     root: INFO
     fr.ece.project_management_service: DEBUG
+
+# Profil local : stub autorisé (KC-PM-008). Depuis le câblage de la chaîne d'autorisation
+# (KC-PM-005/007), le stub doit autoriser explicitement pour que les flux locaux fonctionnent :
+# le statut par défaut du stub serait sinon un refus (fail closed). Le défaut fail-closed reste la
+# valeur de base (application.yaml) ; seuls local/test le surchargent.
+app:
+  integration:
+    identity:
+      stub-status: ACTIVE
+    security:
+      stub-decision: ALLOW

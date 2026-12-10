@@ -3,11 +3,13 @@ package fr.ece.project_management_service.organisation.services;
 import fr.ece.project_management_service.common.exception.ResourceNotFoundException;
 import fr.ece.project_management_service.configs.security.CurrentActor;
 import fr.ece.project_management_service.enums.MembershipStatus;
+import fr.ece.project_management_service.integration.authorization.AuthorizationChain;
 import fr.ece.project_management_service.organisation.entities.Organization;
 import fr.ece.project_management_service.organisation.entities.OrganizationPermissionCode;
 import fr.ece.project_management_service.organisation.repository.OrganizationMembershipRepository;
 import fr.ece.project_management_service.organisation.repository.OrganizationPermissionGrantRepository;
 import fr.ece.project_management_service.organisation.repository.OrganizationRepository;
+import java.util.Map;
 import java.util.UUID;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Component;
@@ -21,9 +23,14 @@ import org.springframework.stereotype.Component;
  * AccessDeniedException} (fail closed → 403), ce qui empêche toute fuite d'information (404 plutôt
  * que 403 pour l'existence, 403 pour la visibilité/auteurisation).
  *
+ * <p>Depuis le câblage de la chaîne d'autorisation (KC-PM-005/007), les opérations protégées
+ * commencent par {@link #requireAuthorized} qui vérifie le statut du compte ASPEN (Identity) puis
+ * la décision du Security Service ({@code AuthorizationChain}). Le périmètre local décrit ci-dessus
+ * constitue le <strong>troisième maillon</strong>, appliqué ensuite.
+ *
  * <p><strong>OQ-001</strong> : la matrice exacte des permissions et des opérations Owner-only est
- * un point ouvert. Le défaut retenu est un contrôle <strong>local</strong> remplaçable : le module
- * {@code integration} (non encore implémenté) déléguera à terme les décisions au Security Service.
+ * un point ouvert ; ces contrôles locaux restent un défaut remplaçable par la décision du Security
+ * Service.
  */
 @Component
 public class OrganizationAuthorization {
@@ -32,21 +39,42 @@ public class OrganizationAuthorization {
   private final OrganizationMembershipRepository membershipRepository;
   private final OrganizationPermissionGrantRepository permissionGrantRepository;
   private final CurrentActor currentActor;
+  private final AuthorizationChain authorizationChain;
 
   public OrganizationAuthorization(
       OrganizationRepository organizationRepository,
       OrganizationMembershipRepository membershipRepository,
       OrganizationPermissionGrantRepository permissionGrantRepository,
-      CurrentActor currentActor) {
+      CurrentActor currentActor,
+      AuthorizationChain authorizationChain) {
     this.organizationRepository = organizationRepository;
     this.membershipRepository = membershipRepository;
     this.permissionGrantRepository = permissionGrantRepository;
     this.currentActor = currentActor;
+    this.authorizationChain = authorizationChain;
   }
 
   /** Identifiant de l'acteur authentifié (claim {@code sub}). */
   public String actorId() {
     return currentActor.userId();
+  }
+
+  /**
+   * Maillons 1 et 2 de la chaîne d'autorisation (statut du compte ASPEN puis décision Security —
+   * KC-PM-005/007) pour une opération du module {@code organisation}.
+   *
+   * <p>Le maillon 3 (périmètre local) est porté par {@link #requireViewable}, {@link #requireOwner}
+   * et {@link #requireOwnerOrPermission}, appliqués <strong>après</strong> cet appel.
+   *
+   * @param action action soumise à autorisation (par ex. {@code organization.create})
+   * @param resourceType type de ressource visée (par ex. {@code ORGANIZATION})
+   * @param resourceId identifiant de la ressource visée (peut être {@code null})
+   * @param organizationId contexte organisation (peut être {@code null})
+   */
+  public void requireAuthorized(
+      String action, String resourceType, String resourceId, UUID organizationId) {
+    authorizationChain.requireAuthorized(
+        action, resourceType, resourceId, organizationId, null, Map.of());
   }
 
   /** Charge une organisation non supprimée ou lève 404 (sans révéler son existence à un tiers). */

@@ -55,7 +55,8 @@ app:
   security:
     jwt:
       issuer: ${JWT_ISSUER:https://keycloak.local/realms/aspen}
-      audience: ${JWT_AUDIENCE:aspen-api}
+      # Audience dédiée du service (KC-PM-001). À confirmer via le realm export (OQ-A/OQ-B).
+      audience: ${JWT_AUDIENCE:aspen-project-api}
       jwk-set-uri: ${JWT_JWK_SET_URI:https://keycloak.local/realms/aspen/protocol/openid-connect/certs}
     # TLS exigé hors local (SEC-012) : activé en profil prod.
     require-https: ${SECURITY_REQUIRE_HTTPS:false}

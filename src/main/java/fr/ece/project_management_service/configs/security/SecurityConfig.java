@@ -98,10 +98,12 @@ public class SecurityConfig {
 
   /**
    * Décodeur JWT validant la signature via le JWKS, l'algorithme RS256 imposé, l'émetteur,
-   * l'audience et l'expiration (KCB-002/003, SEC-010/011).
+   * l'audience, l'expiration et la présence du claim {@code sub} (KCB-002/003, SEC-010/011,
+   * KC-PM-001).
    *
    * <p>Le JWKS est résolu paresseusement (au premier jeton), ce qui permet un démarrage sans
-   * dépendance à la disponibilité immédiate de Keycloak.
+   * dépendance à la disponibilité immédiate de Keycloak. En cas d'indisponibilité du JWKS, le jeton
+   * est rejeté (fail closed) : aucune acceptation permissive (KC-PM-001).
    */
   @Bean
   JwtDecoder jwtDecoder(JwtProperties properties) {
@@ -115,7 +117,12 @@ public class SecurityConfig {
         new JwtClaimValidator<List<String>>(
             JwtClaimNames.AUD,
             audience -> audience != null && audience.contains(properties.audience()));
-    decoder.setJwtValidator(new DelegatingOAuth2TokenValidator<>(withIssuer, withAudience));
+    // Le claim `sub` (identifiant Keycloak) est obligatoire : un jeton sans sujet est rejeté.
+    OAuth2TokenValidator<Jwt> withSubject =
+        new JwtClaimValidator<String>(
+            JwtClaimNames.SUB, subject -> subject != null && !subject.isBlank());
+    decoder.setJwtValidator(
+        new DelegatingOAuth2TokenValidator<>(withIssuer, withAudience, withSubject));
     return decoder;
   }
 }

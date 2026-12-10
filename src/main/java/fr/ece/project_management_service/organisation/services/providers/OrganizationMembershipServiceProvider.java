@@ -33,6 +33,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class OrganizationMembershipServiceProvider implements OrganizationMembershipService {
 
   private static final Set<String> SORTABLE = Set.of("status", "createdAt", "joinedAt");
+  private static final String RESOURCE_TYPE = "ORGANIZATION_MEMBERSHIP";
 
   private final OrganizationMembershipRepository membershipRepository;
   private final OrganizationAuthorization authorization;
@@ -54,6 +55,8 @@ public class OrganizationMembershipServiceProvider implements OrganizationMember
   @Transactional(readOnly = true)
   public PageResponse<OrganizationMembershipResponse> list(
       UUID organizationId, Integer page, Integer size, String sort) {
+    authorization.requireAuthorized(
+        "organization.membership.read", RESOURCE_TYPE, null, organizationId);
     Organization organization = authorization.requireOrganization(organizationId);
     String actor = authorization.actorId();
     authorization.requireOwnerOrPermission(
@@ -66,6 +69,8 @@ public class OrganizationMembershipServiceProvider implements OrganizationMember
   @Override
   public OrganizationMembershipResponse add(
       UUID organizationId, OrganizationMemberAddRequest request) {
+    authorization.requireAuthorized(
+        "organization.membership.manage", RESOURCE_TYPE, null, organizationId);
     Organization organization = authorization.requireOrganization(organizationId);
     String actor = authorization.actorId();
     authorization.requireOwnerOrPermission(
@@ -104,6 +109,8 @@ public class OrganizationMembershipServiceProvider implements OrganizationMember
   @Override
   public OrganizationMembershipResponse updateStatus(
       UUID organizationId, UUID membershipId, OrganizationMembershipUpdateRequest request) {
+    authorization.requireAuthorized(
+        "organization.membership.manage", RESOURCE_TYPE, membershipId.toString(), organizationId);
     Organization organization = authorization.requireOrganization(organizationId);
     String actor = authorization.actorId();
     authorization.requireOwnerOrPermission(
@@ -123,6 +130,8 @@ public class OrganizationMembershipServiceProvider implements OrganizationMember
 
   @Override
   public void remove(UUID organizationId, UUID membershipId) {
+    authorization.requireAuthorized(
+        "organization.membership.manage", RESOURCE_TYPE, membershipId.toString(), organizationId);
     Organization organization = authorization.requireOrganization(organizationId);
     String actor = authorization.actorId();
     authorization.requireOwnerOrPermission(

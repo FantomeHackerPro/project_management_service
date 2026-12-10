@@ -21,16 +21,18 @@
 
 | Lot | Thème | Modules | Migrations | Dépend de |
 |---|---|---|---|---|
-| **L1** | Fondations | `configs`, `common`, `enums` (minimal) | `V1__baseline.sql` | — |
-| **L2** | Organisation & projets | `organisation`, `projet`, `audit`, `integration` | `V2__organisation.sql`, `V3__projet.sql`, `V9__audit.sql` | L1 |
-| **L3** | Planification | `wbs`, `planification` | `V4__wbs.sql`, `V5__planification.sql` | L2 |
-| **L4** | Ressources & finances | `ressource`, `finance` | `V6__ressource.sql`, `V7__finance.sql` | L3 |
-| **L5** | Exécution & reporting | `execution`, `reporting` | `V8__execution.sql` | L4 |
+| **L1** | Fondations | `configs`, `common`, `enums` (minimal) | `V1__foundation.sql` | — |
+| **L2** | Organisation & projets | `organisation`, `projet`, `audit`, `integration` | `V2__organisation.sql`, `V3__projet.sql`, `V4__audit.sql` | L1 |
+| **L3** | Planification | `wbs`, `planification` | `V5__wbs.sql`, `V6__planification.sql` | L2 |
+| **L4** | Ressources & finances | `ressource`, `finance` | `V7__ressource.sql`, `V8__finance.sql` | L3 |
+| **L5** | Exécution & reporting | `execution`, `reporting` | `V9__execution.sql` | L4 |
 | **L6** | Durcissement | transverse (tous modules) | — (durcissement) | L5 |
 
-> Numérotation des migrations volontairement **par lot** et non par ordre de création : `audit` (L2)
-> porte le numéro `V9` pour laisser `V4..V8` aux modules métier postérieurs. Alternativement, `audit`
-> peut être migré en `V2b`. **À valider** (voir OQ-030) — le défaut retenu reste `V9__audit.sql`.
+> **Numérotation des migrations (résolu)** : la numérotation initialement « par lot » (`audit` = `V9`)
+> a été remplacée par un ordre **séquentiel de construction** (`V1` socle, `V2` organisation,
+> `V3` projet, `V4` audit, `V5` wbs, `V6` planification, `V7` ressource, `V8` finance, `V9` execution)
+> afin d'éviter les trous et de respecter l'ordre d'application Flyway. Voir OQ-030 et
+> `TRACEABILITY.md` §10 (les réajustements y sont tracés module par module).
 
 ---
 
@@ -47,21 +49,22 @@ uniformes, observabilité.
     observabilité (Actuator/Micrometer), `logging` (`CorrelationId`).
   - `common` : exceptions métier transverses.
   - `enums` : énumérations partagées minimales (à étendre aux lots suivants).
-- **Migrations** : `V1__baseline.sql` — extensions (`pgcrypto`), conventions, éventuelle table technique.
+- **Migrations** : `V1__foundation.sql` — extensions (`pgcrypto`), conventions, éventuelle table technique.
 - **Endpoints** : aucun endpoint métier. Exposés : `/actuator/health|liveness|readiness|metrics|info`,
   `/v3/api-docs`, `/swagger-ui.html`.
 - **Exigences** : PMS-NFR-002/003/004/008 ; KCB-001..004, KCB-010..013 ;
   SEC-001..015, SEC-022 ; BP-003/007/010..014/016/018/020/021/022/026/036..043 ; ARC-001/002/015 ;
   CON-001/002.
-- **DoD** :
-  - [ ] `SpringBootTest` de contexte **vert** ; application démarrable en profil `local`.
-  - [ ] JWT validé localement : signature JWKS, `issuer`, `audience`, `expiration`, algo imposé (`none` refusé).
-  - [ ] 401 JSON sans jeton / jeton invalide / expiré / mauvaise audience ; 403 JSON si droit insuffisant.
-  - [ ] Token Google refusé (401) ; aucun token/secret dans les logs.
-  - [ ] Format d'erreur unique + `correlationId` propagé ; 413 si payload surdimensionné.
-  - [ ] `/actuator/health` inclut le check PostgreSQL ; OpenAPI accessible.
-  - [ ] `FlywayMigrationIT` vert sur base vierge (Testcontainers).
-  - [ ] `mvnw.cmd verify` **vert** (Spotless + JaCoCo).
+- **DoD** : **(atteint — voir `TRACEABILITY.md` §1)**
+  - [x] `SpringBootTest` de contexte **vert** ; application démarrable en profil `local`.
+  - [x] JWT validé localement : signature JWKS, `issuer`, `audience`, `expiration`, algo imposé (`none` refusé).
+  - [x] 401 JSON sans jeton / jeton invalide / expiré / mauvaise audience ; 403 JSON si droit insuffisant.
+  - [x] Token Google refusé (401) ; mécanisme applicatif sans token/secret dans les logs
+        (masquage transverse des logs encore ouvert — OQ-032 / RULES_CHECKLIST R-SEC-10).
+  - [x] Format d'erreur unique + `correlationId` propagé ; 413 si payload surdimensionné.
+  - [x] `/actuator/health` inclut le check PostgreSQL ; OpenAPI accessible.
+  - [x] `FlywayMigrationIT` vert sur base vierge (Testcontainers).
+  - [x] `mvnw.cmd verify` **vert** (Spotless + JaCoCo).
 
 ## 2. Lot 2 — Organisation & projets
 
