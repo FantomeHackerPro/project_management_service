@@ -35,6 +35,10 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class ScheduleViewServiceProvider implements ScheduleViewService {
 
+  private static final String SCHEDULE_RESOURCE_TYPE = "REPORTING_SCHEDULE_VIEW";
+  private static final String PROGRESS_RESOURCE_TYPE = "REPORTING_PROGRESS_VIEW";
+  private static final String ACTION = "reporting.read";
+
   private final ReportingAuthorization authorization;
   private final WorkItemService workItemService;
   private final VarianceService varianceService;
@@ -54,6 +58,7 @@ public class ScheduleViewServiceProvider implements ScheduleViewService {
   @Override
   public ScheduleViewResponse scheduleView(
       UUID projectId, WorkItemStatus status, WorkItemType type) {
+    authorization.requireAuthorized(ACTION, SCHEDULE_RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
 
     Map<UUID, VarianceResponse> variancesById =
@@ -73,6 +78,7 @@ public class ScheduleViewServiceProvider implements ScheduleViewService {
 
   @Override
   public List<ProgressResponse> progressView(UUID projectId) {
+    authorization.requireAuthorized(ACTION, PROGRESS_RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     return progressService.projectProgress(projectId);
   }

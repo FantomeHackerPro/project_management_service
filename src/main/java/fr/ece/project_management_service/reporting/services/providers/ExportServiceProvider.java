@@ -31,6 +31,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class ExportServiceProvider implements ExportService {
 
+  private static final String RESOURCE_TYPE = "REPORTING_EXPORT";
+  private static final String ACTION = "reporting.export";
+
   private static final List<String> HEADERS =
       List.of(
           "workItemId",
@@ -66,6 +69,7 @@ public class ExportServiceProvider implements ExportService {
 
   @Override
   public ExportedReport export(UUID projectId, ExportFormat format, boolean share) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
     ExportFormat resolved = format == null ? ExportFormat.CSV : format;
     Exporter exporter = exporters.get(resolved);

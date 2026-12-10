@@ -36,6 +36,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class DashboardServiceProvider implements DashboardService {
 
+  private static final String RESOURCE_TYPE = "REPORTING_DASHBOARD";
+  private static final String ACTION = "reporting.read";
+
   private final ReportingAuthorization authorization;
   private final WorkItemService workItemService;
   private final ProgressService progressService;
@@ -57,6 +60,7 @@ public class DashboardServiceProvider implements DashboardService {
 
   @Override
   public ProjectDashboardResponse projectDashboard(UUID projectId) {
+    authorization.requireAuthorized(ACTION, RESOURCE_TYPE, null, projectId);
     authorization.requireProjectAccess(projectId);
 
     List<WorkItemResponse> workItems = allWorkItems(projectId);
