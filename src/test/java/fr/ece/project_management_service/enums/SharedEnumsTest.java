@@ -28,11 +28,13 @@ class SharedEnumsTest {
           BudgetType.class,
           CostCategory.class,
           ExecutionStatus.class,
-          AuditAction.class);
+          AuditAction.class,
+          Decision.class,
+          ScopeType.class);
 
   @Test
   void everySharedEnumDeclaresAtLeastOneConstant() {
-    assertThat(SHARED_ENUMS).hasSize(13);
+    assertThat(SHARED_ENUMS).hasSize(15);
     for (Class<? extends Enum<?>> type : SHARED_ENUMS) {
       assertThat(type.getEnumConstants()).as(type.getSimpleName()).isNotEmpty();
     }

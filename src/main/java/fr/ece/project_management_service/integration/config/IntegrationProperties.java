@@ -9,10 +9,12 @@ import org.springframework.validation.annotation.Validated;
 /**
  * Propriétés du module {@code integration} (clients sortants Identity &amp; Security).
  *
- * <p>Préfixe {@code app.integration}. Les contrats REST/JSON Identity ↔ PMS et Security ↔ PMS ne
- * sont pas finalisés (CON-008 / OQ-002) : chaque client fonctionne en mode {@code stub} (défaut,
- * documenté) ou {@code rest} (implémentation réelle, Client Credentials + Resilience4j). Des
- * valeurs par défaut sûres sont appliquées si une sous-propriété est absente (BP-041 / BP-042).
+ * <p>Préfixe {@code app.integration}. Le contrat du client Security est celui du PRD §6 (route
+ * {@code /api/v1/authorization/decisions}) et le flux de décision transmet le JWT utilisateur
+ * entrant, sans identité de service (option B, PRD §4/§10) : les identités techniques (Client
+ * Credentials) ne servent plus qu'aux appels Identity. Chaque client fonctionne en mode {@code
+ * stub} (défaut, documenté) ou {@code rest} (implémentation réelle, Resilience4j). Des valeurs par
+ * défaut sûres sont appliquées si une sous-propriété est absente (BP-041 / BP-042).
  *
  * <p>La cohérence interne (identifiants techniques partiels) est validée par {@code @Validated}
  * (BP-042) ; l'interdiction du mode stub hors profils autorisés et la présence des paramètres
@@ -44,13 +46,13 @@ public record IntegrationProperties(
   public record Security(String mode, String baseUrl, String decisionPath, String stubDecision) {
 
     public static Security defaults() {
-      return new Security(MODE_STUB, "", "/api/v1/decisions", "DENY");
+      return new Security(MODE_STUB, "", "/api/v1/authorization/decisions", "DENY");
     }
 
     public Security {
       mode = blankTo(mode, MODE_STUB);
       baseUrl = baseUrl == null ? "" : baseUrl;
-      decisionPath = blankTo(decisionPath, "/api/v1/decisions");
+      decisionPath = blankTo(decisionPath, "/api/v1/authorization/decisions");
       stubDecision = blankTo(stubDecision, "DENY");
     }
   }

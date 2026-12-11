@@ -55,6 +55,22 @@ class MaskingConverterTest {
   }
 
   @Test
+  void authorizationHeaderValueIsMaskedEvenWithoutBearerScheme() {
+    String masked = MaskingConverter.mask("Authorization: opaque-token-123");
+
+    assertThat(masked).isEqualTo("Authorization: " + MaskingConverter.MASK);
+    assertThat(masked).doesNotContain("opaque-token-123");
+  }
+
+  @Test
+  void authorizationHeaderIsMaskedWhateverTheSeparatorOrCase() {
+    String masked = MaskingConverter.mask("authorization=bearer " + JWT);
+
+    assertThat(masked).isEqualTo("authorization=bearer " + MaskingConverter.MASK);
+    assertThat(masked).doesNotContain(JWT);
+  }
+
+  @Test
   void quotedJsonSecretIsMasked() {
     String masked = MaskingConverter.mask("{\"client_secret\":\"" + CLIENT_SECRET + "\"}");
 

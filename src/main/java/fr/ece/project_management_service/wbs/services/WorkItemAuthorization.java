@@ -2,7 +2,7 @@ package fr.ece.project_management_service.wbs.services;
 
 import fr.ece.project_management_service.common.exception.ResourceNotFoundException;
 import fr.ece.project_management_service.configs.security.CurrentActor;
-import fr.ece.project_management_service.integration.authorization.AuthorizationChain;
+import fr.ece.project_management_service.integration.authorization.AuthorizationService;
 import fr.ece.project_management_service.projet.services.ProjectService;
 import fr.ece.project_management_service.wbs.entities.Milestone;
 import fr.ece.project_management_service.wbs.entities.WorkItem;
@@ -24,7 +24,7 @@ import org.springframework.stereotype.Component;
  *
  * <p>Depuis le câblage de la chaîne d'autorisation (KC-PM-005/007), les opérations protégées
  * commencent par {@link #requireAuthorized} qui vérifie le statut du compte ASPEN (Identity) puis
- * la décision du Security Service ({@code AuthorizationChain}). L'accès projet décrit ci-dessus
+ * la décision du Security Service ({@code AuthorizationService}). L'accès projet décrit ci-dessus
  * ({@link #requireProjectAccess}) est le <strong>troisième maillon</strong>, appliqué ensuite.
  *
  * <p><strong>OQ-001</strong> : la matrice exacte des droits sur le WBS est un point ouvert. Le
@@ -38,19 +38,19 @@ public class WorkItemAuthorization {
   private final CurrentActor currentActor;
   private final WorkItemRepository workItemRepository;
   private final MilestoneRepository milestoneRepository;
-  private final AuthorizationChain authorizationChain;
+  private final AuthorizationService authorizationService;
 
   public WorkItemAuthorization(
       ProjectService projectService,
       CurrentActor currentActor,
       WorkItemRepository workItemRepository,
       MilestoneRepository milestoneRepository,
-      AuthorizationChain authorizationChain) {
+      AuthorizationService authorizationService) {
     this.projectService = projectService;
     this.currentActor = currentActor;
     this.workItemRepository = workItemRepository;
     this.milestoneRepository = milestoneRepository;
-    this.authorizationChain = authorizationChain;
+    this.authorizationService = authorizationService;
   }
 
   /** Identifiant de l'acteur authentifié (claim {@code sub}). */
@@ -72,7 +72,7 @@ public class WorkItemAuthorization {
    */
   public void requireAuthorized(
       String action, String resourceType, String resourceId, UUID projectId) {
-    authorizationChain.requireAuthorized(
+    authorizationService.requirePermission(
         action, resourceType, resourceId, null, projectId, Map.of());
   }
 

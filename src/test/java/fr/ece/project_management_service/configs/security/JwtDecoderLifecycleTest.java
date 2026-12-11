@@ -48,6 +48,22 @@ class JwtDecoderLifecycleTest {
   }
 
   @Test
+  void rejectsTokenThatIsNotYetValid() throws Exception {
+    RSAKey key = newKey("kid-1");
+    HttpServer server = serve(new AtomicReference<>(jwks(key)), 200);
+    try {
+      JwtDecoder decoder = decoderFor(server);
+      // `nbf` dans le futur : le jeton n'est pas encore valide, il doit être rejeté
+      // (SEC-INT-F-003).
+      JWTClaimsSet claims =
+          baseClaims().notBeforeTime(Date.from(Instant.now().plusSeconds(300))).build();
+      assertThatThrownBy(() -> decoder.decode(sign(key, claims))).isInstanceOf(JwtException.class);
+    } finally {
+      server.stop(0);
+    }
+  }
+
+  @Test
   void rejectsTokenWhenJwksIsUnavailable() throws Exception {
     RSAKey key = newKey("kid-1");
     // Le JWKS répond 500 : la clé ne peut pas être résolue, le jeton doit être rejeté (fail

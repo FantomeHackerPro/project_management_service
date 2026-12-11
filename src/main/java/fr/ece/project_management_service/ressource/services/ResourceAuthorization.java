@@ -2,7 +2,7 @@ package fr.ece.project_management_service.ressource.services;
 
 import fr.ece.project_management_service.common.exception.ResourceNotFoundException;
 import fr.ece.project_management_service.configs.security.CurrentActor;
-import fr.ece.project_management_service.integration.authorization.AuthorizationChain;
+import fr.ece.project_management_service.integration.authorization.AuthorizationService;
 import fr.ece.project_management_service.planification.services.CalendarService;
 import fr.ece.project_management_service.projet.services.ProjectService;
 import fr.ece.project_management_service.ressource.entities.OverloadException;
@@ -41,7 +41,7 @@ public class ResourceAuthorization {
   private final ResourceRepository resourceRepository;
   private final ResourceAssignmentRepository assignmentRepository;
   private final OverloadExceptionRepository overloadExceptionRepository;
-  private final AuthorizationChain authorizationChain;
+  private final AuthorizationService authorizationService;
 
   public ResourceAuthorization(
       ProjectService projectService,
@@ -51,7 +51,7 @@ public class ResourceAuthorization {
       ResourceRepository resourceRepository,
       ResourceAssignmentRepository assignmentRepository,
       OverloadExceptionRepository overloadExceptionRepository,
-      AuthorizationChain authorizationChain) {
+      AuthorizationService authorizationService) {
     this.projectService = projectService;
     this.workItemService = workItemService;
     this.calendarService = calendarService;
@@ -59,7 +59,7 @@ public class ResourceAuthorization {
     this.resourceRepository = resourceRepository;
     this.assignmentRepository = assignmentRepository;
     this.overloadExceptionRepository = overloadExceptionRepository;
-    this.authorizationChain = authorizationChain;
+    this.authorizationService = authorizationService;
   }
 
   /** Identifiant de l'acteur authentifié (claim {@code sub}). */
@@ -81,7 +81,7 @@ public class ResourceAuthorization {
    */
   public void requireAuthorized(
       String action, String resourceType, String resourceId, UUID projectId) {
-    authorizationChain.requireAuthorized(
+    authorizationService.requirePermission(
         action, resourceType, resourceId, null, projectId, Map.of());
   }
 

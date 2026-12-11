@@ -44,6 +44,11 @@ management:
   health:
     db:
       enabled: true
+  metrics:
+    distribution:
+      # Latence des appels de décision Security exposée en p50/p95/p99 (SEC-INT-NF-002).
+      percentiles:
+        aspen.security.decision: 0.5,0.95,0.99
 
 app:
   api:
@@ -69,7 +74,7 @@ app:
     security:
       mode: ${SECURITY_CLIENT_MODE:stub}
       base-url: ${SECURITY_BASE_URL:}
-      decision-path: /api/v1/decisions
+      decision-path: /api/v1/authorization/decisions
       stub-decision: ${SECURITY_STUB_DECISION:DENY}
     identity:
       mode: ${IDENTITY_CLIENT_MODE:stub}

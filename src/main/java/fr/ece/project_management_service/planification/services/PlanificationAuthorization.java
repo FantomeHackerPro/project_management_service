@@ -4,7 +4,7 @@ import fr.ece.project_management_service.common.exception.ResourceNotFoundExcept
 import fr.ece.project_management_service.configs.security.CurrentActor;
 import fr.ece.project_management_service.configs.web.PageResponse;
 import fr.ece.project_management_service.configs.web.PagingSupport;
-import fr.ece.project_management_service.integration.authorization.AuthorizationChain;
+import fr.ece.project_management_service.integration.authorization.AuthorizationService;
 import fr.ece.project_management_service.planification.entities.Baseline;
 import fr.ece.project_management_service.planification.entities.Calendar;
 import fr.ece.project_management_service.planification.entities.CalendarException;
@@ -36,7 +36,7 @@ import org.springframework.stereotype.Component;
  *
  * <p>Depuis le câblage de la chaîne d'autorisation (KC-PM-005/007), les opérations protégées
  * commencent par {@link #requireAuthorized} qui vérifie le statut du compte ASPEN (Identity) puis
- * la décision du Security Service ({@code AuthorizationChain}). L'accès projet décrit ci-dessus
+ * la décision du Security Service ({@code AuthorizationService}). L'accès projet décrit ci-dessus
  * ({@link #requireProjectAccess}) est le <strong>troisième maillon</strong>, appliqué ensuite.
  *
  * <p><strong>OQ-001</strong> : le défaut retenu est « tout acteur ayant accès au projet », derrière
@@ -53,7 +53,7 @@ public class PlanificationAuthorization {
   private final CalendarExceptionRepository calendarExceptionRepository;
   private final ConstraintRepository constraintRepository;
   private final BaselineRepository baselineRepository;
-  private final AuthorizationChain authorizationChain;
+  private final AuthorizationService authorizationService;
 
   public PlanificationAuthorization(
       ProjectService projectService,
@@ -64,7 +64,7 @@ public class PlanificationAuthorization {
       CalendarExceptionRepository calendarExceptionRepository,
       ConstraintRepository constraintRepository,
       BaselineRepository baselineRepository,
-      AuthorizationChain authorizationChain) {
+      AuthorizationService authorizationService) {
     this.projectService = projectService;
     this.workItemService = workItemService;
     this.currentActor = currentActor;
@@ -73,7 +73,7 @@ public class PlanificationAuthorization {
     this.calendarExceptionRepository = calendarExceptionRepository;
     this.constraintRepository = constraintRepository;
     this.baselineRepository = baselineRepository;
-    this.authorizationChain = authorizationChain;
+    this.authorizationService = authorizationService;
   }
 
   /** Identifiant de l'acteur authentifié (claim {@code sub}). */
@@ -95,7 +95,7 @@ public class PlanificationAuthorization {
    */
   public void requireAuthorized(
       String action, String resourceType, String resourceId, UUID projectId) {
-    authorizationChain.requireAuthorized(
+    authorizationService.requirePermission(
         action, resourceType, resourceId, null, projectId, Map.of());
   }
 

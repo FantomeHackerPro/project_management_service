@@ -21,6 +21,11 @@ public class MaskingConverter extends ClassicConverter {
   /** Valeur de remplacement des secrets détectés. */
   public static final String MASK = "***";
 
+  /** En-tête {@code Authorization} : masque sa valeur, en conservant le schéma {@code Bearer}. */
+  private static final Pattern AUTHORIZATION_HEADER =
+      Pattern.compile(
+          "(?i)(authorization\\s*[\"']?\\s*[:=]\\s*[\"']?\\s*(?:bearer\\s+)?)([^\\s,;\"'&}]+)");
+
   /** Jeton précédé du schéma {@code Bearer} (en-tête {@code Authorization}). */
   private static final Pattern BEARER = Pattern.compile("(?i)(Bearer\\s+)([A-Za-z0-9._~+/=-]+)");
 
@@ -35,7 +40,8 @@ public class MaskingConverter extends ClassicConverter {
               + "|id[_-]?token|api[_-]?key|credential)\\s*[\"']?\\s*[:=]\\s*[\"']?)"
               + "([^\\s,;\"'&}]+)");
 
-  private static final List<Pattern> PATTERNS = List.of(BEARER, JWT, SECRET_ASSIGNMENT);
+  private static final List<Pattern> PATTERNS =
+      List.of(AUTHORIZATION_HEADER, BEARER, JWT, SECRET_ASSIGNMENT);
 
   @Override
   public String convert(ILoggingEvent event) {
@@ -53,6 +59,7 @@ public class MaskingConverter extends ClassicConverter {
       return message;
     }
     String masked = message;
+    masked = AUTHORIZATION_HEADER.matcher(masked).replaceAll("$1" + MASK);
     masked = BEARER.matcher(masked).replaceAll("$1" + MASK);
     masked = JWT.matcher(masked).replaceAll(MASK);
     masked = SECRET_ASSIGNMENT.matcher(masked).replaceAll("$1" + MASK);

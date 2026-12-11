@@ -2,6 +2,9 @@ package fr.ece.project_management_service.integration.config;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import fr.ece.project_management_service.configs.security.CurrentAccessToken;
+import io.micrometer.core.instrument.MeterRegistry;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
 import org.junit.jupiter.api.Test;
@@ -19,7 +22,9 @@ class IntegrationStartupValidatorTest {
 
   private final ApplicationContextRunner runner =
       new ApplicationContextRunner()
-          .withUserConfiguration(IntegrationConfig.class, ValidatorConfig.class);
+          .withUserConfiguration(IntegrationConfig.class, ValidatorConfig.class)
+          .withBean(CurrentAccessToken.class)
+          .withBean(MeterRegistry.class, SimpleMeterRegistry::new);
 
   @Test
   void allowsStubOnLocalProfile() {

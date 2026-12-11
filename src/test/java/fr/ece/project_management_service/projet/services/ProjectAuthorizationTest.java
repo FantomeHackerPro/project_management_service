@@ -12,7 +12,7 @@ import static org.mockito.Mockito.when;
 import fr.ece.project_management_service.common.exception.ResourceNotFoundException;
 import fr.ece.project_management_service.configs.security.CurrentActor;
 import fr.ece.project_management_service.enums.MembershipStatus;
-import fr.ece.project_management_service.integration.authorization.AuthorizationChain;
+import fr.ece.project_management_service.integration.authorization.AuthorizationService;
 import fr.ece.project_management_service.projet.entities.Project;
 import fr.ece.project_management_service.projet.repository.ProjectMembershipRepository;
 import fr.ece.project_management_service.projet.repository.ProjectRepository;
@@ -33,7 +33,7 @@ class ProjectAuthorizationTest {
   @Mock private ProjectRepository projectRepository;
   @Mock private ProjectMembershipRepository membershipRepository;
   @Mock private CurrentActor currentActor;
-  @Mock private AuthorizationChain authorizationChain;
+  @Mock private AuthorizationService authorizationService;
 
   private ProjectAuthorization authorization;
   private UUID projectId;
@@ -43,7 +43,7 @@ class ProjectAuthorizationTest {
   void setUp() {
     authorization =
         new ProjectAuthorization(
-            projectRepository, membershipRepository, currentActor, authorizationChain);
+            projectRepository, membershipRepository, currentActor, authorizationService);
     projectId = UUID.randomUUID();
     project = new Project();
     project.setId(projectId);
@@ -108,16 +108,16 @@ class ProjectAuthorizationTest {
     authorization.requireAuthorized(
         "project.read", "PROJECT", projectId.toString(), null, projectId);
 
-    verify(authorizationChain)
-        .requireAuthorized(
+    verify(authorizationService)
+        .requirePermission(
             "project.read", "PROJECT", projectId.toString(), null, projectId, Map.of());
   }
 
   @Test
   void requireAuthorizedPropagatesChainDenial() {
     doThrow(new AccessDeniedException("refus"))
-        .when(authorizationChain)
-        .requireAuthorized(anyString(), anyString(), any(), any(), any(), any());
+        .when(authorizationService)
+        .requirePermission(anyString(), anyString(), any(), any(), any(), any());
 
     assertThatThrownBy(
             () ->

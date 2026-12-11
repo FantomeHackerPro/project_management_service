@@ -1,7 +1,7 @@
 package fr.ece.project_management_service.reporting.services;
 
 import fr.ece.project_management_service.configs.security.CurrentActor;
-import fr.ece.project_management_service.integration.authorization.AuthorizationChain;
+import fr.ece.project_management_service.integration.authorization.AuthorizationService;
 import fr.ece.project_management_service.projet.services.ProjectService;
 import java.util.Map;
 import java.util.UUID;
@@ -21,15 +21,15 @@ public class ReportingAuthorization {
 
   private final ProjectService projectService;
   private final CurrentActor currentActor;
-  private final AuthorizationChain authorizationChain;
+  private final AuthorizationService authorizationService;
 
   public ReportingAuthorization(
       ProjectService projectService,
       CurrentActor currentActor,
-      AuthorizationChain authorizationChain) {
+      AuthorizationService authorizationService) {
     this.projectService = projectService;
     this.currentActor = currentActor;
-    this.authorizationChain = authorizationChain;
+    this.authorizationService = authorizationService;
   }
 
   /** Identifiant de l'acteur authentifié (claim {@code sub}). */
@@ -51,7 +51,7 @@ public class ReportingAuthorization {
    */
   public void requireAuthorized(
       String action, String resourceType, String resourceId, UUID projectId) {
-    authorizationChain.requireAuthorized(
+    authorizationService.requirePermission(
         action, resourceType, resourceId, null, projectId, Map.of());
   }
 

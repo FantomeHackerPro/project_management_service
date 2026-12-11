@@ -8,6 +8,13 @@
 > décision.
 >
 > **Statut : INDEX À VALIDER avant l'étape 1.** Aucun code n'a été modifié à ce stade.
+>
+> **Note de mise à jour (intégration Security Service v1.0)** — Dans l'inventaire de l'**étape 0**
+> ci-dessous, les classes de décision ont depuis été renommées : `SecurityDecisionClient` →
+> `SecurityServiceClient` (`RestSecurityServiceClient` / `StubSecurityServiceClient`) et
+> `SecurityDecisionRequest`/`Response` → `AuthorizationDecisionRequest`/`Response`. Les références ont
+> été alignées sur la nomenclature courante ; l'analyse d'inventaire reste celle de l'étape 0 (état
+> courant décrit dans [KC_PM_TRACEABILITY.md](file:///c:/Users/LENOVO%20T14S/Desktop/project-management-service/docs/KC_PM_TRACEABILITY.md)).
 
 ---
 
@@ -86,12 +93,12 @@ ou non câblé) · **MANQUANT** (absent).
 
 - **Règles applicables** : SEC-018/019, KCB-014, BP-040.
 - **Existant** : **PARTIEL**.
-  - Contrat + implémentations : [SecurityDecisionClient.java](file:///c:/Users/LENOVO%20T14S/Desktop/project-management-service/src/main/java/fr/ece/project_management_service/integration/security/SecurityDecisionClient.java),
-    [RestSecurityDecisionClient.java](file:///c:/Users/LENOVO%20T14S/Desktop/project-management-service/src/main/java/fr/ece/project_management_service/integration/security/RestSecurityDecisionClient.java)
-    (fail closed → `DENY`), [StubSecurityDecisionClient.java](file:///c:/Users/LENOVO%20T14S/Desktop/project-management-service/src/main/java/fr/ece/project_management_service/integration/security/StubSecurityDecisionClient.java).
+  - Contrat + implémentations : [SecurityServiceClient.java](file:///c:/Users/LENOVO%20T14S/Desktop/project-management-service/src/main/java/fr/ece/project_management_service/integration/security/SecurityServiceClient.java),
+    [RestSecurityServiceClient.java](file:///c:/Users/LENOVO%20T14S/Desktop/project-management-service/src/main/java/fr/ece/project_management_service/integration/security/RestSecurityServiceClient.java)
+    (fail closed → `DENY`), [StubSecurityServiceClient.java](file:///c:/Users/LENOVO%20T14S/Desktop/project-management-service/src/main/java/fr/ece/project_management_service/integration/security/StubSecurityServiceClient.java).
   - Câblage : [IntegrationConfig.java](file:///c:/Users/LENOVO%20T14S/Desktop/project-management-service/src/main/java/fr/ece/project_management_service/integration/config/IntegrationConfig.java).
-  - Tests : `RestSecurityDecisionClientTest`, `StubSecurityDecisionClientTest`, `SecurityDecisionTest`.
-- **Écart / manque majeur** : **aucun service métier n'appelle `SecurityDecisionClient`** (vérifié par
+  - Tests : `RestSecurityServiceClientTest`, `StubSecurityServiceClientTest`.
+- **Écart / manque majeur** : **aucun service métier n'appelle `SecurityServiceClient`** (vérifié par
   recherche : le client n'est référencé que dans le module `integration` et ses tests). La chaîne
   « décision Security → puis exécution » n'est **pas câblée**.
 
@@ -165,7 +172,7 @@ ou non câblé) · **MANQUANT** (absent).
     (entrant + renvoyé en réponse).
   - [ResilienceExecutor.java](file:///c:/Users/LENOVO%20T14S/Desktop/project-management-service/src/main/java/fr/ece/project_management_service/integration/resilience/ResilienceExecutor.java)
     (retry + circuit breaker), timeouts via `SimpleClientHttpRequestFactory` (connect 1 s, read 2 s).
-  - Fail closed : `RestSecurityDecisionClient` → `DENY`, `RestIdentityClient` → `UNKNOWN`.
+  - Fail closed : `RestSecurityServiceClient` → `DENY`, `RestIdentityClient` → `UNKNOWN`.
 - **Écart / manque** :
   - Le **correlation ID n'est pas propagé** dans les appels sortants (aucun header `X-Correlation-Id`
     posé par les clients `RestClient`).
@@ -194,7 +201,7 @@ ou non câblé) · **MANQUANT** (absent).
 
 > Les **codes de permission** et **actions** sont **proposés** (défaut remplaçable) : la matrice
 > officielle est un point ouvert (OQ-001 ; PRD PMS §18.2). Ils sont exprimés comme valeurs à transmettre
-> à Security dans `SecurityDecisionRequest.action` (cf. `SecurityDecisionRequest`).
+> à Security dans `AuthorizationDecisionRequest.action` (cf. `AuthorizationDecisionRequest`).
 > « Périmètre » décrit le contrôle **déjà implémenté** localement (KC-PM-009), qui s'ajoute à la
 > décision Security.
 

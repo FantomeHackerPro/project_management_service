@@ -6,7 +6,7 @@ import fr.ece.project_management_service.finance.entities.Budget;
 import fr.ece.project_management_service.finance.entities.CostRecord;
 import fr.ece.project_management_service.finance.repository.BudgetRepository;
 import fr.ece.project_management_service.finance.repository.CostRecordRepository;
-import fr.ece.project_management_service.integration.authorization.AuthorizationChain;
+import fr.ece.project_management_service.integration.authorization.AuthorizationService;
 import fr.ece.project_management_service.projet.services.ProjectService;
 import fr.ece.project_management_service.ressource.services.ResourceService;
 import fr.ece.project_management_service.wbs.services.WorkItemService;
@@ -33,7 +33,7 @@ public class FinanceAuthorization {
   private final CurrentActor currentActor;
   private final BudgetRepository budgetRepository;
   private final CostRecordRepository costRecordRepository;
-  private final AuthorizationChain authorizationChain;
+  private final AuthorizationService authorizationService;
 
   public FinanceAuthorization(
       ProjectService projectService,
@@ -42,14 +42,14 @@ public class FinanceAuthorization {
       CurrentActor currentActor,
       BudgetRepository budgetRepository,
       CostRecordRepository costRecordRepository,
-      AuthorizationChain authorizationChain) {
+      AuthorizationService authorizationService) {
     this.projectService = projectService;
     this.workItemService = workItemService;
     this.resourceService = resourceService;
     this.currentActor = currentActor;
     this.budgetRepository = budgetRepository;
     this.costRecordRepository = costRecordRepository;
-    this.authorizationChain = authorizationChain;
+    this.authorizationService = authorizationService;
   }
 
   /** Identifiant de l'acteur authentifié (claim {@code sub}). */
@@ -71,7 +71,7 @@ public class FinanceAuthorization {
    */
   public void requireAuthorized(
       String action, String resourceType, String resourceId, UUID projectId) {
-    authorizationChain.requireAuthorized(
+    authorizationService.requirePermission(
         action, resourceType, resourceId, null, projectId, Map.of());
   }
 

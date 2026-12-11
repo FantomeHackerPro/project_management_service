@@ -3,7 +3,7 @@ package fr.ece.project_management_service.projet.services;
 import fr.ece.project_management_service.common.exception.ResourceNotFoundException;
 import fr.ece.project_management_service.configs.security.CurrentActor;
 import fr.ece.project_management_service.enums.MembershipStatus;
-import fr.ece.project_management_service.integration.authorization.AuthorizationChain;
+import fr.ece.project_management_service.integration.authorization.AuthorizationService;
 import fr.ece.project_management_service.projet.entities.Project;
 import fr.ece.project_management_service.projet.repository.ProjectMembershipRepository;
 import fr.ece.project_management_service.projet.repository.ProjectRepository;
@@ -21,8 +21,8 @@ import org.springframework.stereotype.Component;
  *
  * <p>Depuis le câblage de la chaîne d'autorisation (KC-PM-005/007), les opérations protégées
  * commencent par {@link #requireAuthorized} qui vérifie le statut du compte ASPEN (Identity) puis
- * la décision du Security Service ({@code AuthorizationChain}). Le périmètre local décrit ci-dessus
- * constitue le <strong>troisième maillon</strong>, appliqué ensuite.
+ * la décision du Security Service ({@code AuthorizationService}). Le périmètre local décrit
+ * ci-dessus constitue le <strong>troisième maillon</strong>, appliqué ensuite.
  *
  * <p><strong>OQ-001</strong> : la matrice exacte des permissions et des opérations Owner-only est
  * un point ouvert. Le modèle ne prévoyant <strong>aucune table de permissions projet</strong>
@@ -35,17 +35,17 @@ public class ProjectAuthorization {
   private final ProjectRepository projectRepository;
   private final ProjectMembershipRepository membershipRepository;
   private final CurrentActor currentActor;
-  private final AuthorizationChain authorizationChain;
+  private final AuthorizationService authorizationService;
 
   public ProjectAuthorization(
       ProjectRepository projectRepository,
       ProjectMembershipRepository membershipRepository,
       CurrentActor currentActor,
-      AuthorizationChain authorizationChain) {
+      AuthorizationService authorizationService) {
     this.projectRepository = projectRepository;
     this.membershipRepository = membershipRepository;
     this.currentActor = currentActor;
-    this.authorizationChain = authorizationChain;
+    this.authorizationService = authorizationService;
   }
 
   /** Identifiant de l'acteur authentifié (claim {@code sub}). */
@@ -68,7 +68,7 @@ public class ProjectAuthorization {
    */
   public void requireAuthorized(
       String action, String resourceType, String resourceId, UUID organizationId, UUID projectId) {
-    authorizationChain.requireAuthorized(
+    authorizationService.requirePermission(
         action, resourceType, resourceId, organizationId, projectId, Map.of());
   }
 

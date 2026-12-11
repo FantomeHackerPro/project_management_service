@@ -10,7 +10,7 @@ import static org.mockito.Mockito.when;
 
 import fr.ece.project_management_service.common.exception.ResourceNotFoundException;
 import fr.ece.project_management_service.configs.security.CurrentActor;
-import fr.ece.project_management_service.integration.authorization.AuthorizationChain;
+import fr.ece.project_management_service.integration.authorization.AuthorizationService;
 import fr.ece.project_management_service.projet.services.ProjectService;
 import fr.ece.project_management_service.wbs.entities.Milestone;
 import fr.ece.project_management_service.wbs.entities.WorkItem;
@@ -34,7 +34,7 @@ class WorkItemAuthorizationTest {
   @Mock private CurrentActor currentActor;
   @Mock private WorkItemRepository workItemRepository;
   @Mock private MilestoneRepository milestoneRepository;
-  @Mock private AuthorizationChain authorizationChain;
+  @Mock private AuthorizationService authorizationService;
 
   private WorkItemAuthorization authorization;
   private UUID projectId;
@@ -47,7 +47,7 @@ class WorkItemAuthorizationTest {
             currentActor,
             workItemRepository,
             milestoneRepository,
-            authorizationChain);
+            authorizationService);
     projectId = UUID.randomUUID();
   }
 
@@ -121,16 +121,16 @@ class WorkItemAuthorizationTest {
 
     authorization.requireAuthorized("wbs.item.read", "WBS_ITEM", workItemId.toString(), projectId);
 
-    verify(authorizationChain)
-        .requireAuthorized(
+    verify(authorizationService)
+        .requirePermission(
             "wbs.item.read", "WBS_ITEM", workItemId.toString(), null, projectId, Map.of());
   }
 
   @Test
   void requireAuthorizedPropagatesChainDenial() {
     doThrow(new AccessDeniedException("refus"))
-        .when(authorizationChain)
-        .requireAuthorized(anyString(), anyString(), any(), any(), any(), any());
+        .when(authorizationService)
+        .requirePermission(anyString(), anyString(), any(), any(), any(), any());
 
     assertThatThrownBy(
             () -> authorization.requireAuthorized("wbs.item.create", "WBS_ITEM", null, projectId))
