@@ -135,18 +135,18 @@ Légende **Statut** : `EXISTANT` (déjà conforme), `À ADAPTER` (existant à al
 
 | ID | Scénario | Attendu | Test cible | Statut |
 |---|---|---|---|---|
-| **IT-001** | JWT valide, décision `ALLOW` | Opération métier exécutée | `SecurityDecisionChainIT` (ALLOW) + `*RestControllerIT` | À ADAPTER |
-| **IT-002** | JWT valide, décision `DENY` | Aucune mutation ; **403** | `*SecurityDecisionChainIT` (existants, stub DENY) | À ADAPTER |
+| **IT-001** | JWT valide, décision `ALLOW` | Opération métier exécutée | `SecurityServiceClientWireMockIT` (ALLOW, IT réel) + `*RestControllerIT` | **LIVRÉ** (Inc 6) |
+| **IT-002** | JWT valide, décision `DENY` | Aucune mutation ; **403** | `SecurityServiceClientWireMockIT` (DENY, aucune mutation) + `*SecurityDecisionChainIT` | **LIVRÉ** (Inc 6) |
 | **IT-003** | JWT absent/expiré | **401** ; aucun droit accordé | `JwtValidationIT`, `SecurityConfigIT` (existants) | EXISTANT |
 | **IT-004** | Audience Security absente | Token rejeté ; aucun `ALLOW` | `JwtValidationIT` (mauvaise audience) — à étendre à l'audience Security | À ADAPTER (OPEN-03/04) |
-| **IT-005** | Security indisponible | Fail closed ; rien d'exécuté | `RestSecurityDecisionClientTest` + IT WireMock (à créer) | À CRÉER |
-| **IT-006** | Timeout Security | Fail closed ; erreur technique contrôlée | idem IT-005 (timeout) | À CRÉER |
-| **IT-007** | `actorId` incohérent avec le sujet validé | Rejet ou `DENY`, jamais `ALLOW` | `ActorIdResolverTest` + IT | À CRÉER |
-| **IT-008** | `scopeType=PROJECT` et `scopeId` incohérent | `DENY` / validation rejetée | `AuthorizationDecisionRequestTest` + IT | À CRÉER |
+| **IT-005** | Security indisponible | Fail closed ; rien d'exécuté | `SecurityServiceClientWireMockIT` (503/429/500 ⇒ 503, sans mutation) + `RestSecurityServiceClientTest` | **LIVRÉ** (Inc 6) |
+| **IT-006** | Timeout Security | Fail closed ; erreur technique contrôlée | `SecurityServiceClientWireMockIT` (réponse tardive > délai de lecture ⇒ 503) | **LIVRÉ** (Inc 6) |
+| **IT-007** | `actorId` incohérent avec le sujet validé | Rejet ou `DENY`, jamais `ALLOW` | `SecurityServiceClientWireMockIT` (en-têtes forgés ignorés) + `IdentityActorIdResolverTest` | **LIVRÉ** (Inc 6) |
+| **IT-008** | `scopeType=PROJECT` et `scopeId` incohérent | `DENY` / validation rejetée | `SecurityServiceClientWireMockIT` (portée `PROJECT` cohérente) + `AuthorizationDecisionRequestTest` (rejet à la construction) | **LIVRÉ** (Inc 6) |
 | **IT-009** | Accès inter-organisation / inter-projet | Aucune fuite ; refus | `*RestControllerIT` (tests négatifs d'isolation, existants) | EXISTANT (à compléter) |
-| **IT-010** | Révocation d'un rôle | Décision suivante conforme (aucun cache permissif) | IT + rappel OPEN-07 (pas de cache par défaut) | À CRÉER |
-| **IT-011** | Réponse JSON invalide | Fail closed | `RestSecurityDecisionClientTest` (à étendre) | À ADAPTER |
-| **IT-012** | Correlation ID présent | Même corrélation dans les deux services | `CorrelationIdFilterTest` + IT client (en-tête propagé) | À ADAPTER |
+| **IT-010** | Révocation d'un rôle | Décision suivante conforme (aucun cache permissif) | `SecurityServiceClientWireMockIT` (aucun cache permissif) + rappel OPEN-07 | **LIVRÉ** (Inc 6) |
+| **IT-011** | Réponse JSON invalide | Fail closed | `SecurityServiceClientWireMockIT` (JSON invalide ⇒ 503) + `RestSecurityServiceClientTest` | **LIVRÉ** (Inc 6) |
+| **IT-012** | Correlation ID présent | Même corrélation dans les deux services | `SecurityServiceClientWireMockIT` (en-tête propagé à l'identique) + `CorrelationIdFilterTest` | **LIVRÉ** (Inc 6) |
 | **IT-013** | Logs applicatifs | Aucun bearer token ni secret | `NoSecretLeakTest`, `MaskingConverterTest`, `RestSecurityServiceClientTest` (non-fuite client) | **ADAPTÉ** (Inc 4 : masquage `Authorization` + non-fuite au succès/échec) |
 | **IT-014** | Opération self-service Identity | Conforme à la matrice validée | **Hors `SERVICE_CIBLE` courant** (Identity) — tracé pour la campagne Identity | N/A ici (OPEN-09) |
 
@@ -159,11 +159,11 @@ Légende **Statut** : `EXISTANT` (déjà conforme), `À ADAPTER` (existant à al
 | # | Critère DoD | Couverture / preuve | Statut |
 |---|---|---|---|
 | D1 | Les deux services valident localement le JWT avant tout appel Security | `SecurityConfig` + `JwtValidationIT` (PMS) | EXISTANT (PMS) |
-| D2 | Le client HTTP transmet le JWT utilisateur **sans le modifier** | `SecurityServiceClientProvider` + test « en-tête à l'identique » | À ADAPTER (**C-01**) |
-| D3 | Appels centralisés dans un composant dédié et configurable (aucun appel en contrôleur) | `SecurityServiceClient` + `AuthorizationService` ; revue contrôleurs | À ADAPTER |
+| D2 | Le client HTTP transmet le JWT utilisateur **sans le modifier** | `SecurityServiceClientWireMockIT` (en-tête `Authorization` transmis à l'identique) ; `RestSecurityServiceClientTest` | **LIVRÉ** (Inc 6) |
+| D3 | Appels centralisés dans un composant dédié et configurable (aucun appel en contrôleur) | `SecurityServiceClient` + `AuthorizationService` ; revue contrôleurs (aucun appel `AuthorizationService`/`SecurityServiceClient` dans `*/controllers/**`, cf. §6.5) | **LIVRÉ** (Inc 5) |
 | D4 | Codes de permission **validés dans le catalogue** | `PermissionCodes` (OPEN-05) — catalogue réel à confirmer | À CRÉER (bloqué : OPEN-05) |
-| D5 | `DENY` et erreurs techniques empêchent l'opération métier | fail closed + `GlobalExceptionHandler` | À ADAPTER |
-| D6 | Tests couvrent ALLOW, DENY, 401, 403, timeout, 5xx, audience, portée | §1.3 (IT-001…IT-014) | PARTIEL |
+| D5 | `DENY` et erreurs techniques empêchent l'opération métier | fail closed + `GlobalExceptionHandler` ; preuve IT sans mutation en base (Inc 6) | **LIVRÉ** (Inc 3/6) |
+| D6 | Tests couvrent ALLOW, DENY, 401, 403, timeout, 5xx, audience, portée | §1.3 (IT-001…IT-014) | PARTIEL (Inc 6 : reste **audience Security** — IT-004, OPEN-03/04) |
 | D7 | Traces corrélées, sans aucun token | `CorrelationId` + masquage + `NoSecretLeakTest` | PARTIEL (C-07) |
 | D8 | Contrat OpenAPI **versionné** et vérifié par tests | `docs/contracts/…` + `SecurityContractTest` | À CRÉER (**bloqué : `docs.json` absent**) |
 | D9 | Checklist R-ARCH / R-SEC / R-BP cochée ; `INDEX.md` + `DECISIONS.md` à jour | ce document + `DECISIONS.md` (à créer) | À FAIRE |
@@ -414,6 +414,52 @@ Après implémentation, les emplacements suivants devront porter le marqueur `[H
 > suffisante ; un éventuel `audit.read` du catalogue reste à confirmer (**OPEN-05**).
 >
 > **Exigences** : SEC-INT-F-005, SEC-INT-NF-005 ; PRD §9, §10 ; KC-PM-005/007/009.
+
+### 6.6 État de l'Incrément 6 (tests de contrat et de sécurité complets) — **livré**
+
+| Élément prévu | État | Emplacement |
+|---|---|---|
+| Dépendance de test **WireMock** (`org.wiremock:wiremock-standalone`, version `3.13.2`, port dynamique) | **Livré** | `pom.xml` (`wiremock.version`, dépendance `test`) |
+| IT HTTP réels traversant un socket TCP (chaîne contrôleur → garde → `AuthorizationService` → `RestSecurityServiceClient`) | **Livré** | `src/test/.../integration/security/SecurityServiceClientWireMockIT.java` |
+| Activation du **seul** client Security en mode réel (`mode=rest`, `base-url`→WireMock) ; **Identity reste en stub** | **Livré** | `@DynamicPropertySource` de l'IT (`app.integration.security.*`) |
+| Résilience **déterministe** en test (aucune nouvelle tentative, circuit jamais ouvert, délais courts) | **Livré** | `@DynamicPropertySource` de l'IT (`app.integration.resilience.*`) |
+| IT-001 (ALLOW ⇒ 201 + mutation vérifiée) et IT-002 (DENY ⇒ 403, **sans** mutation) | **Livré** | `SecurityServiceClientWireMockIT` |
+| IT-005 (503/429/500 ⇒ 503 `DEPENDENCY_UNAVAILABLE`, sans mutation) et IT-006 (réponse tardive > délai de lecture ⇒ 503, même si le corps tardif vaut `ALLOW`) | **Livré** | `SecurityServiceClientWireMockIT` |
+| IT-007 (en-têtes clients forgés ignorés ; `actorId` = sujet validé) | **Livré** | `SecurityServiceClientWireMockIT` + `IdentityActorIdResolverTest` |
+| IT-008 (portée `PROJECT` **cohérente** construite depuis les faits métier) | **Livré** | `SecurityServiceClientWireMockIT` + `AuthorizationDecisionRequestTest` (rejet à la construction) |
+| IT-010 (aucun cache permissif), IT-011 (JSON invalide ⇒ 503), IT-012 (en-tête `Authorization` + corrélation transmis à l'identique) | **Livré** | `SecurityServiceClientWireMockIT` |
+| **Definition of Done** — vérification finale (PRD §16) | **Revue ci-dessous** | §1.4 |
+
+> **Portée de l'IT-008** : la portée **incohérente** (`scopeType=PROJECT` sans `scopeId`) ne peut pas
+> être produite de bout en bout — elle est rejetée dès la construction du DTO
+> (`AuthorizationDecisionRequestTest`). L'IT prouve donc la **cohérence** de la portée construite
+> côté serveur (SEC-INT-F-005 / PRD §9), complémentaire et non redondant.
+>
+> **Non couvert ici (assumé)** : IT-003/IT-004 (validation JWT locale — `JwtValidationIT`) ; IT-009
+> (isolation — `*RestControllerIT`) ; IT-013 (non-fuite — `NoSecretLeakTest`/`MaskingConverterTest`/
+> `RestSecurityServiceClientTest`) ; IT-014 (hors `SERVICE_CIBLE`). Le **test de contrat**
+> `SecurityContractTest` (**SEC-INT-F-012 / NF-007**, DoD D8) reste **bloqué** faute de `docs.json`
+> (OPEN-10), de même que **D4** (catalogue de permissions, OPEN-05) et **D6** (volet *audience
+> Security*, OPEN-03/04).
+>
+> **Exigences** : SEC-INT-NF-006, SEC-INT-F-002, SEC-INT-F-004, SEC-INT-F-005, SEC-INT-F-006,
+> SEC-INT-F-008, SEC-INT-NF-001 ; PROMPT §5/§6/§7 ; PRD §16. Décision : `DECISIONS.md` — **D-011**.
+
+---
+
+## 7. Bilan final de la Definition of Done (PRD §16)
+
+| Critère DoD | Statut | Preuve |
+|---|---|---|
+| Les deux services valident localement le JWT avant tout appel Security | **Atteint (PMS)** | `SecurityConfig`, `JwtValidationIT` |
+| Le client HTTP transmet le JWT utilisateur sans le modifier | **Atteint** | `SecurityServiceClientWireMockIT` (en-tête identique) |
+| Appels centralisés dans un composant dédié et configurable (aucun appel en contrôleur) | **Atteint** | `SecurityServiceClient`/`AuthorizationService` ; revue contrôleurs (§6.5) |
+| Les opérations protégées utilisent des codes de permission validés dans le catalogue | **Bloqué (OPEN-05)** | constantes provisoires par module |
+| DENY et toutes les erreurs techniques empêchent l'opération métier | **Atteint** | fail closed + IT sans mutation (`SecurityServiceClientWireMockIT`) |
+| Les tests couvrent ALLOW, DENY, 401, 403, timeout, 5xx, audience et portée | **Partiel** | §1.3 ; reste *audience Security* (IT-004, OPEN-03/04) |
+| Les traces sont corrélées et ne contiennent aucun token | **Partiel** | `CorrelationId` + masquage `Authorization` ; sortie de logs non-JSON (`R-OBS-01`) |
+| Le contrat OpenAPI est versionné et vérifié par tests | **Bloqué (`docs.json` absent — OPEN-10)** | `docs/contracts/security-service.docs.json` à fournir |
+| Checklist R-ARCH / R-SEC / R-BP cochée ; `INDEX.md` et `DECISIONS.md` à jour | **Atteint** | ce document + `DECISIONS.md` (D-001…D-011) |
 
 
 

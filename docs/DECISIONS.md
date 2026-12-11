@@ -202,6 +202,42 @@
   clientes** (interdit — PRD §9).
 - **Exigences** : SEC-INT-F-005, SEC-INT-NF-005 ; PRD §9, §10 ; KC-PM-005, KC-PM-007, KC-PM-009.
 
+## D-011 — Tests d'intégration HTTP via WireMock (Incrément 6)
+
+- **Statut** : acté (Incrément 6).
+- **Décision** : les tests d'intégration du **client Security réel** s'exécutent contre un **serveur
+  HTTP simulé WireMock** (`org.wiremock:wiremock-standalone`, port **dynamique**, dépendance de
+  **test** uniquement). Le mode réel du seul client Security est activé par propriété
+  (`app.integration.security.mode=rest` + `base-url` → WireMock) tandis qu'**Identity reste en stub**
+  (profil de test) : l'appel sortant traverse ainsi réellement la pile HTTP jusqu'à un socket TCP,
+  dans la chaîne complète *contrôleur → garde métier → `AuthorizationService` →
+  `RestSecurityServiceClient`*. Classe : `SecurityServiceClientWireMockIT`.
+- **Justification** : PROMPT §6 / SEC-INT-NF-006 exigent des tests d'intégration « WireMock /
+  MockWebServer » ; les tests unitaires fondés sur `MockRestServiceServer` ne traversent pas de socket
+  ni la sérialisation HTTP réelle. WireMock complète (sans remplacer) `RestSecurityServiceClientTest`
+  (unitaire) et les `*SecurityDecisionChainIT` (stub `DENY`).
+- **Périmètre couvert (IT)** : IT-001 (ALLOW ⇒ opération exécutée + mutation vérifiée en base), IT-002
+  (DENY ⇒ 403, **sans** mutation), IT-005 (503/429/500 ⇒ 503 `DEPENDENCY_UNAVAILABLE`, sans mutation),
+  IT-006 (réponse tardive > dépassement de délai de lecture ⇒ 503, **même** si le corps tardif vaut
+  `ALLOW`), IT-007 (`actorId` = sujet du JWT validé, jamais un en-tête client forgé), IT-008 (portée
+  `PROJECT` **cohérente** construite depuis les faits métier), IT-010 (aucun cache permissif : la
+  décision suivante reflète une révocation), IT-011 (JSON invalide ⇒ fail closed), IT-012 (en-tête
+  `Authorization` et corrélation `X-Correlation-Id` transmis **à l'identique**).
+- **Contrainte d'IT-008** : la portée **incohérente** (`scopeType=PROJECT` sans `scopeId`) est
+  **impossible à produire** de bout en bout — la validation du DTO la rejette dès la construction
+  (`AuthorizationDecisionRequestTest`) ; l'IT prouve donc la **cohérence** de la portée construite
+  côté serveur (complémentaire, non redondant).
+- **Alternative écartée** : `MockWebServer`/`MockRestServiceServer` seul (pas de socket réel) ; ou
+  surcharger le bean `SecurityServiceClient` par un mock Spring (court-circuiterait la configuration
+  réelle `RestSecurityServiceClient` et le câblage `IntegrationConfig`, objet même du test).
+- **Scénarios non couverts ici** : IT-003/IT-004 (validation JWT locale — `JwtValidationIT`) ;
+  IT-009 (isolation inter-organisation/inter-projet — `*RestControllerIT`) ; IT-013 (non-fuite de
+  jeton — `NoSecretLeakTest`/`MaskingConverterTest`/`RestSecurityServiceClientTest`) ; IT-014 (hors
+  `SERVICE_CIBLE`). Le **test de contrat** `SecurityContractTest` (SEC-INT-F-012 / NF-007) reste
+  **bloqué** faute de `docs.json` (OPEN-10).
+- **Exigences** : SEC-INT-NF-006, SEC-INT-F-002, SEC-INT-F-004, SEC-INT-F-005, SEC-INT-F-006,
+  SEC-INT-F-008, SEC-INT-NF-001, SEC-INT-F-009 (IT-012) ; PROMPT §6/§7 ; PRD §16.
+
 ---
 
 ## Reportés (non tranchés)
