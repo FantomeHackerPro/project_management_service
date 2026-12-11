@@ -25,16 +25,17 @@
 | 3 | `DOCUMENTATION_securite_spring_boot.md` | **Trouvé** | `docs/DOCUMENTATION_securite_spring_boot.md` |
 | 4 | `Best_practices_developpment.md` | **Trouvé** (nom réel avec espace : `Best practices developpment.md`) | `docs/Best practices developpment.md` |
 | 5 | `AGENTS.md`, `INDEX.md`, `DECISIONS.md` | `AGENTS.md`/`INDEX.md` **ABSENTS** ; `DECISIONS.md` **créé** en Incrément 1 | `docs/DECISIONS.md` |
-| 6 | Contrat OpenAPI `docs.json` du Security Service | **ABSENT** | — (le PRD §19 le cite comme source primaire externe ; il n'est pas versionné dans le dépôt) |
+| 6 | Contrat OpenAPI `docs.json` du Security Service | **FOURNI / VERSIONNÉ** (Incrément 6) | `src/test/resources/contracts/security-service.docs.json` (OpenAPI 3.1.0, « ASPEN Security Service API », v1) |
 
 **Signalements immédiats (PROMPT §1) :**
 
-- **`docs.json` (contrat OpenAPI réel) est introuvable** dans le dépôt ⇒ l'exigence
-  **SEC-INT-F-012 / NF-007 / OPEN-10** (test de contrat comparant le client au `docs.json`
-  versionné) **ne peut pas être satisfaite** telle quelle. Hypothèse de travail : le contrat est
-  reconstitué depuis le **PRD §6** (routes + schémas décrits), et un **emplacement
-  `docs/contracts/security-service.docs.json`** est proposé pour accueillir le fichier quand il
-  sera fourni. **À valider.**
+- **`docs.json` (contrat OpenAPI réel)** : signalé **absent** en Phase 0, il a été **fourni et
+  versionné** en **Incrément 6** sous `src/test/resources/contracts/security-service.docs.json`
+  (OpenAPI 3.1.0, « ASPEN Security Service API », v1). L'exigence **SEC-INT-F-012 / NF-007 /
+  OPEN-10** (test de contrat comparant le client au `docs.json` versionné) est **satisfaite** par
+  `SecurityContractTest` (cf. §6.6). *(Signalement d'origine : contrat introuvable ⇒ travail
+  provisoire sur la base du PRD §6, emplacement `docs/contracts/security-service.docs.json`
+  proposé — **obsolète**, remplacé par l'emplacement test-resources ci-dessus.)*
 - **`AGENTS.md` / `INDEX.md` / `DECISIONS.md` absents** ⇒ les « règles de travail déjà actées » et
   décisions antérieures ne sont pas disponibles. La Phase 0 s'appuie donc sur les index de Phase 0
   **déjà présents** (voir §0.2). `DECISIONS.md` devra être **créé** dès la Phase 1 pour tracer les
@@ -116,7 +117,7 @@ Légende **Statut** : `EXISTANT` (déjà conforme), `À ADAPTER` (existant à al
 | **SEC-INT-F-009** | `decisionId` + `correlationId` propagés dans les logs applicatifs | §12 | `RestSecurityServiceClient` (log `decisionId/reasonCode/decision/correlationId/action/resourceType/scopeType`) + `configs/logging/CorrelationId` | `IT-012`, `IT-013` ; `CorrelationIdFilterTest` (existant) ; log de décision dans `RestSecurityServiceClientTest` | **ADAPTÉ** (Inc 4 : `decisionId`/`reasonCode`/`correlationId` journalisés, sans bearer) |
 | **SEC-INT-F-010** | `context` **minimal**, fiable, sans donnée sensible superflue | §7, §12 | `AuthorizationRequestFactory` + validation DTO | `AuthorizationDecisionRequestTest` (livré) ; `AuthorizationRequestFactoryTest` (existant) | **ADAPTÉ** (Inc 4 : bornes/`@NotBlank`/cohérence portée/`context` immuable) |
 | **SEC-INT-F-011** | Aucune dépendance/lecture directe de `security_db` | §4, §7 | aucune datasource additionnelle ; garde de build | `HardeningGuardTest` (existant) | EXISTANT |
-| **SEC-INT-F-012** | Contrat OpenAPI **versionné** + couvert par **tests de contrat** | §7, §16 | `docs/contracts/security-service.docs.json` (à fournir) + `SecurityContractTest` | `SecurityContractTest` (à créer — **OPEN-10**) | À CRÉER (**bloqué** : `docs.json` absent) |
+| **SEC-INT-F-012** | Contrat OpenAPI **versionné** + couvert par **tests de contrat** | §7, §16 | `src/test/resources/contracts/security-service.docs.json` + `SecurityContractTest` | `SecurityContractTest` | **LIVRÉ** (Inc 6) |
 
 ### 1.2 Exigences non fonctionnelles (PRD §13) — SEC-INT-NF-001 … NF-008
 
@@ -128,7 +129,7 @@ Légende **Statut** : `EXISTANT` (déjà conforme), `À ADAPTER` (existant à al
 | **SEC-INT-NF-004** | Aucun token/secret dans code source ni logs | §10, §13 | `configs/logging/MaskingConverter` + `logback-spring.xml` ; aucun secret en dur | `NoSecretLeakTest`, `MaskingConverterTest`, `HardeningGuardTest` (existants) ; tests de non-fuite client (Inc 4) | **PARTIEL** (volet journalisation applicative couvert, y compris en-tête `Authorization` ; mécanisme transverse `SEC-014` encore ouvert — OQ-032) |
 | **SEC-INT-NF-005** | Client REST encapsulé derrière un service applicatif commun | §14 | `SecurityServiceClient` (interface) + `AuthorizationService` | revue + `IntegrationConfigTest` (existant) | À ADAPTER |
 | **SEC-INT-NF-006** | Client **mockable** + tests d'intégration (WireMock/MockWebServer puis Security réel) | §16 | interface + `StubSecurityDecisionClient` (mock) + profil d'IT dédié | `RestSecurityDecisionClientTest`, `StubSecurityDecisionClientTest` (existants) + IT WireMock (à créer) | À ADAPTER |
-| **SEC-INT-NF-007** | Contrat OpenAPI versionné, changements rétrocompatibles | §13 | `docs/contracts/security-service.docs.json` | `SecurityContractTest` (à créer) | À CRÉER (**bloqué**, cf. F-012) |
+| **SEC-INT-NF-007** | Contrat OpenAPI versionné, changements rétrocompatibles | §13 | `src/test/resources/contracts/security-service.docs.json` | `SecurityContractTest` | **LIVRÉ** (Inc 6) |
 | **SEC-INT-NF-008** | Logs structurés, `correlationId`, métriques, traces **sans bearer** | §12, §13 | `CorrelationId`/`CorrelationIdFilter` + logging client + Micrometer | `IT-012`, `IT-013`, `SecurityMetricsTest`, `RestSecurityServiceClientTest` | **PARTIEL** (métriques + log de décision structuré livrés, sans bearer ; sortie de logs **non-JSON** : cf. `R-OBS-01`) |
 
 ### 1.3 Tests exigés (PRD §16) — IT-001 … IT-014
@@ -165,8 +166,8 @@ Légende **Statut** : `EXISTANT` (déjà conforme), `À ADAPTER` (existant à al
 | D5 | `DENY` et erreurs techniques empêchent l'opération métier | fail closed + `GlobalExceptionHandler` ; preuve IT sans mutation en base (Inc 6) | **LIVRÉ** (Inc 3/6) |
 | D6 | Tests couvrent ALLOW, DENY, 401, 403, timeout, 5xx, audience, portée | §1.3 (IT-001…IT-014) | PARTIEL (Inc 6 : reste **audience Security** — IT-004, OPEN-03/04) |
 | D7 | Traces corrélées, sans aucun token | `CorrelationId` + masquage + `NoSecretLeakTest` | PARTIEL (C-07) |
-| D8 | Contrat OpenAPI **versionné** et vérifié par tests | `docs/contracts/…` + `SecurityContractTest` | À CRÉER (**bloqué : `docs.json` absent**) |
-| D9 | Checklist R-ARCH / R-SEC / R-BP cochée ; `INDEX.md` + `DECISIONS.md` à jour | ce document + `DECISIONS.md` (à créer) | À FAIRE |
+| D8 | Contrat OpenAPI **versionné** et vérifié par tests | `src/test/resources/contracts/security-service.docs.json` + `SecurityContractTest` | **LIVRÉ** (Inc 6) |
+| D9 | Checklist R-ARCH / R-SEC / R-BP cochée ; `INDEX.md` + `DECISIONS.md` à jour | ce document + `DECISIONS.md` (D-001…D-012) | **LIVRÉ** (Inc 1→6) |
 
 ---
 
@@ -274,7 +275,7 @@ interface ou une propriété `application.yml`, la marquer `[HYPOTHÈSE OPEN-xx]
 | **OPEN-07** | Politique timeout/retry/cache des décisions | Timeouts **configurables** ; **retries bornés** (défaut 0 ou 1, GET-like only) ; **aucun cache** des décisions par défaut | `IntegrationProperties.Resilience` + politique client | Ajuster timeouts/retries ; introduire un cache **invalidable** seulement si arbitré |
 | **OPEN-08** | En-tête de corrélation standard | Défaut **`X-Correlation-Id`** | Propriété `app.correlation-id.header` (existant) + `AppProperties` | Changer l'en-tête (`traceparent`…) via configuration |
 | **OPEN-09** | Opérations Identity self-service vs permission centrale | **Hors `SERVICE_CIBLE` courant** ; par défaut toute opération non exemptée passe par Security | Liste/config explicite (module Identity) | Traiter dans la campagne Identity |
-| **OPEN-10** | Le serveur OpenAPI local = build déployé ? | **Contrat `docs.json` absent** ⇒ hypothèse : le PRD §6 fait foi ; emplacement prévu `docs/contracts/security-service.docs.json` | Test de contrat `SecurityContractTest` (à créer, **bloqué**) | Versionner le `docs.json` réel puis activer le test de contrat |
+| **OPEN-10** | Le serveur OpenAPI local = build déployé ? | **Contrat `docs.json` fourni et versionné** (Inc 6) : `src/test/resources/contracts/security-service.docs.json` | Test de contrat `SecurityContractTest` | Recorréler le contrat versionné avec le build déployé à chaque livraison Security |
 
 ---
 
@@ -285,7 +286,7 @@ Après implémentation, les emplacements suivants devront porter le marqueur `[H
 - `ActorIdResolver` (OPEN-01) · `app.security.expected-audience` (OPEN-03/04) ·
   `PermissionCodes` (OPEN-05) · `ReasonCode.ACCOUNT_STATUS_UNAVAILABLE` (OPEN-06) ·
   politique retry/cache (OPEN-07) · `app.correlation-id.header` (OPEN-08) ·
-  `docs/contracts/security-service.docs.json` (OPEN-10).
+  `src/test/resources/contracts/security-service.docs.json` (OPEN-10).
 
 ---
 
@@ -298,8 +299,8 @@ Après implémentation, les emplacements suivants devront porter le marqueur `[H
   filtre/MDC. *(F-001, F-002, F-009, NF-003, NF-005)*
 - Puis incréments 2 → 6 selon PROMPT §5 (validation JWT locale → décision stricte fail closed →
   observabilité/secrets → branchement métier → tests de contrat).
-- **Prérequis manquants à lever** : fournir `docs.json` (OPEN-10/D8), trancher C-01/C-02 (spring org)
-  et OPEN-05 (catalogue de permissions).
+- **Prérequis manquants à lever** : ~~fournir `docs.json`~~ (**fourni**, OPEN-10/D8 levés en Inc 6) ;
+  trancher C-01/C-02 (spring org) et OPEN-05 (catalogue de permissions).
 
 ### 6.1 État de l'Incément 1 — **livré**
 
@@ -428,6 +429,7 @@ Après implémentation, les emplacements suivants devront porter le marqueur `[H
 | IT-007 (en-têtes clients forgés ignorés ; `actorId` = sujet validé) | **Livré** | `SecurityServiceClientWireMockIT` + `IdentityActorIdResolverTest` |
 | IT-008 (portée `PROJECT` **cohérente** construite depuis les faits métier) | **Livré** | `SecurityServiceClientWireMockIT` + `AuthorizationDecisionRequestTest` (rejet à la construction) |
 | IT-010 (aucun cache permissif), IT-011 (JSON invalide ⇒ 503), IT-012 (en-tête `Authorization` + corrélation transmis à l'identique) | **Livré** | `SecurityServiceClientWireMockIT` |
+| Contrat OpenAPI **versionné** dans le dépôt + **test de contrat** (`SecurityContractTest`, 6 assertions) | **Livré** | `src/test/resources/contracts/security-service.docs.json` + `src/test/.../integration/security/SecurityContractTest.java` |
 | **Definition of Done** — vérification finale (PRD §16) | **Revue ci-dessous** | §1.4 |
 
 > **Portée de l'IT-008** : la portée **incohérente** (`scopeType=PROJECT` sans `scopeId`) ne peut pas
@@ -437,13 +439,19 @@ Après implémentation, les emplacements suivants devront porter le marqueur `[H
 >
 > **Non couvert ici (assumé)** : IT-003/IT-004 (validation JWT locale — `JwtValidationIT`) ; IT-009
 > (isolation — `*RestControllerIT`) ; IT-013 (non-fuite — `NoSecretLeakTest`/`MaskingConverterTest`/
-> `RestSecurityServiceClientTest`) ; IT-014 (hors `SERVICE_CIBLE`). Le **test de contrat**
-> `SecurityContractTest` (**SEC-INT-F-012 / NF-007**, DoD D8) reste **bloqué** faute de `docs.json`
-> (OPEN-10), de même que **D4** (catalogue de permissions, OPEN-05) et **D6** (volet *audience
-> Security*, OPEN-03/04).
+> `RestSecurityServiceClientTest`) ; IT-014 (hors `SERVICE_CIBLE`). Restent ouverts : **D4**
+> (catalogue de permissions, OPEN-05) et **D6** (volet *audience Security*, OPEN-03/04).
+>
+> **Test de contrat (livré)** : `SecurityContractTest` compare le client au contrat **versionné**
+> (`src/test/resources/contracts/security-service.docs.json`, fourni en Inc 6) : la route de
+> décision effectivement configurée (`application.yaml`) existe dans le contrat, les champs émis et
+> requis correspondent au schéma `AuthorizationDecisionRequest`, aucune référence de service n'est
+> envoyée (PRD §10) et les énumérations `scopeType`/`decision` correspondent au contrat.
+> **SEC-INT-F-012 / NF-007** et **OPEN-10 / D8** sont ainsi **levés**.
 >
 > **Exigences** : SEC-INT-NF-006, SEC-INT-F-002, SEC-INT-F-004, SEC-INT-F-005, SEC-INT-F-006,
-> SEC-INT-F-008, SEC-INT-NF-001 ; PROMPT §5/§6/§7 ; PRD §16. Décision : `DECISIONS.md` — **D-011**.
+> SEC-INT-F-008, SEC-INT-F-012, SEC-INT-NF-001, SEC-INT-NF-007 ; PROMPT §5/§6/§7 ; PRD §16.
+> Décisions : `DECISIONS.md` — **D-011**, **D-012**.
 
 ---
 
@@ -458,8 +466,8 @@ Après implémentation, les emplacements suivants devront porter le marqueur `[H
 | DENY et toutes les erreurs techniques empêchent l'opération métier | **Atteint** | fail closed + IT sans mutation (`SecurityServiceClientWireMockIT`) |
 | Les tests couvrent ALLOW, DENY, 401, 403, timeout, 5xx, audience et portée | **Partiel** | §1.3 ; reste *audience Security* (IT-004, OPEN-03/04) |
 | Les traces sont corrélées et ne contiennent aucun token | **Partiel** | `CorrelationId` + masquage `Authorization` ; sortie de logs non-JSON (`R-OBS-01`) |
-| Le contrat OpenAPI est versionné et vérifié par tests | **Bloqué (`docs.json` absent — OPEN-10)** | `docs/contracts/security-service.docs.json` à fournir |
-| Checklist R-ARCH / R-SEC / R-BP cochée ; `INDEX.md` et `DECISIONS.md` à jour | **Atteint** | ce document + `DECISIONS.md` (D-001…D-011) |
+| Le contrat OpenAPI est versionné et vérifié par tests | **Atteint** | `src/test/resources/contracts/security-service.docs.json` + `SecurityContractTest` (Inc 6) |
+| Checklist R-ARCH / R-SEC / R-BP cochée ; `INDEX.md` et `DECISIONS.md` à jour | **Atteint** | ce document + `DECISIONS.md` (D-001…D-012) |
 
 
 

@@ -233,10 +233,35 @@
 - **Scénarios non couverts ici** : IT-003/IT-004 (validation JWT locale — `JwtValidationIT`) ;
   IT-009 (isolation inter-organisation/inter-projet — `*RestControllerIT`) ; IT-013 (non-fuite de
   jeton — `NoSecretLeakTest`/`MaskingConverterTest`/`RestSecurityServiceClientTest`) ; IT-014 (hors
-  `SERVICE_CIBLE`). Le **test de contrat** `SecurityContractTest` (SEC-INT-F-012 / NF-007) reste
-  **bloqué** faute de `docs.json` (OPEN-10).
+  `SERVICE_CIBLE`). Le **test de contrat** `SecurityContractTest` fait l'objet de la décision
+  **D-012**.
 - **Exigences** : SEC-INT-NF-006, SEC-INT-F-002, SEC-INT-F-004, SEC-INT-F-005, SEC-INT-F-006,
   SEC-INT-F-008, SEC-INT-NF-001, SEC-INT-F-009 (IT-012) ; PROMPT §6/§7 ; PRD §16.
+
+## D-012 — Contrat OpenAPI versionné et test de contrat (Incrément 6)
+
+- **Statut** : acté (Incrément 6) — lève **OPEN-10** et le critère **D8**.
+- **Décision** : le contrat OpenAPI du Security Service (`docs.json`, OpenAPI 3.1.0, « ASPEN
+  Security Service API », v1) est **versionné dans le dépôt** sous
+  `src/test/resources/contracts/security-service.docs.json` (copie inchangée du fichier fourni). Un
+  **test de contrat** sans contexte Spring (`SecurityContractTest`) compare le client à ce contrat.
+- **Justification** : DoD « Le contrat OpenAPI est versionné et vérifié par tests »
+  (**SEC-INT-F-012 / NF-007**) ; le contrat fourni est désormais disponible (OPEN-10).
+- **Assertions couvertes** (6) : (1) la route de décision **effectivement configurée**
+  (`application.yaml` → `app.integration.security.decision-path`) existe dans le contrat et expose un
+  `POST` avec `requestBody` ; (2) tout champ **émis** par `AuthorizationDecisionRequest` est déclaré
+  au schéma homonyme ; (3) tout champ **requis** par le contrat est toujours émis par le client ;
+  (4) aucune référence de service n'est envoyée dans le corps (`clientService`/`service`… — PRD
+  §6.2/§10) ; (5) l'énumération `scopeType` du contrat = `ScopeType` du PMS ; (6) l'énumération
+  `decision` du contrat = `Decision` du PMS.
+- **Alternative écartée** : embarquer un **validateur OpenAPI complet** (swagger-parser / networknt)
+  — dépendance lourde (et nouvelle) pour un unique point d'appel ; des assertions structurelles
+  ciblées (Jackson 3 + AssertJ) suffisent, restent lisibles et couvrent les risques réels de dérive
+  (route, champs, énumérations).
+- **Limite assumée** : le test vérifie la **compatibilité structurelle**, pas le comportement du
+  serveur Security déployé ; la correspondance « contrat versionné ↔ build déployé » reste un
+  processus (recorrélation à chaque livraison Security).
+- **Exigences** : SEC-INT-F-012, SEC-INT-NF-007 ; PROMPT §6/§7 ; PRD §7/§13/§16/§19 ; OPEN-10.
 
 ---
 
@@ -244,7 +269,6 @@
 
 | # | Sujet | Raison du report |
 |---|---|---|
-| OPEN-10 / D8 | Test de contrat comparant le client au `docs.json` versionné (SEC-INT-F-012 / NF-007) | Le `docs.json` du Security Service **n'est pas fourni** dans le dépôt |
 | `ReasonCode` | Énumération des codes de raison stables (PRD §6.3) | Vocabulaire non figé ; `reasonCode` reste une `String` brute en attendant |
 | N/A | `SecurityClientConfiguration` dédié (TLS, timeouts) | Les timeouts sont portés par `IntegrationConfig` ; un bean dédié reste à évaluer si le contrat TLS l'exige |
 | OPEN-05 | Catalogue de permissions / `PermissionCodes` | Non requis pour le socle ; à traiter à l'incrément de branchement métier |
