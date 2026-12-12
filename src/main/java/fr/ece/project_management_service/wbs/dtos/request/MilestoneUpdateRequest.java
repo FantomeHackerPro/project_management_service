@@ -6,7 +6,7 @@ import jakarta.validation.constraints.Size;
 import java.time.Instant;
 import java.util.UUID;
 
-/** Modification d'un jalon (PMS-WBS-003). */
+/** Modification d'un jalon. */
 public record MilestoneUpdateRequest(
     UUID workItemId,
     @NotBlank(message = "Le nom est obligatoire.")

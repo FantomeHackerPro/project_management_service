@@ -1,15 +1,14 @@
 package fr.ece.project_management_service.integration.identity;
 
 /**
- * Contrat d'accès à Identity Service (résolution d'identité + statut du compte ASPEN) — KCB-009 /
- * SEC-023.
+ * Contrat d'accès à Identity Service (résolution d'identité + statut du compte ASPEN).
  *
  * <p>Identity Service est la source de référence du profil et de l'état du compte ASPEN. Toute
  * indisponibilité, expiration de délai ou réponse invalide se traduit par un statut {@link
  * AspenAccountStatus#UNKNOWN} et donc un refus des opérations protégées (fail closed).
  *
- * <p>Contrat non finalisé (CON-008 / OQ-002) : deux implémentations coexistent — {@link
- * StubIdentityClient} (documenté) et {@link RestIdentityClient} (réel).
+ * <p>Contrat non finalisé : deux implémentations coexistent — {@link StubIdentityClient}
+ * (documenté) et {@link RestIdentityClient} (réel).
  */
 public interface IdentityClient {
 

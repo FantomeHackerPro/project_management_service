@@ -20,9 +20,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
 
-/**
- * Client Identity réel : résolution de profil et statut UNKNOWN en cas d'indisponibilité (KCB-009).
- */
+/** Client Identity réel : résolution de profil et statut UNKNOWN en cas d'indisponibilité. */
 class RestIdentityClientTest {
 
   private static final String PROFILE_PATH = "https://identity.local/api/v1/users/{userId}";

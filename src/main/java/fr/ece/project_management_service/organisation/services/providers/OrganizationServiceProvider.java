@@ -24,7 +24,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Implémentation du contrat {@link OrganizationService} (PMS-ORG-001/002). */
+/** Implémentation du contrat {@link OrganizationService}. */
 @Service
 @Transactional
 public class OrganizationServiceProvider implements OrganizationService {
@@ -121,7 +121,7 @@ public class OrganizationServiceProvider implements OrganizationService {
     return authorization.isActiveMember(organizationId, userId);
   }
 
-  /** Journalise l'opération sensible sur l'organisation (CON-005, PMS §11). */
+  /** Journalise l'opération sensible sur l'organisation. */
   private void publish(
       String actor, AuditAction action, Organization organization, Map<String, Object> summary) {
     auditPublisher.publish(

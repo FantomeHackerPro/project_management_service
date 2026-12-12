@@ -6,7 +6,7 @@ import fr.ece.project_management_service.configs.security.SecurityProperties;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
-/** Active le binding des propriétés applicatives typées (BP-041 / BP-042). */
+/** Active le binding des propriétés applicatives typées. */
 @Configuration
 @EnableConfigurationProperties({
   AppProperties.class,

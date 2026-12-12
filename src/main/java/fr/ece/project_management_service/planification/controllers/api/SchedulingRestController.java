@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/** API REST du recalcul de planification (PMS-PLAN-007/009). */
+/** API REST du recalcul de planification. */
 @RestController
 @RequestMapping(
     path = "/api/v1/projects/{projectId}/scheduling",

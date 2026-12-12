@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/** API REST des permissions Admin explicites (Owner-only — PMS-ORG-006). */
+/** API REST des permissions Admin explicites (Owner-only). */
 @RestController
 @RequestMapping(
     path = "/api/v1/organizations/{organizationId}/permissions",

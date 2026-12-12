@@ -6,7 +6,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import fr.ece.project_management_service.common.exception.BusinessRuleViolationException;
 import org.junit.jupiter.api.Test;
 
-/** Résolution du format d'export (OQ-010). */
+/** Résolution du format d'export demandé. */
 class ExportFormatTest {
 
   @Test

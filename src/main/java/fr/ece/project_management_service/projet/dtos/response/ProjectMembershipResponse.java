@@ -4,7 +4,7 @@ import fr.ece.project_management_service.enums.MembershipStatus;
 import java.time.Instant;
 import java.util.UUID;
 
-/** Représentation exposée d'une adhésion projet (PMS-PRJ-006). */
+/** Représentation exposée d'une adhésion projet. */
 public record ProjectMembershipResponse(
     UUID id,
     UUID projectId,

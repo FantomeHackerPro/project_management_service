@@ -36,7 +36,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.AccessDeniedException;
 
-/** Règles métier du provider de projet (PMS-PRJ-001..005). */
+/** Règles métier du provider de projet. */
 @ExtendWith(MockitoExtension.class)
 class ProjectServiceProviderTest {
 

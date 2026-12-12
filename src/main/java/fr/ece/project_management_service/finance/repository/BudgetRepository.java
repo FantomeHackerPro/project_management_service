@@ -8,13 +8,13 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-/** Accès aux enveloppes budgétaires d'un projet (PMS-FIN-001). */
+/** Accès aux enveloppes budgétaires d'un projet. */
 public interface BudgetRepository extends JpaRepository<Budget, UUID> {
 
   Optional<Budget> findByIdAndDeletedAtIsNull(UUID id);
 
   Page<Budget> findByProjectIdAndDeletedAtIsNull(UUID projectId, Pageable pageable);
 
-  /** Tous les budgets actifs d'un projet (calcul d'écart — PMS-FIN-004). */
+  /** Tous les budgets actifs d'un projet (calcul d'écart). */
   List<Budget> findByProjectIdAndDeletedAtIsNull(UUID projectId);
 }

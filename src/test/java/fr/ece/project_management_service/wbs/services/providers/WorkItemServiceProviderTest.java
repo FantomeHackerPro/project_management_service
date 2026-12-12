@@ -36,7 +36,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 
-/** Règles métier du provider WBS (PMS-WBS-001..005, CON-004). */
+/** Règles métier du provider WBS. */
 @ExtendWith(MockitoExtension.class)
 class WorkItemServiceProviderTest {
 

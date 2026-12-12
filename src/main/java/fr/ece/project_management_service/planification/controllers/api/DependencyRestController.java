@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/** API REST des dépendances entre activités — PMS-PLAN-002/003. */
+/** API REST des dépendances entre activités. */
 @RestController
 @RequestMapping(
     path = "/api/v1/projects/{projectId}/dependencies",

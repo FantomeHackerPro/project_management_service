@@ -6,7 +6,7 @@ import org.slf4j.MDC;
  * Accès à l'identifiant de corrélation courant, propagé via le MDC de SLF4J.
  *
  * <p>L'identifiant est posé par {@code CorrelationIdFilter} au début de chaque requête et retiré à
- * la fin. Toute réponse d'erreur et tout log structuré peuvent ainsi être corrélés (BP-036).
+ * la fin. Toute réponse d'erreur et tout log structuré peuvent ainsi être corrélés.
  */
 public final class CorrelationId {
 

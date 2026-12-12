@@ -8,10 +8,10 @@ import org.springframework.stereotype.Component;
 /**
  * Implémentation, côté module {@code projet}, du port {@link AuditScopeVerifier} du module {@code
  * audit} (inversion de dépendance : {@code projet} dépend déjà de {@code audit} pour publier ses
- * événements, ARC-016).
+ * événements).
  *
  * <p>Réutilise la garde d'autorisation projet : le projet doit exister (404) et être visible par
- * l'acteur (créateur ou membre actif), sinon 403 — protection anti-IDOR (SEC-016/017).
+ * l'acteur (créateur ou membre actif), sinon 403 — protection anti-IDOR.
  */
 @Component
 public class ProjectAuditScopeVerifier implements AuditScopeVerifier {

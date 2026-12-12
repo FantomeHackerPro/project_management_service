@@ -8,7 +8,7 @@ import jakarta.validation.constraints.Pattern;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/** Modification d'une enveloppe budgétaire (PMS-FIN-001). */
+/** Modification d'une enveloppe budgétaire. */
 public record BudgetUpdateRequest(
     @NotNull(message = "Le type de budget est obligatoire.") BudgetType type,
     @NotBlank(message = "La devise est obligatoire.")

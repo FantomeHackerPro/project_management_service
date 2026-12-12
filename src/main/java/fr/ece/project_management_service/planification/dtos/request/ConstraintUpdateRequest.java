@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotNull;
 import java.time.Instant;
 import java.util.Map;
 
-/** Mise à jour d'une contrainte de dates (PMS-PLAN-006). L'activité ciblée n'est pas modifiable. */
+/** Mise à jour d'une contrainte de dates. L'activité ciblée n'est pas modifiable. */
 public record ConstraintUpdateRequest(
     @NotNull(message = "Le type de contrainte est obligatoire.") ConstraintType type,
     @NotNull(message = "La date de contrainte est obligatoire.") Instant constraintDate,

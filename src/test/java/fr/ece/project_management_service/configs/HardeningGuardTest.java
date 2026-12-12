@@ -18,10 +18,9 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
 /**
- * Vérification finale de périmètre et de durcissement (CON-006 / CON-007 / BP-024 / BP-025 /
- * SEC-012 / SEC-014) : le PMS n'émet jamais de jeton ni ne hache de mot de passe, n'expose aucune
- * entité via les contrôleurs, ne porte aucune FK/jointure interservices, et n'embarque aucun secret
- * en dur.
+ * Vérifie par analyse statique le durcissement et le périmètre du service : le PMS est un Resource
+ * Server qui n'émet jamais de jeton ni ne hache de mot de passe, n'expose aucune entité via les
+ * contrôleurs, n'entretient aucune FK/jointure interservices et n'embarque aucun secret en dur.
  */
 class HardeningGuardTest {
 
@@ -62,8 +61,7 @@ class HardeningGuardTest {
         });
 
     assertThat(offenders)
-        .as(
-            "CON-001 : le PMS est Resource Server et ne doit ni émettre de jeton ni hacher de secret")
+        .as("le PMS est Resource Server et ne doit ni émettre de jeton ni hacher de secret")
         .isEmpty();
   }
 
@@ -87,7 +85,7 @@ class HardeningGuardTest {
 
     assertThat(localTables).as("tables locales détectées").isNotEmpty();
     assertThat(foreignReferences)
-        .as("SEC-008 : aucune FK/jointure vers un service externe (tout est intra-schéma)")
+        .as("aucune FK/jointure vers un service externe (tout est intra-schéma)")
         .isEmpty();
   }
 
@@ -105,20 +103,16 @@ class HardeningGuardTest {
           }
         });
 
-    assertThat(offenders)
-        .as("BP-003 : les contrôleurs exposent des DTO, jamais des entités")
-        .isEmpty();
+    assertThat(offenders).as("les contrôleurs exposent des DTO, jamais des entités").isEmpty();
   }
 
   @Test
   void productionProfileRequiresTlsAndForwardedHeaders() throws IOException {
     String prod = readLower(MAIN_RESOURCES.resolve("application-prod.yaml"));
 
+    assertThat(prod).as("HTTPS exigé hors local").containsPattern("(?s)require-https:\\s*true");
     assertThat(prod)
-        .as("SEC-012 : HTTPS exigé hors local")
-        .containsPattern("(?s)require-https:\\s*true");
-    assertThat(prod)
-        .as("SEC-012 : protocole réel lu via en-têtes de proxy")
+        .as("protocole réel lu via en-têtes de proxy")
         .contains("forward-headers-strategy: framework");
   }
 
@@ -133,7 +127,7 @@ class HardeningGuardTest {
     }
 
     assertThat(offenders)
-        .as("SEC-014 : aucune valeur secrète en dur (valeurs reférencées par variable d'env)")
+        .as("aucune valeur secrète en dur (valeurs reférencées par variable d'env)")
         .isEmpty();
   }
 

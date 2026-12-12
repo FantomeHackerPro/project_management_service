@@ -24,7 +24,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/** Calcul de l'écart prévu/réalisé par devise (PMS-FIN-004, OQ-008). */
+/** Calcul de l'écart prévu/réalisé par devise. */
 @ExtendWith(MockitoExtension.class)
 class BudgetVarianceServiceProviderTest {
 

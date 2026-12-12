@@ -6,7 +6,7 @@ import java.util.StringJoiner;
 import org.springframework.stereotype.Component;
 
 /**
- * Export CSV (OQ-010, PMS-REP-004).
+ * Export CSV.
  *
  * <p>Format ouvert par défaut. Les valeurs contenant un séparateur, un guillemet ou un saut de
  * ligne sont échappées selon la RFC 4180 (encadrement par des guillemets, guillemets doublés),

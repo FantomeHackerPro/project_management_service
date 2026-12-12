@@ -5,8 +5,8 @@ import jakarta.validation.constraints.Size;
 import java.time.Instant;
 
 /**
- * Création d'une baseline (PMS-PLAN-010). La baseline fige l'état planifié courant des activités ;
- * {@code referenceDate} est facultative (défaut : instant de création).
+ * Création d'une baseline. La baseline fige l'état planifié courant des activités ; {@code
+ * referenceDate} est facultative (défaut : instant de création).
  */
 public record BaselineCreateRequest(
     @NotBlank(message = "Le libellé de version est obligatoire.")

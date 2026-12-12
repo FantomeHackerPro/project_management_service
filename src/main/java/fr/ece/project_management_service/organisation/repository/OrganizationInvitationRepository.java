@@ -8,7 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-/** Accès aux invitations d'organisation (PMS-ORG-003/004). */
+/** Accès aux invitations d'organisation. */
 public interface OrganizationInvitationRepository
     extends JpaRepository<OrganizationInvitation, UUID> {
 

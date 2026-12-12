@@ -1,6 +1,5 @@
 -- V2 — Module organisation : organisations, invitations, adhésions, permissions Admin.
--- Voir DB_MODEL.md §3.1..3.4. Colonnes techniques communes : created_at/updated_at/
--- created_by/updated_by/version/deleted_at.
+-- Colonnes techniques communes : created_at/updated_at/created_by/updated_by/version/deleted_at.
 
 CREATE TABLE organization (
     id            uuid         PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -40,7 +39,7 @@ CREATE INDEX idx_invitation_org ON organization_invitation (organization_id);
 CREATE INDEX idx_invitation_invitee ON organization_invitation (invitee_user_id);
 CREATE INDEX idx_invitation_status ON organization_invitation (status);
 
--- Une seule invitation en attente par (organisation, invité) à la fois (à valider — OQ-003).
+-- Une seule invitation en attente par (organisation, invité) à la fois.
 CREATE UNIQUE INDEX uq_invitation_pending
     ON organization_invitation (organization_id, invitee_user_id)
     WHERE status = 'PENDING';

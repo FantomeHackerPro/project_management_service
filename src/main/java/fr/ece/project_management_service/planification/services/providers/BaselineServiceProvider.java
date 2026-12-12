@@ -30,12 +30,12 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Implémentation du contrat {@link BaselineService} (PMS-PLAN-010).
+ * Implémentation du contrat {@link BaselineService}.
  *
  * <p>La création fige l'état planifié courant de chaque activité du projet dans {@link
  * BaselineItem} (données « frozen »). La baseline naît à l'état {@code DRAFT} puis peut être
- * approuvée. Plusieurs baselines approuvées peuvent coexister pour un même projet (CON-004) ; leur
- * libellé de version est unique.
+ * approuvée. Plusieurs baselines approuvées peuvent coexister pour un même projet ; leur libellé de
+ * version est unique.
  */
 @Service
 @Transactional

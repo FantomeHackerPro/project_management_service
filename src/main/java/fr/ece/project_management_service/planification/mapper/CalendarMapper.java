@@ -4,7 +4,7 @@ import fr.ece.project_management_service.planification.dtos.response.CalendarRes
 import fr.ece.project_management_service.planification.entities.Calendar;
 import org.mapstruct.Mapper;
 
-/** Mapper entité → DTO d'un calendrier (ARC-014). */
+/** Mapper entité → DTO d'un calendrier. */
 @Mapper(componentModel = "spring")
 public interface CalendarMapper {
 

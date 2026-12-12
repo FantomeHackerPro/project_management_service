@@ -5,19 +5,19 @@ import fr.ece.project_management_service.organisation.dtos.request.OrganizationI
 import fr.ece.project_management_service.organisation.dtos.response.OrganizationInvitationResponse;
 import java.util.UUID;
 
-/** Contrat de gestion des invitations d'organisation (PMS-ORG-003/004). */
+/** Contrat de gestion des invitations d'organisation. */
 public interface OrganizationInvitationService {
 
-  /** Invite un utilisateur à rejoindre l'organisation (état, échéance, trace — PMS-ORG-003). */
+  /** Invite un utilisateur à rejoindre l'organisation (état, échéance, trace). */
   OrganizationInvitationResponse invite(UUID organizationId, OrganizationInvitationRequest request);
 
   /** Liste les invitations de l'organisation. */
   PageResponse<OrganizationInvitationResponse> list(
       UUID organizationId, Integer page, Integer size, String sort);
 
-  /** Accepte une invitation ; crée l'adhésion correspondante (PMS-ORG-004). */
+  /** Accepte une invitation ; crée l'adhésion correspondante. */
   OrganizationInvitationResponse accept(UUID organizationId, UUID invitationId);
 
-  /** Refuse une invitation ; aucune adhésion n'est créée (PMS-ORG-004). */
+  /** Refuse une invitation ; aucune adhésion n'est créée. */
   OrganizationInvitationResponse decline(UUID organizationId, UUID invitationId);
 }

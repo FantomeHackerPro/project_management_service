@@ -18,7 +18,7 @@ import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Implémentation du contrat {@link ProgressService} (PMS-EXEC-003). */
+/** Implémentation du contrat {@link ProgressService}. */
 @Service
 @Transactional(readOnly = true)
 public class ProgressServiceProvider implements ProgressService {

@@ -14,22 +14,22 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Component;
 
 /**
- * Garde d'autorisation locale du module {@code wbs} (SEC-016/017, CON-003).
+ * Garde d'autorisation locale du module {@code wbs}.
  *
  * <p>Le périmètre projet est vérifié <strong>exclusivement</strong> via le contrat inter-modules
  * {@link ProjectService} ({@code isAccessible}), jamais par accès aux repositories du module {@code
- * projet} (ARC-012). L'existence d'un élément WBS ou jalon est cloisonnée au projet : un
- * identifiant d'un autre projet est traité comme <strong>introuvable</strong> (404) afin de ne rien
- * révéler (anti-IDOR).
+ * projet}. L'existence d'un élément WBS ou jalon est cloisonnée au projet : un identifiant d'un
+ * autre projet est traité comme <strong>introuvable</strong> (404) afin de ne rien révéler
+ * (anti-IDOR).
  *
- * <p>Depuis le câblage de la chaîne d'autorisation (KC-PM-005/007), les opérations protégées
- * commencent par {@link #requireAuthorized} qui vérifie le statut du compte ASPEN (Identity) puis
- * la décision du Security Service ({@code AuthorizationService}). L'accès projet décrit ci-dessus
- * ({@link #requireProjectAccess}) est le <strong>troisième maillon</strong>, appliqué ensuite.
+ * <p>Les opérations protégées commencent par {@link #requireAuthorized} qui vérifie le statut du
+ * compte ASPEN (Identity) puis la décision du Security Service ({@code AuthorizationService}).
+ * L'accès projet décrit ci-dessus ({@link #requireProjectAccess}) est le <strong>troisième
+ * maillon</strong>, appliqué ensuite.
  *
- * <p><strong>OQ-001</strong> : la matrice exacte des droits sur le WBS est un point ouvert. Le
- * défaut retenu est « tout acteur ayant accès au projet (créateur ou membre actif) », derrière le
- * contrat {@link ProjectService} — remplaçable par une décision du Security Service.
+ * <p>La matrice exacte des droits sur le WBS reste à préciser. Le défaut retenu est « tout acteur
+ * ayant accès au projet (créateur ou membre actif) », derrière le contrat {@link ProjectService} —
+ * remplaçable par une décision du Security Service.
  */
 @Component
 public class WorkItemAuthorization {
@@ -59,8 +59,8 @@ public class WorkItemAuthorization {
   }
 
   /**
-   * Maillons 1 et 2 de la chaîne d'autorisation (statut du compte ASPEN puis décision Security —
-   * KC-PM-005/007) pour une opération du module {@code wbs}.
+   * Maillons 1 et 2 de la chaîne d'autorisation (statut du compte ASPEN puis décision Security)
+   * pour une opération du module {@code wbs}.
    *
    * <p>Le maillon 3 (accès projet) est porté par {@link #requireProjectAccess}, appliqué
    * <strong>après</strong> cet appel.

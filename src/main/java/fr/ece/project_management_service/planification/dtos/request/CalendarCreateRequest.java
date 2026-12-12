@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Size;
 import java.util.Map;
 import java.util.UUID;
 
-/** Création d'un calendrier (PMS-PLAN-004). */
+/** Création d'un calendrier. */
 public record CalendarCreateRequest(
     @NotNull(message = "La portée du calendrier est obligatoire.") CalendarScope scope,
     UUID scopeRefId,

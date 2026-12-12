@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Indicateurs de synthèse d'un projet (PMS-REP-001).
+ * Indicateurs de synthèse d'un projet.
  *
  * <p>Agrégation en <strong>lecture seule</strong> respectant le périmètre d'accès : l'acteur doit
  * avoir accès au projet (contrat {@code ProjectService}). Les indicateurs combinent la structure

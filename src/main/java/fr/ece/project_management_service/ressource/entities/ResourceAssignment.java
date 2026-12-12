@@ -11,7 +11,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * Affectation d'une ressource à une activité (PMS-RES-002, DB_MODEL.md §3.16).
+ * Affectation d'une ressource à une activité.
  *
  * <p>L'affectation porte les unités de charge, une période optionnelle et un coût optionnel.
  */

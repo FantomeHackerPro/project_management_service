@@ -22,8 +22,7 @@ import tools.jackson.databind.ObjectMapper;
 
 /**
  * Test de contrat : vérifie que le client Security du PMS reste aligné sur le contrat OpenAPI
- * <strong>versionné</strong> du Security Service (SEC-INT-F-012 / SEC-INT-NF-007 / OPEN-10 / DoD «
- * Le contrat OpenAPI est versionné et vérifié par tests »).
+ * <strong>versionné</strong> du Security Service.
  *
  * <p>Le contrat de référence est embarqué et versionné dans le dépôt sous {@code
  * src/test/resources/contracts/security-service.docs.json} (OpenAPI 3.1.0, « ASPEN Security Service
@@ -78,7 +77,7 @@ class SecurityContractTest {
 
   @Test
   void theClientNeverSendsAServiceIdentifyingField() {
-    // PRD §6.2 / §10 : le service appelant est déduit du JWT côté Security, jamais du corps.
+    // Le service appelant est déduit du JWT côté Security, jamais du corps.
     assertThat(payloadFields(sampleRequest()))
         .doesNotContain("clientService", "service", "serviceId", "clientId");
   }

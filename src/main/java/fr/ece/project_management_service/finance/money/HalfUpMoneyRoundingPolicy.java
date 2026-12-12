@@ -5,8 +5,7 @@ import java.math.RoundingMode;
 import org.springframework.stereotype.Component;
 
 /**
- * Implémentation <strong>provisoire et remplaçable</strong> de {@link MoneyRoundingPolicy}
- * (OQ-008).
+ * Implémentation <strong>provisoire et remplaçable</strong> de {@link MoneyRoundingPolicy}.
  *
  * <p>Règle retenue par défaut : précision de <strong>2 décimales</strong>, arrondi <strong>
  * HALF_UP</strong> (arrondi commercial « au plus proche, supérieur à égalité »). Ces valeurs sont

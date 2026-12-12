@@ -1,9 +1,5 @@
 -- V5 — Module wbs : éléments WBS (activités/tâches/sous-tâches) et jalons.
--- Voir DB_MODEL.md §3.7..3.8. Colonnes techniques communes : created_at/updated_at/
--- created_by/updated_by/version/deleted_at.
---
--- Numérotation : DB_MODEL.md indique « V4__wbs.sql » à titre *indicatif* ; le module `audit`
--- (Lot 2) a retenu V4, la suite séquentielle continue donc à V5 pour `wbs`.
+-- Colonnes techniques communes : created_at/updated_at/created_by/updated_by/version/deleted_at.
 
 CREATE TABLE work_item (
     id            uuid          PRIMARY KEY DEFAULT gen_random_uuid(),

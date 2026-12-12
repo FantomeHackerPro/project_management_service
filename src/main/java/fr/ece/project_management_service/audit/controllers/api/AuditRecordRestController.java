@@ -11,10 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * API REST de consultation de la piste d'audit (PMS §11). Lecture seule, aucune entité JPA exposée
- * (BP-003).
- */
+/** API REST de consultation de la piste d'audit. Lecture seule, aucune entité JPA exposée. */
 @RestController
 @RequestMapping(
     path = "/api/v1/projects/{projectId}/audit",

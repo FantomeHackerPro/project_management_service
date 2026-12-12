@@ -6,24 +6,24 @@ import fr.ece.project_management_service.ressource.dtos.request.ResourceAssignme
 import fr.ece.project_management_service.ressource.dtos.response.ResourceAssignmentResponse;
 import java.util.UUID;
 
-/** Contrat de gestion des affectations ressource ↔ activité (PMS-RES-002). */
+/** Contrat de gestion des affectations ressource ↔ activité. */
 public interface ResourceAssignmentService {
 
-  /** Affecte une ressource à une activité du projet (PMS-RES-002). */
+  /** Affecte une ressource à une activité du projet. */
   ResourceAssignmentResponse create(
       UUID projectId, UUID resourceId, ResourceAssignmentCreateRequest request);
 
-  /** Consulte une affectation d'une ressource (PMS-RES-002). */
+  /** Consulte une affectation d'une ressource. */
   ResourceAssignmentResponse get(UUID projectId, UUID resourceId, UUID assignmentId);
 
-  /** Liste les affectations d'une ressource (PMS-RES-002). */
+  /** Liste les affectations d'une ressource. */
   PageResponse<ResourceAssignmentResponse> list(
       UUID projectId, UUID resourceId, Integer page, Integer size, String sort);
 
-  /** Modifie les unités/période/coût d'une affectation (PMS-RES-002). */
+  /** Modifie les unités/période/coût d'une affectation. */
   ResourceAssignmentResponse update(
       UUID projectId, UUID resourceId, UUID assignmentId, ResourceAssignmentUpdateRequest request);
 
-  /** Retire une affectation (suppression logique — BP-027). */
+  /** Retire une affectation (suppression logique). */
   void delete(UUID projectId, UUID resourceId, UUID assignmentId);
 }

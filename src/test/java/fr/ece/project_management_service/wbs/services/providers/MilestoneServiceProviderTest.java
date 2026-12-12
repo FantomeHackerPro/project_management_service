@@ -30,7 +30,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 
-/** Règles métier du provider de jalons (PMS-WBS-003). */
+/** Règles métier du provider de jalons. */
 @ExtendWith(MockitoExtension.class)
 class MilestoneServiceProviderTest {
 

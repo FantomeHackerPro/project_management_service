@@ -13,12 +13,12 @@ import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestClient;
 
 /**
- * Obtient un jeton technique via le flux <strong>Client Credentials</strong> (SEC-020 / KCB-006).
+ * Obtient un jeton technique via le flux <strong>Client Credentials</strong>.
  *
  * <p>Le jeton est mis en cache jusqu'à son expiration (marge de sécurité de 30 secondes). Le client
- * secret provient de la configuration externalisée (BP-041) et n'est jamais journalisé (PMS §15).
+ * secret provient de la configuration externalisée et n'est jamais journalisé.
  *
- * <p>Contrat de jeton (endpoint, paramètres, réponse) provisoire : OQ-002.
+ * <p>Contrat de jeton (endpoint, paramètres, réponse) provisoire.
  */
 public class ClientCredentialsTokenProvider implements ServiceTokenProvider {
 

@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/** API REST des jalons d'un projet (PMS-WBS-003). */
+/** API REST des jalons d'un projet. */
 @RestController
 @RequestMapping(
     path = "/api/v1/projects/{projectId}/milestones",

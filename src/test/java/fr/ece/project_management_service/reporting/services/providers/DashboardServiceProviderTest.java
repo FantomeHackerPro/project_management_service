@@ -35,7 +35,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.access.AccessDeniedException;
 
-/** Indicateurs de synthèse du provider de tableau de bord (PMS-REP-001). */
+/** Indicateurs de synthèse du provider de tableau de bord. */
 @ExtendWith(MockitoExtension.class)
 class DashboardServiceProviderTest {
 

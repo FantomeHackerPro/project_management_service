@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/** API REST de la structure de découpage (WBS) — PMS-WBS-001..005. */
+/** API REST de la structure de découpage (WBS). */
 @RestController
 @RequestMapping(
     path = "/api/v1/projects/{projectId}/work-items",

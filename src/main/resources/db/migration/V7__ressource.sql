@@ -1,9 +1,6 @@
 -- V7 — Module ressource : ressources de projet, affectations activité ↔ ressource,
--- exceptions de surcharge autorisées. Voir DB_MODEL.md §3.15..3.17. Colonnes techniques
--- communes : created_at/updated_at/created_by/updated_by/version/deleted_at.
---
--- Numérotation : DB_MODEL.md indique « V6__ressource.sql » à titre *indicatif*. La suite
--- séquentielle continue à V7 (V4 = audit, V5 = wbs, V6 = planification).
+-- exceptions de surcharge autorisées. Colonnes techniques communes :
+-- created_at/updated_at/created_by/updated_by/version/deleted_at.
 
 CREATE TABLE resource (
     id          uuid          PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -47,7 +44,7 @@ CREATE TABLE resource_assignment (
 CREATE INDEX idx_assignment_resource ON resource_assignment (resource_id);
 CREATE INDEX idx_assignment_work_item ON resource_assignment (work_item_id);
 
--- Exception de surcharge explicitement confirmée et auditée (PMS-RES-006, CON-004).
+-- Exception de surcharge explicitement confirmée et auditée.
 CREATE TABLE overload_exception (
     id                   uuid        PRIMARY KEY DEFAULT gen_random_uuid(),
     project_id           uuid        NOT NULL REFERENCES project (id),

@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
-/** Mise à jour complète d'une organisation (PMS-ORG-002). Le Owner n'est jamais modifiable. */
+/** Mise à jour complète d'une organisation. Le Owner n'est jamais modifiable. */
 public record OrganizationUpdateRequest(
     @NotBlank(message = "Le nom est obligatoire.")
         @Size(max = 200, message = "Le nom est trop long.")

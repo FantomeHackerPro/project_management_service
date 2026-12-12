@@ -31,7 +31,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 
-/** Règles métier du provider d'adhésion projet (PMS-PRJ-006). */
+/** Règles métier du provider d'adhésion projet. */
 @ExtendWith(MockitoExtension.class)
 class ProjectMembershipServiceProviderTest {
 

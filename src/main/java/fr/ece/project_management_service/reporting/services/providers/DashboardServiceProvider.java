@@ -25,12 +25,12 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Implémentation du contrat {@link DashboardService} (PMS-REP-001).
+ * Implémentation du contrat {@link DashboardService}.
  *
  * <p>Agrège, en <strong>lecture seule</strong>, des données exposées par les contrats inter-modules
  * — structure WBS ({@code wbs}), avancement ({@code execution}) et écart budgétaire ({@code
- * finance}) — sans jamais accéder à leurs repositories (ARC-012). Les indicateurs sont calculés
- * pour le seul projet dont l'accès vient d'être vérifié.
+ * finance}) — sans jamais accéder à leurs repositories. Les indicateurs sont calculés pour le seul
+ * projet dont l'accès vient d'être vérifié.
  */
 @Service
 @Transactional(readOnly = true)
@@ -106,8 +106,7 @@ public class DashboardServiceProvider implements DashboardService {
 
   /**
    * Avancement global : moyenne des niveaux racines (activités sans parent) ; 0 s'il n'existe
-   * aucune racine. Les niveaux racines portent déjà un avancement effectif calculé (règle hybride,
-   * PMS-EXEC-003).
+   * aucune racine. Les niveaux racines portent déjà un avancement effectif calculé (règle hybride).
    */
   private BigDecimal overallProgress(List<ProgressResponse> progress) {
     List<BigDecimal> roots =

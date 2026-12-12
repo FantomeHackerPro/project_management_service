@@ -4,7 +4,7 @@ import fr.ece.project_management_service.ressource.dtos.response.ResourceAssignm
 import fr.ece.project_management_service.ressource.entities.ResourceAssignment;
 import org.mapstruct.Mapper;
 
-/** Mapper entité → DTO d'une affectation de ressource (ARC-014). */
+/** Mapper entité → DTO d'une affectation de ressource. */
 @Mapper(componentModel = "spring")
 public interface ResourceAssignmentMapper {
 

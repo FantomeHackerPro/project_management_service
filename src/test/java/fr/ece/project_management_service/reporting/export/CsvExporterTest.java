@@ -7,7 +7,7 @@ import java.util.Arrays;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
-/** Sérialisation CSV du module {@code reporting} (OQ-010, PMS-REP-004). */
+/** Sérialisation CSV du module {@code reporting}. */
 class CsvExporterTest {
 
   private final CsvExporter exporter = new CsvExporter();

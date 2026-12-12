@@ -11,11 +11,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * API REST de détection des conflits de charge — PMS-RES-004/005.
+ * API REST de détection des conflits de charge.
  *
  * <p>Résultat calculé, en <strong>lecture seule</strong> : aucune affectation n'est modifiée. Les
- * pistes de résolution proposées doivent être validées explicitement (exception de surcharge —
- * PMS-RES-006).
+ * pistes de résolution proposées doivent être validées explicitement (exception de surcharge).
  */
 @RestController
 @RequestMapping(

@@ -9,16 +9,16 @@ import org.springframework.validation.annotation.Validated;
 /**
  * Propriétés du module {@code integration} (clients sortants Identity &amp; Security).
  *
- * <p>Préfixe {@code app.integration}. Le contrat du client Security est celui du PRD §6 (route
- * {@code /api/v1/authorization/decisions}) et le flux de décision transmet le JWT utilisateur
- * entrant, sans identité de service (option B, PRD §4/§10) : les identités techniques (Client
- * Credentials) ne servent plus qu'aux appels Identity. Chaque client fonctionne en mode {@code
- * stub} (défaut, documenté) ou {@code rest} (implémentation réelle, Resilience4j). Des valeurs par
- * défaut sûres sont appliquées si une sous-propriété est absente (BP-041 / BP-042).
+ * <p>Préfixe {@code app.integration}. Le contrat du client Security est la route {@code
+ * /api/v1/authorization/decisions} et le flux de décision transmet le JWT utilisateur entrant, sans
+ * identité de service : les identités techniques (Client Credentials) ne servent qu'aux appels
+ * Identity. Chaque client fonctionne en mode {@code stub} (défaut, documenté) ou {@code rest}
+ * (implémentation réelle, Resilience4j). Des valeurs par défaut sûres sont appliquées si une
+ * sous-propriété est absente.
  *
- * <p>La cohérence interne (identifiants techniques partiels) est validée par {@code @Validated}
- * (BP-042) ; l'interdiction du mode stub hors profils autorisés et la présence des paramètres
- * requis en environnement réel relèvent du contrôle de démarrage dédié (KC-PM-008).
+ * <p>La cohérence interne (identifiants techniques partiels) est validée par {@code @Validated} ;
+ * l'interdiction du mode stub hors profils autorisés et la présence des paramètres requis en
+ * environnement réel relèvent du contrôle de démarrage dédié.
  */
 @Validated
 @ConfigurationProperties(prefix = "app.integration")
@@ -72,7 +72,7 @@ public record IntegrationProperties(
     }
   }
 
-  /** Identité de service dédiée + Client Credentials (SEC-020 / KCB-006). */
+  /** Identité de service dédiée + Client Credentials. */
   public record ClientCredentials(
       String tokenUri, String clientId, String clientSecret, List<String> scopes) {
 
@@ -88,7 +88,7 @@ public record IntegrationProperties(
     }
   }
 
-  /** Résilience des appels sortants (BP-040 / PMS-NFR-006). */
+  /** Résilience des appels sortants. */
   public record Resilience(
       int maxAttempts,
       Duration waitDuration,
@@ -122,8 +122,8 @@ public record IntegrationProperties(
   }
 
   /**
-   * Vérifie la cohérence des identifiants techniques (BP-042) : ils doivent être tous renseignés ou
-   * tous absents. Une configuration partielle (ex. {@code client-id} sans secret) fait échouer le
+   * Vérifie la cohérence des identifiants techniques : ils doivent être tous renseignés ou tous
+   * absents. Une configuration partielle (ex. {@code client-id} sans secret) fait échouer le
    * démarrage plutôt que de produire un appel d'authentification invalide.
    */
   @AssertTrue(

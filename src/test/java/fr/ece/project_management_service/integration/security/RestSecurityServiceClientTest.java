@@ -39,9 +39,8 @@ import org.springframework.test.web.client.ResponseActions;
 import org.springframework.web.client.RestClient;
 
 /**
- * Client Security réel : contrat PRD §6 (route, corps, JWT utilisateur, corrélation) et mapping
- * complet des erreurs du PRD §11 (§200 ALLOW/DENY, décision invalide, 400, 401, 403, 404, 429, 5xx,
- * jeton absent) — SEC-INT-F-001 à F-009, NF-001.
+ * Client Security réel : contrat (route, corps, JWT utilisateur, corrélation) et mapping complet
+ * des erreurs (200 ALLOW/DENY, décision invalide, 400, 401, 403, 404, 429, 5xx, jeton absent).
  */
 class RestSecurityServiceClientTest {
 
@@ -104,7 +103,8 @@ class RestSecurityServiceClientTest {
           .andExpect(header(HttpHeaders.AUTHORIZATION, "Bearer user-jwt"))
           .andExpect(header(CORRELATION_HEADER, "corr-42"))
           .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
-          // Le corps est exactement le schéma PRD §6.2 : aucun champ parasite (clientService).
+          // Le corps correspond exactement au schéma attendu : aucun champ parasite
+          // (clientService).
           .andExpect(
               content()
                   .json(
@@ -206,7 +206,7 @@ class RestSecurityServiceClientTest {
   void failsClosedWhenTooManyRequestsOrServerErrorOrTimeout() {
     expectCallReturning(HttpStatus.TOO_MANY_REQUESTS, "{\"decision\":\"ALLOW\"}");
     assertThatThrownBy(() -> client(() -> "user-jwt").decide(request()))
-        // Aucune indisponibilité ne doit être transformée en autorisation (PRD §11).
+        // Aucune indisponibilité ne doit être transformée en autorisation.
         .isInstanceOf(AuthorizationUnavailableException.class);
 
     server.reset();
@@ -244,8 +244,7 @@ class RestSecurityServiceClientTest {
           catchThrowableOfType(
               AuthorizationUnavailableException.class, () -> client(() -> token).decide(request()));
 
-      // SEC-INT-NF-004 / IT-013 : ni l'exception (message + causes) ni les logs ne portent le
-      // jeton.
+      // Ni l'exception (message + causes) ni les logs ne portent le jeton.
       assertThat(failure).isNotNull();
       assertThat(causeChainText(failure)).doesNotContain(token);
       assertThat(appender.list).isNotEmpty();

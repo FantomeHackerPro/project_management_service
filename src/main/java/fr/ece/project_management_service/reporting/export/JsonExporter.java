@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 import tools.jackson.databind.ObjectMapper;
 
 /**
- * Export JSON (OQ-010, PMS-REP-004).
+ * Export JSON.
  *
  * <p>Représente chaque ligne comme un objet dont les clés sont les en-têtes du jeu de données ;
  * l'ordre des colonnes est conservé.

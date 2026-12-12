@@ -27,7 +27,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/** Règles métier du provider de contraintes (PMS-PLAN-006). */
+/** Règles métier du provider de contraintes. */
 @ExtendWith(MockitoExtension.class)
 class ConstraintServiceProviderTest {
 

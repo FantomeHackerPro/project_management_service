@@ -10,7 +10,7 @@ import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Component;
 
 /**
- * Contrôle de démarrage dédié du module {@code integration} (KC-PM-008).
+ * Contrôle de démarrage dédié du module {@code integration}.
  *
  * <p>Le mode <strong>stub</strong> n'est autorisé que sur les profils explicitement listés dans
  * {@link #STUB_ALLOWED_PROFILES} (local, test). Sur tout autre profil (staging, prod, …), le
@@ -39,7 +39,7 @@ public class IntegrationStartupValidator implements InitializingBean {
     List<String> problems = verify(profileNames());
     if (!problems.isEmpty()) {
       throw new IllegalStateException(
-          "Configuration d'intégration invalide pour le profil courant (KC-PM-008) : "
+          "Configuration d'intégration invalide pour le profil courant : "
               + String.join(" ; ", problems));
     }
   }

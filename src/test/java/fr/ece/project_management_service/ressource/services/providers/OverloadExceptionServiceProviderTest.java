@@ -27,7 +27,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.access.AccessDeniedException;
 
-/** Règles métier des exceptions de surcharge (PMS-RES-006). */
+/** Règles métier des exceptions de surcharge. */
 @ExtendWith(MockitoExtension.class)
 class OverloadExceptionServiceProviderTest {
 

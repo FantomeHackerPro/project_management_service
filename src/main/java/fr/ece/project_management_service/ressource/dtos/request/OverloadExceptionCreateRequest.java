@@ -5,10 +5,10 @@ import java.time.Instant;
 import java.util.UUID;
 
 /**
- * Confirmation d'une exception de surcharge (PMS-RES-006).
+ * Confirmation d'une exception de surcharge.
  *
- * <p>L'acceptation est soumise à permission (défaut remplaçable : tout acteur ayant accès au projet
- * — OQ-001/OQ-007) et systématiquement auditée.
+ * <p>L'acceptation est soumise à permission (défaut remplaçable : tout acteur ayant accès au
+ * projet) et systématiquement auditée.
  */
 public record OverloadExceptionCreateRequest(
     @NotNull(message = "La ressource concernée est obligatoire.") UUID resourceId,

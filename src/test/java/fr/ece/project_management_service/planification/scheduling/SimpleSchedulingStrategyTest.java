@@ -20,7 +20,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;
 
-/** Calculs de la stratégie provisoire de planification (PMS-PLAN-007/009, OQ-006). */
+/** Calculs de la stratégie provisoire de planification. */
 class SimpleSchedulingStrategyTest {
 
   private static final Instant START = Instant.parse("2026-01-01T00:00:00Z");

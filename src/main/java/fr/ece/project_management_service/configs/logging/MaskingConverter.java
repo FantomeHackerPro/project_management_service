@@ -6,8 +6,7 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 /**
- * Convertisseur Logback qui masque les secrets dans le message journalisé (SEC-014 / KC-PM-010, PMS
- * §15).
+ * Convertisseur Logback qui masque les secrets dans le message journalisé.
  *
  * <p>Défense en profondeur : même si une valeur sensible (jeton Bearer, JWT, {@code client_secret},
  * mot de passe, clé d'API…) venait à être interpolée dans un message de log — par exemple via le

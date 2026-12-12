@@ -7,7 +7,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.ObjectMapper;
 
-/** Sérialisation JSON du module {@code reporting} (OQ-010, PMS-REP-004). */
+/** Sérialisation JSON du module {@code reporting}. */
 class JsonExporterTest {
 
   private final JsonExporter exporter = new JsonExporter(new ObjectMapper());

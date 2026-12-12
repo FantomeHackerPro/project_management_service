@@ -14,7 +14,7 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
 /**
- * Preuve automatisée de l'absence de logique de simulation (CON-006, R-SCOPE-01).
+ * Vérifie l'absence de logique de simulation dans le PMS.
  *
  * <p>Le PMS n'embarque <strong>aucun</strong> moteur de simulation (pas d'horloge simulée, pas de «
  * Runs » de scénarios) : cette contrainte de périmètre est vérifiée en parcourant les sources
@@ -45,9 +45,7 @@ class NoSimulationLogicTest {
           .forEach(path -> collectOffenders(path, offenders));
     }
 
-    assertThat(offenders)
-        .as("CON-006/R-SCOPE-01 : aucune logique de simulation (horloge simulée, Runs)")
-        .isEmpty();
+    assertThat(offenders).as("aucune logique de simulation (horloge simulée, Runs)").isEmpty();
   }
 
   private void collectOffenders(Path path, List<String> offenders) {

@@ -26,21 +26,21 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Component;
 
 /**
- * Garde d'autorisation locale du module {@code planification} (SEC-016/017, CON-003).
+ * Garde d'autorisation locale du module {@code planification}.
  *
  * <p>Le périmètre projet est vérifié <strong>exclusivement</strong> via le contrat inter-modules
  * {@link ProjectService} ({@code isAccessible}) et l'existence des activités via {@link
  * WorkItemService} (interface du module {@code wbs}), jamais par accès direct aux repositories de
- * ces modules (ARC-012). Toute ressource d'un autre projet est traitée comme
- * <strong>introuvable</strong> (404, anti-IDOR).
+ * ces modules. Toute ressource d'un autre projet est traitée comme <strong>introuvable</strong>
+ * (404, anti-IDOR).
  *
- * <p>Depuis le câblage de la chaîne d'autorisation (KC-PM-005/007), les opérations protégées
- * commencent par {@link #requireAuthorized} qui vérifie le statut du compte ASPEN (Identity) puis
- * la décision du Security Service ({@code AuthorizationService}). L'accès projet décrit ci-dessus
- * ({@link #requireProjectAccess}) est le <strong>troisième maillon</strong>, appliqué ensuite.
+ * <p>Les opérations protégées commencent par {@link #requireAuthorized} qui vérifie le statut du
+ * compte ASPEN (Identity) puis la décision du Security Service ({@code AuthorizationService}).
+ * L'accès projet décrit ci-dessus ({@link #requireProjectAccess}) est le <strong>troisième
+ * maillon</strong>, appliqué ensuite.
  *
- * <p><strong>OQ-001</strong> : le défaut retenu est « tout acteur ayant accès au projet », derrière
- * le contrat {@link ProjectService} — remplaçable par une décision du Security Service.
+ * <p>Le défaut retenu est « tout acteur ayant accès au projet », derrière le contrat {@link
+ * ProjectService} — remplaçable par une décision du Security Service.
  */
 @Component
 public class PlanificationAuthorization {
@@ -82,8 +82,8 @@ public class PlanificationAuthorization {
   }
 
   /**
-   * Maillons 1 et 2 de la chaîne d'autorisation (statut du compte ASPEN puis décision Security —
-   * KC-PM-005/007) pour une opération du module {@code planification}.
+   * Maillons 1 et 2 de la chaîne d'autorisation (statut du compte ASPEN puis décision Security)
+   * pour une opération du module {@code planification}.
    *
    * <p>Le maillon 3 (accès projet) est porté par {@link #requireProjectAccess}, appliqué
    * <strong>après</strong> cet appel.

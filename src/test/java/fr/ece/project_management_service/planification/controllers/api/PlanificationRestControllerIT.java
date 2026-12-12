@@ -29,8 +29,8 @@ import org.springframework.test.web.servlet.MockMvc;
  * Intégration HTTP du module {@code planification} sur PostgreSQL réel (Testcontainers + MockMvc).
  *
  * <p>Couvre les portes de sécurité (401 sans jeton, 403 hors projet, 404 cloisonné) et les règles
- * clés : dépendances FS/SS/FF/SF, <strong>cycle interdit</strong> (CON-004, test négatif),
- * calendriers + exceptions, contraintes, baselines approuvables et recalcul de planification.
+ * clés : dépendances FS/SS/FF/SF, <strong>cycle interdit</strong> (test négatif), calendriers +
+ * exceptions, contraintes, baselines approuvables et recalcul de planification.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
 @AutoConfigureMockMvc

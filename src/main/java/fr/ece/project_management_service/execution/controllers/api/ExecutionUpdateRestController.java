@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/** API REST du suivi d'exécution — PMS-EXEC-001/002/004. */
+/** API REST du suivi d'exécution. */
 @RestController
 @RequestMapping(
     path = "/api/v1/projects/{projectId}/execution-updates",

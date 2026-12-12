@@ -25,10 +25,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * Vérifie la chaîne de sécurité : 401 sans jeton, 200 avec jeton, 403 si droits insuffisants
- * (SEC-006 / SEC-007 / SEC-008).
- */
+/** Vérifie la chaîne de sécurité : 401 sans jeton, 200 avec jeton, 403 si droits insuffisants. */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
 @AutoConfigureMockMvc
 @ActiveProfiles("test")

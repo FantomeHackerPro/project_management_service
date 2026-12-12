@@ -6,7 +6,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 
 /**
- * Helpers de pagination et de tri (BP-013).
+ * Helpers de pagination et de tri.
  *
  * <p>La taille de page est bornée ({@value #DEFAULT_PAGE_SIZE} par défaut, {@value #MAX_PAGE_SIZE}
  * au maximum) et le tri est restreint à une liste blanche de champs autorisés, afin d'éviter toute

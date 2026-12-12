@@ -5,10 +5,10 @@ import fr.ece.project_management_service.reporting.export.ExportFormat;
 import java.util.UUID;
 
 /**
- * Contrat d'export des rapports (PMS-REP-004/005).
+ * Contrat d'export des rapports.
  *
- * <p>Formats retenus par défaut : CSV et JSON (OQ-010). Le partage externe est <strong>désactivé
- * par défaut</strong> ; toute demande de partage alors que le drapeau est inactif est refusée.
+ * <p>Formats retenus par défaut : CSV et JSON. Le partage externe est <strong>désactivé par
+ * défaut</strong> ; toute demande de partage alors que le drapeau est inactif est refusée.
  */
 public interface ExportService {
 
@@ -17,7 +17,7 @@ public interface ExportService {
    *
    * @param projectId projet dont l'acteur a l'accès
    * @param format format d'export ({@code CSV} par défaut si {@code null})
-   * @param share demande de partage externe (refusée si désactivé — PMS-REP-005)
+   * @param share demande de partage externe (refusée si désactivé)
    */
   ExportedReport export(UUID projectId, ExportFormat format, boolean share);
 }

@@ -23,10 +23,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Implémentation du contrat {@link MilestoneService} (PMS-WBS-003).
+ * Implémentation du contrat {@link MilestoneService}.
  *
  * <p>Un jalon peut référencer un élément WBS du <strong>même projet</strong> ; toute référence hors
- * projet est rejetée (introuvable). Modèle retenu : table dédiée (OPEN_QUESTIONS — à valider).
+ * projet est rejetée (introuvable). Modèle retenu : table dédiée, choix à valider.
  */
 @Service
 @Transactional
@@ -125,7 +125,7 @@ public class MilestoneServiceProvider implements MilestoneService {
     publish(actor, AuditAction.DELETE, saved, Map.of("name", saved.getName()));
   }
 
-  /** Journalise l'opération sensible dans la piste d'audit (CON-005, PMS §11). */
+  /** Journalise l'opération sensible dans la piste d'audit. */
   private void publish(
       String actor, AuditAction action, Milestone milestone, Map<String, Object> summary) {
     auditPublisher.publish(

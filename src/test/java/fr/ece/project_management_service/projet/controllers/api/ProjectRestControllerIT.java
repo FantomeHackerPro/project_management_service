@@ -29,10 +29,10 @@ import org.springframework.test.web.servlet.MockMvc;
 /**
  * Intégration HTTP du module {@code projet} sur PostgreSQL réel (Testcontainers + MockMvc).
  *
- * <p>Couvre les portes de sécurité attendues (PROMPT PHASE 2 §4) : 401 sans jeton, 403 pour un
- * acteur non autorisé (hors organisation ou hors projet), 201/200 pour les opérations valides,
- * ainsi que les tests négatifs d'isolation inter-organisation (anti-IDOR). Le sujet du jeton de
- * test porte le nom de l'acteur (« alice », « bob »).
+ * <p>Couvre les portes de sécurité attendues : 401 sans jeton, 403 pour un acteur non autorisé
+ * (hors organisation ou hors projet), 201/200 pour les opérations valides, ainsi que les tests
+ * négatifs d'isolation inter-organisation (anti-IDOR). Le sujet du jeton de test porte le nom de
+ * l'acteur (« alice », « bob »).
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
 @AutoConfigureMockMvc

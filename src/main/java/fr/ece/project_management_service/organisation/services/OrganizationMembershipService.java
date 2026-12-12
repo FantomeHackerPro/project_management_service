@@ -6,7 +6,7 @@ import fr.ece.project_management_service.organisation.dtos.request.OrganizationM
 import fr.ece.project_management_service.organisation.dtos.response.OrganizationMembershipResponse;
 import java.util.UUID;
 
-/** Contrat de gestion des adhésions d'organisation (PMS-ORG-005). */
+/** Contrat de gestion des adhésions d'organisation. */
 public interface OrganizationMembershipService {
 
   /** Liste les adhésions de l'organisation. */

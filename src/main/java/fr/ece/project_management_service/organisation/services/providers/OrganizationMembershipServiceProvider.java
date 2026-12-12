@@ -27,7 +27,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Implémentation du contrat {@link OrganizationMembershipService} (PMS-ORG-005). */
+/** Implémentation du contrat {@link OrganizationMembershipService}. */
 @Service
 @Transactional
 public class OrganizationMembershipServiceProvider implements OrganizationMembershipService {
@@ -146,7 +146,7 @@ public class OrganizationMembershipServiceProvider implements OrganizationMember
         actor, AuditAction.UNASSIGN, organizationId, saved, Map.of("userId", saved.getUserId()));
   }
 
-  /** Journalise le changement d'adhésion organisation (CON-005, PMS §11). */
+  /** Journalise le changement d'adhésion organisation. */
   private void publish(
       String actor,
       AuditAction action,

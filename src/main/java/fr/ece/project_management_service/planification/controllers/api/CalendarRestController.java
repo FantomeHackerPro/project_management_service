@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/** API REST des calendriers et de leurs exceptions — PMS-PLAN-004/005. */
+/** API REST des calendriers et de leurs exceptions. */
 @RestController
 @RequestMapping(
     path = "/api/v1/projects/{projectId}/calendars",

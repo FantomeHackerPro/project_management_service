@@ -15,16 +15,15 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Component;
 
 /**
- * Garde d'autorisation locale du module {@code execution} (SEC-016/017, CON-003).
+ * Garde d'autorisation locale du module {@code execution}.
  *
  * <p>Le périmètre projet est vérifié <strong>exclusivement</strong> via le contrat inter-modules
  * {@link ProjectService} ({@code isAccessible}) et l'existence des activités via {@link
- * WorkItemService} (module {@code wbs}), jamais par accès direct aux repositories de ces modules
- * (ARC-012). Toute activité d'un autre projet est traitée comme <strong>introuvable</strong> (404,
- * anti-IDOR).
+ * WorkItemService} (module {@code wbs}), jamais par accès direct aux repositories de ces modules.
+ * Toute activité d'un autre projet est traitée comme <strong>introuvable</strong> (404, anti-IDOR).
  *
- * <p><strong>OQ-001</strong> : défaut retenu « tout acteur ayant accès au projet », derrière le
- * contrat {@link ProjectService} — remplaçable par une décision du Security Service.
+ * <p>Défaut retenu : « tout acteur ayant accès au projet », derrière le contrat {@link
+ * ProjectService} — remplaçable par une décision du Security Service.
  */
 @Component
 public class ExecutionAuthorization {
@@ -51,8 +50,8 @@ public class ExecutionAuthorization {
   }
 
   /**
-   * Maillons 1 et 2 de la chaîne d'autorisation (statut du compte ASPEN puis décision Security —
-   * KC-PM-005/007) pour une opération du module {@code execution}.
+   * Maillons 1 et 2 de la chaîne d'autorisation (statut du compte ASPEN puis décision Security)
+   * pour une opération du module {@code execution}.
    *
    * <p>Le maillon 3 (accès projet) est porté par {@link #requireProjectAccess}, appliqué
    * <strong>après</strong> cet appel.

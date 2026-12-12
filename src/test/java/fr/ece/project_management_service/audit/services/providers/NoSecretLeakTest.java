@@ -22,9 +22,9 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 /**
- * SEC-014 — aucune donnée sensible (secret, jeton, identifiant) n'est persistée dans le résumé de
- * la piste d'audit ({@code change_summary}). La journalisation échoue en <em>fail closed</em> dès
- * qu'une clé évoque un secret, y compris dans les maps imbriquées.
+ * Aucune donnée sensible (secret, jeton, identifiant) n'est persistée dans le résumé de la piste
+ * d'audit ({@code change_summary}). La journalisation échoue en <em>fail closed</em> dès qu'une clé
+ * évoque un secret, y compris dans les maps imbriquées.
  */
 @ExtendWith(MockitoExtension.class)
 class NoSecretLeakTest {

@@ -29,13 +29,13 @@ import org.springframework.web.client.RestClient;
  * fait par configuration ({@code app.integration.security.mode=rest}, {@code
  * app.integration.identity.mode=rest}).
  *
- * <p>Le client Security est aligné sur le PRD §4/§10 (option B) : il transmet le <strong>JWT
- * utilisateur entrant</strong>, sans jeton de service. L'identité de service (Client Credentials)
- * reste utilisée pour les appels Identity, dont le contrat est distinct.
+ * <p>Le client Security transmet le <strong>JWT utilisateur entrant</strong>, sans jeton de
+ * service. L'identité de service (Client Credentials) reste utilisée pour les appels Identity, dont
+ * le contrat est distinct.
  *
  * <p>La configuration transverse du client Security (URL externe, temps de connexion/lecture,
  * en-tête de corrélation) est externalisée dans {@link IntegrationProperties} et {@link
- * AppProperties} (SEC-INT-NF-003 / NF-005).
+ * AppProperties}.
  */
 @Configuration
 @EnableConfigurationProperties({IntegrationProperties.class, AppProperties.class})

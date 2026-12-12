@@ -9,11 +9,11 @@ import java.time.Instant;
 import java.util.UUID;
 
 /**
- * Enregistrement d'une mise à jour d'avancement / exécution (PMS-EXEC-001/002).
+ * Enregistrement d'une mise à jour d'avancement / exécution.
  *
  * <p>La progression est bornée à 0..100. Les dates réelles sont facultatives et <strong>distinctes
- * </strong> des dates planifiées (CON-004). La validité de la transition de statut est vérifiée
- * côté service (machine à états, PMS-EXEC-001).
+ * </strong> des dates planifiées. La validité de la transition de statut est vérifiée côté service
+ * (machine à états).
  */
 public record ExecutionUpdateCreateRequest(
     @NotNull(message = "L'activité est obligatoire.") UUID workItemId,

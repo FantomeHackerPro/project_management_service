@@ -25,7 +25,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Implémentation du contrat {@link ProjectMembershipService} (PMS-PRJ-006). */
+/** Implémentation du contrat {@link ProjectMembershipService}. */
 @Service
 @Transactional
 public class ProjectMembershipServiceProvider implements ProjectMembershipService {
@@ -133,7 +133,7 @@ public class ProjectMembershipServiceProvider implements ProjectMembershipServic
     publish(actor, AuditAction.UNASSIGN, project, saved, Map.of("userId", saved.getUserId()));
   }
 
-  /** Journalise le changement d'adhésion projet (CON-005, PMS §11). */
+  /** Journalise le changement d'adhésion projet. */
   private void publish(
       String actor,
       AuditAction action,

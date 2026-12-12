@@ -13,11 +13,11 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * Dépendance entre deux activités d'un même projet (FS/SS/FF/SF) — PMS-PLAN-002, DB_MODEL.md §3.9.
+ * Dépendance entre deux activités d'un même projet (FS/SS/FF/SF).
  *
  * <p>Les extrémités ({@code predecessorId}/{@code successorId}) référencent des éléments WBS du
- * projet. L'absence de cycle est <strong>garantie applicativement</strong> (CON-004) : le provider
- * refuse toute arête qui créerait un cycle.
+ * projet. L'absence de cycle est <strong>garantie applicativement</strong> : le provider refuse
+ * toute arête qui créerait un cycle.
  */
 @Getter
 @Setter

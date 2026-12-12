@@ -36,7 +36,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Implémentation du contrat {@link OrganizationInvitationService} (PMS-ORG-003/004). */
+/** Implémentation du contrat {@link OrganizationInvitationService}. */
 @Service
 @Transactional
 public class OrganizationInvitationServiceProvider implements OrganizationInvitationService {
@@ -175,7 +175,7 @@ public class OrganizationInvitationServiceProvider implements OrganizationInvita
     return mapper.toResponse(saved);
   }
 
-  /** Journalise l'opération sensible sur les invitations (CON-005, PMS §11). */
+  /** Journalise l'opération sensible sur les invitations. */
   private void publish(
       String actor,
       AuditAction action,
@@ -227,8 +227,8 @@ public class OrganizationInvitationServiceProvider implements OrganizationInvita
 
   /**
    * Génère une empreinte de jeton d'invitation (SHA-256). Seule l'empreinte est conservée ; le
-   * jeton en clair n'est jamais persisté ni exposé (SEC-014). La remise du jeton à l'invité relève
-   * d'Identity (hors périmètre PMS) — contrat à valider (OQ-003).
+   * jeton en clair n'est jamais persisté ni exposé. La remise du jeton à l'invité relève d'Identity
+   * (hors périmètre PMS).
    */
   private String newTokenReference() {
     byte[] raw = new byte[TOKEN_BYTES];

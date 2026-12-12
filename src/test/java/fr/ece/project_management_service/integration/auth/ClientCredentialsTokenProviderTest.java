@@ -19,9 +19,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
 
-/**
- * Authentification du client technique par Client Credentials + mise en cache (SEC-020 / KCB-006).
- */
+/** Authentification du client technique par Client Credentials + mise en cache. */
 class ClientCredentialsTokenProviderTest {
 
   private static final String TOKEN_URI = "https://keycloak.local/realms/aspen/token";

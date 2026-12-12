@@ -7,10 +7,10 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 /**
- * Vérifie les valeurs des énumérations partagées fixées par les exigences (ARC-003).
+ * Vérifie les valeurs des énumérations partagées fixées par les exigences.
  *
  * <p>Les valeurs provisoires (statuts, types) sont validées : présence et exhaustivité de la liste
- * de constantes. Leur sémantique reste à confirmer (OQ-005).
+ * de constantes. Leur sémantique reste à confirmer.
  */
 class SharedEnumsTest {
 

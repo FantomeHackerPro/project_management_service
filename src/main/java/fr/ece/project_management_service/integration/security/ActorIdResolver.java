@@ -3,16 +3,16 @@ package fr.ece.project_management_service.integration.security;
 import fr.ece.project_management_service.integration.identity.IdentityProfile;
 
 /**
- * Résolution de l'{@code actorId} transmis au Security Service (SEC-INT-F-004, PRD §10).
+ * Résolution de l'{@code actorId} transmis au Security Service.
  *
  * <p>L'identifiant de l'acteur provient <strong>exclusivement</strong> d'un contexte authentifié :
  * le claim {@code sub} d'un JWT déjà validé localement (signature, issuer, {@code exp}/{@code nbf},
  * audience) et/ou d'une correspondance d'identité stable et documentée obtenue auprès d'Identity.
  * Une valeur fournie par le frontend n'est <strong>jamais</strong> utilisée.
  *
- * <p>Point d'extension <strong>OPEN-01</strong> : le choix du claim de référence (identifiant
- * Keycloak {@code sub} ou identifiant métier ASPEN) est isolé ici, seule implémentation à faire
- * évoluer lorsqu'il sera tranché.
+ * <p>Point d'extension : le choix du claim de référence (identifiant Keycloak {@code sub} ou
+ * identifiant métier ASPEN) est isolé ici, seule implémentation à faire évoluer lorsqu'il sera
+ * tranché.
  */
 public interface ActorIdResolver {
 

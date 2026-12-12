@@ -10,8 +10,8 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 
 /**
- * Vérifie la politique CORS explicite et restrictive (SEC-004 / SEC-015 / BP-047) : aucune origine
- * par défaut, joker refusé avec identifiants, valeurs par défaut bornées.
+ * Vérifie la politique CORS explicite et restrictive : aucune origine par défaut, joker refusé avec
+ * identifiants, valeurs par défaut bornées.
  */
 class CorsConfigTest {
 
@@ -23,7 +23,7 @@ class CorsConfigTest {
 
     assertThatThrownBy(() -> config.corsConfigurationSource(properties))
         .isInstanceOf(IllegalStateException.class)
-        .hasMessageContaining("SEC-004");
+        .hasMessageContaining("origine joker");
   }
 
   @Test

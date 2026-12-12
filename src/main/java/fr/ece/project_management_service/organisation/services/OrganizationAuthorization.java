@@ -15,7 +15,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Component;
 
 /**
- * Garde d'autorisation locale du module {@code organisation} (SEC-016/017, CON-003).
+ * Garde d'autorisation locale du module {@code organisation}.
  *
  * <p>Elle centralise les contrôles d'accès aux ressources d'une organisation : existence (404),
  * visibilité (Owner ou membre actif), opération réservée à l'Owner, et opération autorisée à
@@ -23,14 +23,13 @@ import org.springframework.stereotype.Component;
  * AccessDeniedException} (fail closed → 403), ce qui empêche toute fuite d'information (404 plutôt
  * que 403 pour l'existence, 403 pour la visibilité/auteurisation).
  *
- * <p>Depuis le câblage de la chaîne d'autorisation (KC-PM-005/007), les opérations protégées
- * commencent par {@link #requireAuthorized} qui vérifie le statut du compte ASPEN (Identity) puis
- * la décision du Security Service ({@code AuthorizationService}). Le périmètre local décrit
- * ci-dessus constitue le <strong>troisième maillon</strong>, appliqué ensuite.
+ * <p>Depuis le câblage de la chaîne d'autorisation, les opérations protégées commencent par {@link
+ * #requireAuthorized} qui vérifie le statut du compte ASPEN (Identity) puis la décision du Security
+ * Service ({@code AuthorizationService}). Le périmètre local décrit ci-dessus constitue le
+ * <strong>troisième maillon</strong>, appliqué ensuite.
  *
- * <p><strong>OQ-001</strong> : la matrice exacte des permissions et des opérations Owner-only est
- * un point ouvert ; ces contrôles locaux restent un défaut remplaçable par la décision du Security
- * Service.
+ * <p>La matrice exacte des permissions et des opérations Owner-only reste provisoire : ces
+ * contrôles locaux constituent un défaut remplaçable par la décision du Security Service.
  */
 @Component
 public class OrganizationAuthorization {
@@ -60,8 +59,8 @@ public class OrganizationAuthorization {
   }
 
   /**
-   * Maillons 1 et 2 de la chaîne d'autorisation (statut du compte ASPEN puis décision Security —
-   * KC-PM-005/007) pour une opération du module {@code organisation}.
+   * Maillons 1 et 2 de la chaîne d'autorisation (statut du compte ASPEN puis décision Security)
+   * pour une opération du module {@code organisation}.
    *
    * <p>Le maillon 3 (périmètre local) est porté par {@link #requireViewable}, {@link #requireOwner}
    * et {@link #requireOwnerOrPermission}, appliqués <strong>après</strong> cet appel.
@@ -102,7 +101,7 @@ public class OrganizationAuthorization {
     }
   }
 
-  /** Exige que l'acteur soit le Owner (opération non délégable — CON-003). */
+  /** Exige que l'acteur soit le Owner (opération non délégable). */
   public void requireOwner(Organization organization, String userId) {
     if (!isOwner(organization, userId)) {
       throw new AccessDeniedException("Opération réservée au propriétaire de l'organisation.");

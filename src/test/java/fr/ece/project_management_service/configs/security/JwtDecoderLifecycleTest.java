@@ -23,8 +23,8 @@ import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtException;
 
 /**
- * Cycle de vie du décodeur JWT de production ({@link SecurityConfig#jwtDecoder}) : presence
- * obligatoire du claim {@code sub}, rotation des clés JWKS et indisponibilité du JWKS (KC-PM-001).
+ * Cycle de vie du décodeur JWT de production ({@link SecurityConfig#jwtDecoder}) : présence
+ * obligatoire du claim {@code sub}, rotation des clés JWKS et indisponibilité du JWKS.
  *
  * <p>Aucune acceptation permissive : un jeton non vérifiable (JWKS indisponible, clé retirée) est
  * rejeté.
@@ -53,8 +53,7 @@ class JwtDecoderLifecycleTest {
     HttpServer server = serve(new AtomicReference<>(jwks(key)), 200);
     try {
       JwtDecoder decoder = decoderFor(server);
-      // `nbf` dans le futur : le jeton n'est pas encore valide, il doit être rejeté
-      // (SEC-INT-F-003).
+      // `nbf` dans le futur : le jeton n'est pas encore valide, il doit être rejeté.
       JWTClaimsSet claims =
           baseClaims().notBeforeTime(Date.from(Instant.now().plusSeconds(300))).build();
       assertThatThrownBy(() -> decoder.decode(sign(key, claims))).isInstanceOf(JwtException.class);

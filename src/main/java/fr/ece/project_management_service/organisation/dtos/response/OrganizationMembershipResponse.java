@@ -4,7 +4,7 @@ import fr.ece.project_management_service.enums.MembershipStatus;
 import java.time.Instant;
 import java.util.UUID;
 
-/** Représentation exposée d'une adhésion d'organisation (PMS-ORG-005). */
+/** Représentation exposée d'une adhésion d'organisation. */
 public record OrganizationMembershipResponse(
     UUID id,
     UUID organizationId,

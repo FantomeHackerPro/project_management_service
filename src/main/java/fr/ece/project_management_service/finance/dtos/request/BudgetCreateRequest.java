@@ -9,11 +9,10 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 /**
- * Création d'une enveloppe budgétaire (PMS-FIN-001).
+ * Création d'une enveloppe budgétaire.
  *
  * <p>Devise ISO 4217 (3 lettres) ; montant positif ; période facultative mais cohérente. La
- * précision et l'arrondi monétaires sont appliqués côté service ({@code MoneyRoundingPolicy},
- * OQ-008).
+ * précision et l'arrondi monétaires sont appliqués côté service ({@code MoneyRoundingPolicy}).
  */
 public record BudgetCreateRequest(
     @NotNull(message = "Le type de budget est obligatoire.") BudgetType type,

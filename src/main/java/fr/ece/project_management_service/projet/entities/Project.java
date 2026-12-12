@@ -13,11 +13,11 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * Projet rattaché à une organisation et à un créateur (PMS-PRJ-001).
+ * Projet rattaché à une organisation et à un créateur.
  *
  * <p>Le créateur ({@code creator_user_id}) est un identifiant externe ASPEN, immuable : il est le
- * point d'ancrage de la règle « accès Owner créateur préservé » (CON-003 / PMS-PRJ-007). La colonne
- * {@code settings} (jsonb, DB_MODEL.md §3.5) est réservée et non mappée à ce stade.
+ * point d'ancrage de la règle « accès Owner créateur préservé ». La colonne {@code settings}
+ * (jsonb) est réservée et non mappée à ce stade.
  */
 @Getter
 @Setter
@@ -25,7 +25,7 @@ import lombok.Setter;
 @Table(name = "project")
 public class Project extends AbstractAuditedEntity {
 
-  /** Organisation de rattachement — FK interne, jamais de jointure interservices (PMS §9). */
+  /** Organisation de rattachement — FK interne, jamais de jointure interservices. */
   @Column(name = "organization_id", nullable = false, updatable = false)
   private UUID organizationId;
 

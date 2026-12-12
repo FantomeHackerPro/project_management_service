@@ -29,8 +29,8 @@ import org.springframework.test.web.servlet.MockMvc;
  * Intégration HTTP du module {@code finance} sur PostgreSQL réel (Testcontainers + MockMvc).
  *
  * <p>Couvre les portes de sécurité (401 sans jeton, 403 hors projet, 404 cloisonné) et les règles
- * clés : budgets multiples par projet (PMS-FIN-001), enregistrement de coûts planifiés/réalisés
- * (PMS-FIN-002/003) et calcul de l'écart prévu/réalisé (PMS-FIN-004).
+ * clés : budgets multiples par projet, enregistrement de coûts planifiés/réalisés et calcul de
+ * l'écart prévu/réalisé.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
 @AutoConfigureMockMvc

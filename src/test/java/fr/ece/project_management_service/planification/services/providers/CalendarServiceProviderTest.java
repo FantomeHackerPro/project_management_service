@@ -31,7 +31,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/** Règles métier du provider de calendriers (PMS-PLAN-004/005). */
+/** Règles métier du provider de calendriers. */
 @ExtendWith(MockitoExtension.class)
 class CalendarServiceProviderTest {
 

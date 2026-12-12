@@ -25,7 +25,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Implémentation du contrat {@link ExecutionUpdateService} (PMS-EXEC-001/002/004). */
+/** Implémentation du contrat {@link ExecutionUpdateService}. */
 @Service
 @Transactional
 public class ExecutionUpdateServiceProvider implements ExecutionUpdateService {

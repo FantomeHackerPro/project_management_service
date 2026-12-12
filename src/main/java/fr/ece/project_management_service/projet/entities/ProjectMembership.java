@@ -12,10 +12,10 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * Adhésion (et rôle) d'un utilisateur à un projet (PMS-PRJ-006).
+ * Adhésion (et rôle) d'un utilisateur à un projet.
  *
- * <p>Les adhésions projet sont <strong>distinctes</strong> des adhésions organisation (CON-003).
- * L'unicité {@code (project_id, user_id)} est garantie en base.
+ * <p>Les adhésions projet sont <strong>distinctes</strong> des adhésions organisation. L'unicité
+ * {@code (project_id, user_id)} est garantie en base.
  */
 @Getter
 @Setter
@@ -29,7 +29,7 @@ public class ProjectMembership extends AbstractAuditedEntity {
   @Column(name = "user_id", nullable = false, length = 255, updatable = false)
   private String userId;
 
-  /** Rôle métier éventuel au sein du projet (chaîne libre — CON-003). */
+  /** Rôle métier éventuel au sein du projet (chaîne libre). */
   @Column(name = "role", length = 64)
   private String role;
 

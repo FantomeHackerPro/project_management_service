@@ -35,11 +35,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * Vérifie la validation locale des JWT par le décodeur réel de production (SEC-006/007/010/011,
- * KCB-002/003/011/012) : signature via JWKS, algorithme RS256 imposé (alg {@code none} refusé),
- * émetteur, audience et expiration.
+ * Vérifie la validation locale des JWT par le décodeur réel de production : signature via JWKS,
+ * algorithme RS256 imposé (alg {@code none} refusé), émetteur, audience et expiration.
  *
- * <p>Un JWKS de test est servi localement ; le décodeur en production (issu de {@link
+ * <p>Un JWKS de test est servi localement ; le décodeur de production (issu de {@link
  * SecurityConfig#jwtDecoder}) est utilisé tel quel, sans stub.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)

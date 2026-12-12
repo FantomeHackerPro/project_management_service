@@ -9,12 +9,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 /**
- * Accès aux adhésions d'organisation (PMS-ORG-005).
+ * Accès aux adhésions d'organisation.
  *
- * <p>Les adhésions sont <strong>distinctes</strong> des adhésions projet (CON-003). Le retrait d'un
- * membre passe par le statut {@code REMOVED} (pas de suppression physique) afin de préserver
- * l'historique et de rester compatible avec la contrainte d'unicité {@code (organization_id,
- * user_id)} en base.
+ * <p>Les adhésions sont <strong>distinctes</strong> des adhésions projet. Le retrait d'un membre
+ * passe par le statut {@code REMOVED} (pas de suppression physique) afin de préserver l'historique
+ * et de rester compatible avec la contrainte d'unicité {@code (organization_id, user_id)} en base.
  */
 public interface OrganizationMembershipRepository
     extends JpaRepository<OrganizationMembership, UUID> {

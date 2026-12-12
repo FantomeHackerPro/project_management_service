@@ -18,18 +18,16 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Component;
 
 /**
- * Garde d'autorisation locale du module {@code ressource} (SEC-016/017, CON-003).
+ * Garde d'autorisation locale du module {@code ressource}.
  *
  * <p>Le périmètre projet est vérifié <strong>exclusivement</strong> via le contrat inter-modules
  * {@link ProjectService} ({@code isAccessible}), l'existence des activités via {@link
  * WorkItemService} (module {@code wbs}) et celle des calendriers via {@link CalendarService}
- * (module {@code planification}), jamais par accès direct aux repositories de ces modules
- * (ARC-012). Toute ressource d'un autre projet est traitée comme <strong>introuvable</strong> (404,
- * anti-IDOR).
+ * (module {@code planification}), jamais par accès direct aux repositories de ces modules. Toute
+ * ressource d'un autre projet est traitée comme <strong>introuvable</strong> (404, anti-IDOR).
  *
- * <p><strong>OQ-001/OQ-007</strong> : le défaut retenu pour l'autorisation d'une exception de
- * surcharge est « tout acteur ayant accès au projet », derrière cette garde — remplaçable par une
- * décision du Security Service.
+ * <p>Le défaut retenu pour l'autorisation d'une exception de surcharge est « tout acteur ayant
+ * accès au projet », derrière cette garde — remplaçable par une décision du Security Service.
  */
 @Component
 public class ResourceAuthorization {
@@ -68,8 +66,8 @@ public class ResourceAuthorization {
   }
 
   /**
-   * Maillons 1 et 2 de la chaîne d'autorisation (statut du compte ASPEN puis décision Security —
-   * KC-PM-005/007) pour une opération du module {@code ressource}.
+   * Maillons 1 et 2 de la chaîne d'autorisation (statut du compte ASPEN puis décision Security)
+   * pour une opération du module {@code ressource}.
    *
    * <p>Le maillon 3 (accès projet) est porté par {@link #requireProjectAccess}, appliqué
    * <strong>après</strong> cet appel.
@@ -93,8 +91,8 @@ public class ResourceAuthorization {
   }
 
   /**
-   * Permission requise pour confirmer une exception de surcharge (PMS-RES-006). Défaut remplaçable
-   * : tout acteur ayant accès au projet (OQ-001/OQ-007).
+   * Permission requise pour confirmer une exception de surcharge. Défaut remplaçable : tout acteur
+   * ayant accès au projet.
    */
   public void requireOverloadPermission(UUID projectId) {
     requireProjectAccess(projectId);

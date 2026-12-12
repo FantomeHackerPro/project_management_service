@@ -18,11 +18,11 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 /**
- * Gestion centralisée des exceptions (BP-018 / ARC-015).
+ * Gestion centralisée des exceptions.
  *
  * <p>Traduit toutes les exceptions en un {@link ApiError} uniforme. Les exceptions non maîtrisées
  * produisent une erreur interne générique : aucune stack trace, requête SQL ou nom de classe n'est
- * exposé au client (BP-020).
+ * exposé au client.
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -93,7 +93,7 @@ public class GlobalExceptionHandler {
   @ExceptionHandler(AccessDeniedException.class)
   public void handleAccessDenied(AccessDeniedException exception) {
     // Rethrow : laisse la chaîne de sécurité traduire l'exception (RestAccessDeniedHandler → 403
-    // JSON). Empêche le handler générique de la convertir à tort en erreur interne (SEC-007).
+    // JSON). Empêche le handler générique de la convertir à tort en erreur interne.
     throw exception;
   }
 

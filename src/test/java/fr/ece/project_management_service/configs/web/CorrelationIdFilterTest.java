@@ -10,7 +10,7 @@ import org.springframework.mock.web.MockFilterChain;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 
-/** Propagation et protection de l'identifiant de corrélation (BP-036). */
+/** Propagation et protection de l'identifiant de corrélation. */
 class CorrelationIdFilterTest {
 
   private static final String HEADER = "X-Correlation-Id";

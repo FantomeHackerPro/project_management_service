@@ -4,7 +4,7 @@ import fr.ece.project_management_service.organisation.dtos.response.Organization
 import fr.ece.project_management_service.organisation.entities.OrganizationPermissionGrant;
 import org.mapstruct.Mapper;
 
-/** Mapper entité → DTO de la permission Admin (ARC-014). Aucune logique métier. */
+/** Mapper entité → DTO de la permission Admin. Aucune logique métier. */
 @Mapper(componentModel = "spring")
 public interface OrganizationPermissionMapper {
 

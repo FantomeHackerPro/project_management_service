@@ -6,7 +6,7 @@ import java.time.Instant;
 import java.util.Map;
 import java.util.UUID;
 
-/** Représentation d'une ressource renvoyée par l'API (jamais l'entité JPA — BP-003). */
+/** Représentation d'une ressource renvoyée par l'API (jamais l'entité JPA). */
 public record ResourceResponse(
     UUID id,
     UUID projectId,

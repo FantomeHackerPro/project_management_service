@@ -30,7 +30,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/** Règles métier du provider de coûts (PMS-FIN-002/003). */
+/** Règles métier du provider de coûts. */
 @ExtendWith(MockitoExtension.class)
 class CostServiceProviderTest {
 

@@ -4,7 +4,7 @@ import fr.ece.project_management_service.enums.OrganizationStatus;
 import java.time.Instant;
 import java.util.UUID;
 
-/** Représentation exposée d'une organisation (jamais l'entité JPA — BP-003). */
+/** Représentation exposée d'une organisation (jamais l'entité JPA). */
 public record OrganizationResponse(
     UUID id,
     String name,

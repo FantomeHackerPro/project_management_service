@@ -15,10 +15,10 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
 /**
- * Calendrier projet / équipe / ressource (PMS-PLAN-004, DB_MODEL.md §3.10).
+ * Calendrier projet / équipe / ressource.
  *
  * <p>Les règles de travail (jours/heures ouvrés) sont stockées dans {@code working_rules} (JSONB) ;
- * leur sémantique exacte reste à valider (OQ-006).
+ * leur sémantique exacte reste à préciser.
  */
 @Getter
 @Setter

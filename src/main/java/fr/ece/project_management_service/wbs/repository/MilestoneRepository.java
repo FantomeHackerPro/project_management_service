@@ -9,7 +9,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 /**
  * Accès aux jalons d'un projet (module {@code wbs}). Les lectures excluent les jalons supprimés
- * logiquement (BP-027).
+ * logiquement.
  */
 public interface MilestoneRepository extends JpaRepository<Milestone, UUID> {
 

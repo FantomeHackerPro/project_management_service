@@ -10,8 +10,8 @@ import java.time.Instant;
 import java.util.UUID;
 
 /**
- * Création d'un élément WBS (PMS-WBS-001/002). Le projet est fourni par le chemin d'API ; l'acteur
- * est l'acteur authentifié (jamais fourni par le client).
+ * Création d'un élément WBS. Le projet est fourni par le chemin d'API ; l'acteur est l'acteur
+ * authentifié (jamais fourni par le client).
  */
 public record WorkItemCreateRequest(
     UUID parentId,

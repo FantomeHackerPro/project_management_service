@@ -35,7 +35,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/** Règles métier du provider de baselines (PMS-PLAN-010). */
+/** Règles métier du provider de baselines. */
 @ExtendWith(MockitoExtension.class)
 class BaselineServiceProviderTest {
 

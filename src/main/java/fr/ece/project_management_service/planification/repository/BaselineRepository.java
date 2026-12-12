@@ -7,7 +7,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-/** Accès aux baselines de planification (PMS-PLAN-010). */
+/** Accès aux baselines de planification. */
 public interface BaselineRepository extends JpaRepository<Baseline, UUID> {
 
   Optional<Baseline> findByIdAndDeletedAtIsNull(UUID id);

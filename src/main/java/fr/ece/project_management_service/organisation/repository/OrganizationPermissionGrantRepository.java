@@ -8,7 +8,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 /**
- * Accès aux permissions Admin explicites (PMS-ORG-006).
+ * Accès aux permissions Admin explicites.
  *
  * <p>Aucun privilège n'est implicite : l'octroi d'une permission est matérialisé par une ligne, sa
  * révocation par une suppression.

@@ -4,7 +4,7 @@ import fr.ece.project_management_service.organisation.dtos.response.Organization
 import fr.ece.project_management_service.organisation.entities.Organization;
 import org.mapstruct.Mapper;
 
-/** Mapper entité → DTO de l'organisation (ARC-014). Aucune logique métier. */
+/** Mapper entité → DTO de l'organisation. Aucune logique métier. */
 @Mapper(componentModel = "spring")
 public interface OrganizationMapper {
 

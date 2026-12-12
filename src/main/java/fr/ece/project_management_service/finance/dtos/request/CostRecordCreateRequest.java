@@ -11,7 +11,7 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 /**
- * Enregistrement d'un coût planifié ou réalisé (PMS-FIN-002/003).
+ * Enregistrement d'un coût planifié ou réalisé.
  *
  * <p>Le coût peut cibler une activité ({@code workItemId}) et/ou une ressource ({@code resourceId})
  * du même projet ; ces références sont facultatives.

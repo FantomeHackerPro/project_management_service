@@ -4,7 +4,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Point de contrôle d'autorisation des opérations métier protégées (SEC-INT-F-005 à F-008).
+ * Point de contrôle d'autorisation des opérations métier protégées.
  *
  * <p>Il enchaîne, avant toute opération protégée : (1) le <strong>statut du compte ASPEN</strong>
  * auprès d'Identity ; (2) la <strong>décision du Security Service</strong>, demandée avec le JWT
@@ -13,7 +13,7 @@ import java.util.UUID;
  *
  * <p><strong>Fail closed</strong> : un refus de décision lève {@code AccessDeniedException} (403) ;
  * une absence de décision exploitable lève {@code AuthorizationUnavailableException} (503). Dans
- * les deux cas, l'opération métier n'est pas exécutée (SEC-INT-F-007 / F-008).
+ * les deux cas, l'opération métier n'est pas exécutée.
  */
 public interface AuthorizationService {
 

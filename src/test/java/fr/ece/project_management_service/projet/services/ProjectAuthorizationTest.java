@@ -26,7 +26,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.access.AccessDeniedException;
 
-/** Règles d'autorisation locale du module {@code projet} (SEC-016/017, PMS-PRJ-007). */
+/** Règles d'autorisation locale du module {@code projet}. */
 @ExtendWith(MockitoExtension.class)
 class ProjectAuthorizationTest {
 

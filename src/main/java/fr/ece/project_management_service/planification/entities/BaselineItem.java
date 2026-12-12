@@ -12,7 +12,7 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
 /**
- * Donnée figée d'un élément de baseline (snapshot) — PMS-PLAN-010, DB_MODEL.md §3.14.
+ * Donnée figée d'un élément de baseline (snapshot).
  *
  * <p>{@code frozenData} capture l'état planifié de l'élément WBS au moment de la création de la
  * baseline (nom, type, durée, dates, statut).

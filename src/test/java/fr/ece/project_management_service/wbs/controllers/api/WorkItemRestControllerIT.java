@@ -30,8 +30,8 @@ import org.springframework.test.web.servlet.MockMvc;
  * Intégration HTTP du module {@code wbs} sur PostgreSQL réel (Testcontainers + MockMvc).
  *
  * <p>Couvre les portes de sécurité (401 sans jeton, 403 hors projet, 404 cloisonné) et les règles
- * clés : hiérarchie cohérente, <strong>cycle interdit</strong> (CON-004, test négatif) et
- * restitution de l'ordre (PMS-WBS-005).
+ * clés : hiérarchie cohérente, <strong>cycle interdit</strong> (test négatif) et restitution de
+ * l'ordre.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
 @AutoConfigureMockMvc

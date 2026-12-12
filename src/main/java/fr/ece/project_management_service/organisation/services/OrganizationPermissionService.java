@@ -6,10 +6,10 @@ import fr.ece.project_management_service.organisation.dtos.response.Organization
 import java.util.UUID;
 
 /**
- * Contrat d'attribution des permissions Admin explicites (PMS-ORG-006).
+ * Contrat d'attribution des permissions Admin explicites.
  *
  * <p>Opérations <strong>Owner-only</strong> : aucun privilège n'est implicite et la délégation de
- * permission ne peut être exercée que par le Owner (CON-003).
+ * permission ne peut être exercée que par le Owner.
  */
 public interface OrganizationPermissionService {
 

@@ -30,8 +30,8 @@ import org.springframework.test.web.servlet.MockMvc;
  *
  * <p>Couvre les portes de sécurité (401 sans jeton, 403 hors projet, 404 cloisonné) et les règles
  * clés : ressources rattachées au périmètre projet, affectations à des activités, <strong>détection
- * non destructive</strong> des conflits de charge (PMS-RES-004/005) et confirmation auditée d'une
- * exception de surcharge (PMS-RES-006).
+ * non destructive</strong> des conflits de charge et confirmation auditée d'une exception de
+ * surcharge.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
 @AutoConfigureMockMvc

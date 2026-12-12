@@ -31,9 +31,8 @@ import org.springframework.test.web.servlet.MockMvc;
  * Intégration HTTP du module {@code reporting} sur PostgreSQL réel (Testcontainers + MockMvc).
  *
  * <p>Couvre les portes de sécurité (401 sans jeton, 403 hors projet) et les règles clés :
- * indicateurs scopés (PMS-REP-001), vues planifié/réel filtrables sans contournement
- * (PMS-REP-002/003), export CSV/JSON (PMS-REP-004) et partage externe désactivé par défaut
- * (PMS-REP-005).
+ * indicateurs scopés, vues planifié/réel filtrables sans contournement, export CSV/JSON et partage
+ * externe désactivé par défaut.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
 @AutoConfigureMockMvc

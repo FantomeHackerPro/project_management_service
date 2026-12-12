@@ -22,7 +22,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Implémentation du contrat {@link ConstraintService} (PMS-PLAN-006). */
+/** Implémentation du contrat {@link ConstraintService}. */
 @Service
 @Transactional
 public class ConstraintServiceProvider implements ConstraintService {

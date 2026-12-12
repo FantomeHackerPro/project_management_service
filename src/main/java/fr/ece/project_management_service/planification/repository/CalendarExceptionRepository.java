@@ -7,7 +7,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-/** Accès aux exceptions de calendrier (PMS-PLAN-005). */
+/** Accès aux exceptions de calendrier. */
 public interface CalendarExceptionRepository extends JpaRepository<CalendarException, UUID> {
 
   Optional<CalendarException> findByIdAndDeletedAtIsNull(UUID id);

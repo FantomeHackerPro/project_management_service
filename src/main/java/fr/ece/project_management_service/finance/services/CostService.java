@@ -5,15 +5,15 @@ import fr.ece.project_management_service.finance.dtos.request.CostRecordCreateRe
 import fr.ece.project_management_service.finance.dtos.response.CostRecordResponse;
 import java.util.UUID;
 
-/** Contrat de gestion des coûts planifiés/réalisés d'un projet (PMS-FIN-002/003). */
+/** Contrat de gestion des coûts planifiés/réalisés d'un projet. */
 public interface CostService {
 
-  /** Enregistre un coût rattaché au périmètre d'un projet (PMS-FIN-002/003). */
+  /** Enregistre un coût rattaché au périmètre d'un projet. */
   CostRecordResponse create(UUID projectId, CostRecordCreateRequest request);
 
-  /** Consulte un coût d'un projet (PMS-FIN-003). */
+  /** Consulte un coût d'un projet. */
   CostRecordResponse get(UUID projectId, UUID costId);
 
-  /** Liste les coûts d'un projet (PMS-FIN-003). */
+  /** Liste les coûts d'un projet. */
   PageResponse<CostRecordResponse> list(UUID projectId, Integer page, Integer size, String sort);
 }

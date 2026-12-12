@@ -5,12 +5,12 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Événement d'audit publié par les autres modules (CON-005, PMS §11).
+ * Événement d'audit publié par les autres modules.
  *
  * <p>Il décrit <strong>quoi</strong> a été fait (action, ressource, portée) et <strong>par
  * qui</strong> ; l'horodatage et l'identifiant de corrélation sont complétés par la piste d'audit
  * au moment de la persistance. Le résumé des changements ne doit contenir <strong>aucun
- * secret</strong> (SEC-014).
+ * secret</strong>.
  *
  * @param actorUserId identifiant externe ASPEN de l'acteur (obligatoire)
  * @param action action journalisée (obligatoire)

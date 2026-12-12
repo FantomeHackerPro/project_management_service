@@ -15,7 +15,7 @@ import org.springframework.data.repository.query.Param;
  *
  * <p>Les lectures excluent les enregistrements supprimés logiquement ({@code deleted_at}) et
  * cloisonnent le périmètre : une organisation n'est visible que par son Owner ou l'un de ses
- * membres actifs (SEC-016/017).
+ * membres actifs.
  */
 public interface OrganizationRepository extends JpaRepository<Organization, UUID> {
 
@@ -25,7 +25,7 @@ public interface OrganizationRepository extends JpaRepository<Organization, UUID
    * Organisations visibles par un acteur : celles dont il est Owner ou membre actif.
    *
    * <p>Aucune jointure interservices : la relation Owner/membre repose uniquement sur les colonnes
-   * d'identifiants externes du PMS (PMS §9).
+   * d'identifiants externes du PMS.
    */
   @Query(
       """

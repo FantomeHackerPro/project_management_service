@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Contrat des vues de planification et de suivi (PMS-REP-002/003).
+ * Contrat des vues de planification et de suivi.
  *
  * <p>Expose des données exploitables par le frontend, filtrables par critères métier sans jamais
  * contourner les autorisations (les filtres ne s'appliquent qu'à l'intérieur du périmètre du projet
@@ -17,11 +17,11 @@ import java.util.UUID;
 public interface ScheduleViewService {
 
   /**
-   * Vue de suivi planifié/réel des activités d'un projet (PMS-REP-002), filtrable par statut WBS
-   * et/ou type d'élément (PMS-REP-003).
+   * Vue de suivi planifié/réel des activités d'un projet, filtrable par statut WBS et/ou type
+   * d'élément.
    */
   ScheduleViewResponse scheduleView(UUID projectId, WorkItemStatus status, WorkItemType type);
 
-  /** Vue d'avancement (progression effective par activité) d'un projet (PMS-REP-002). */
+  /** Vue d'avancement (progression effective par activité) d'un projet. */
   List<ProgressResponse> progressView(UUID projectId);
 }

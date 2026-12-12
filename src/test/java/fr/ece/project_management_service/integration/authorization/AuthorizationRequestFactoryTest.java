@@ -9,10 +9,7 @@ import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
-/**
- * Construction de la demande d'autorisation depuis les faits métier (SEC-INT-F-005/F-010, PRD §6.2
- * et §9).
- */
+/** Construction de la demande d'autorisation depuis les faits métier. */
 class AuthorizationRequestFactoryTest {
 
   private static final String ACTION = "project.read";
@@ -51,7 +48,7 @@ class AuthorizationRequestFactoryTest {
   void usesPlatformScopeWithoutScopeIdWhenNoBusinessContextIsProvided() {
     AuthorizationDecisionRequest request = create(null, null, Map.of());
 
-    // PRD §9 : action globale ⇒ scopeType=PLATFORM et scopeId omis.
+    // Action globale ⇒ scopeType=PLATFORM et scopeId omis.
     assertThat(request.scopeType()).isEqualTo(ScopeType.PLATFORM);
     assertThat(request.scopeId()).isNull();
   }
@@ -65,7 +62,7 @@ class AuthorizationRequestFactoryTest {
 
     AuthorizationDecisionRequest request = create(null, null, attributes);
 
-    // PRD §6.2 : le contexte est un objet <string,string> ; les valeurs absentes sont écartées.
+    // Le contexte est un objet <string,string> ; les valeurs absentes sont écartées.
     assertThat(request.context()).containsOnlyKeys("channel", "level");
     assertThat(request.context()).containsEntry("channel", "web").containsEntry("level", "3");
   }

@@ -31,11 +31,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Implémentation du contrat {@link DependencyService} (PMS-PLAN-002/003).
+ * Implémentation du contrat {@link DependencyService}.
  *
- * <p>Refuse toute dépendance qui créerait un <strong>cycle</strong> dans le graphe des activités
- * (CON-004) : avant l'ajout d'une arête {@code prédécesseur → successeur}, le graphe est parcouru
- * depuis le successeur pour vérifier que le prédécesseur n'y est pas déjà atteignable.
+ * <p>Refuse toute dépendance qui créerait un <strong>cycle</strong> dans le graphe des activités :
+ * avant l'ajout d'une arête {@code prédécesseur → successeur}, le graphe est parcouru depuis le
+ * successeur pour vérifier que le prédécesseur n'y est pas déjà atteignable.
  */
 @Service
 @Transactional
@@ -144,8 +144,8 @@ public class DependencyServiceProvider implements DependencyService {
   }
 
   /**
-   * Refuse une arête qui créerait un cycle (CON-004) : recherche, depuis le successeur, d'un chemin
-   * menant au prédécesseur (parcours en profondeur borné par les nœuds visités).
+   * Refuse une arête qui créerait un cycle : recherche, depuis le successeur, d'un chemin menant au
+   * prédécesseur (parcours en profondeur borné par les nœuds visités).
    */
   private void requireNoCycle(UUID projectId, UUID predecessorId, UUID successorId) {
     Map<UUID, List<UUID>> next = new HashMap<>();
@@ -163,7 +163,7 @@ public class DependencyServiceProvider implements DependencyService {
       }
       if (current.equals(predecessorId)) {
         throw new BusinessRuleViolationException(
-            "Dépendance circulaire interdite entre activités (CON-004).");
+            "Dépendance circulaire interdite entre activités.");
       }
       for (UUID nextId : next.getOrDefault(current, List.of())) {
         stack.push(nextId);

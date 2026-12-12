@@ -30,8 +30,8 @@ import org.springframework.test.web.servlet.MockMvc;
  * Intégration HTTP du module {@code execution} sur PostgreSQL réel (Testcontainers + MockMvc).
  *
  * <p>Couvre les portes de sécurité (401 sans jeton, 403 hors projet, 404 cloisonné) et les règles
- * clés : transitions d'état contrôlées (PMS-EXEC-001), données réelles distinctes des planifiées
- * (PMS-EXEC-002), avancement parent hybride (PMS-EXEC-003) et écarts dates/durée (PMS-EXEC-005).
+ * clés : transitions d'état contrôlées, données réelles distinctes des planifiées, avancement
+ * parent hybride et écarts dates/durée.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
 @AutoConfigureMockMvc
@@ -177,7 +177,7 @@ class ExecutionRestControllerIT extends AbstractPostgresIT {
     String projectId = createProject("alice", organizationId);
     String workItemId = createWorkItem("alice", projectId, "Tâche", null, "8", null, null);
 
-    // Interdiction de passer directement à DONE sans être passé par IN_PROGRESS (PMS-EXEC-001).
+    // Interdiction de passer directement à DONE sans être passé par IN_PROGRESS.
     mockMvc
         .perform(
             post("/api/v1/projects/{id}/execution-updates", projectId)

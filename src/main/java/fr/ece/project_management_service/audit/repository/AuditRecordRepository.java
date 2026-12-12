@@ -10,7 +10,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
  * Accès en lecture/écriture à la piste d'audit (module {@code audit}).
  *
  * <p>Seul le module {@code audit} accède à ce repository : les autres modules publient via {@code
- * AuditEventPublisher} (ARC-012).
+ * AuditEventPublisher}.
  */
 public interface AuditRecordRepository extends JpaRepository<AuditRecord, UUID> {
 

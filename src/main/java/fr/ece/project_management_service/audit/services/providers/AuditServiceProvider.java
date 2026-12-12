@@ -23,7 +23,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Implémentation de la piste d'audit (CON-005, PMS §11).
+ * Implémentation de la piste d'audit.
  *
  * <p>Assure à la fois la <strong>publication</strong> ({@link AuditEventPublisher}, consommée par
  * les autres modules) et la <strong>lecture</strong> ({@link AuditService}, exposée par l'API). La
@@ -37,9 +37,8 @@ public class AuditServiceProvider implements AuditService, AuditEventPublisher {
   private static final Set<String> SORTABLE = Set.of("occurredAt", "action", "actorUserId");
 
   /**
-   * Fragments de clés interdits dans le résumé d'audit (SEC-014) : toute clé contenant l'un de ces
-   * fragments fait échouer la journalisation (fail closed — un secret ne doit jamais être
-   * persisté).
+   * Fragments de clés interdits dans le résumé d'audit : toute clé contenant l'un de ces fragments
+   * fait échouer la journalisation (fail closed — un secret ne doit jamais être persisté).
    */
   private static final List<String> FORBIDDEN_KEY_FRAGMENTS =
       List.of(
@@ -97,9 +96,7 @@ public class AuditServiceProvider implements AuditService, AuditEventPublisher {
         auditRecordRepository.findByProjectId(projectId, pageable), mapper::toResponse);
   }
 
-  /**
-   * Refuse toute clé de résumé évoquant un secret (SEC-014), y compris dans les maps imbriquées.
-   */
+  /** Refuse toute clé de résumé évoquant un secret, y compris dans les maps imbriquées. */
   private void assertNoSecrets(Map<?, ?> summary) {
     if (summary == null) {
       return;
@@ -109,7 +106,7 @@ public class AuditServiceProvider implements AuditService, AuditEventPublisher {
       String normalized = key.toLowerCase(Locale.ROOT);
       if (FORBIDDEN_KEY_FRAGMENTS.stream().anyMatch(normalized::contains)) {
         throw new IllegalArgumentException(
-            "SEC-014 : donnée sensible interdite dans le résumé d'audit (" + key + ").");
+            "Donnée sensible interdite dans le résumé d'audit (" + key + ").");
       }
       if (entry.getValue() instanceof Map<?, ?> nested) {
         assertNoSecrets(nested);

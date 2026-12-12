@@ -31,7 +31,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/** Règles métier du provider de dépendances (PMS-PLAN-002/003, CON-004). */
+/** Règles métier du provider de dépendances. */
 @ExtendWith(MockitoExtension.class)
 class DependencyServiceProviderTest {
 

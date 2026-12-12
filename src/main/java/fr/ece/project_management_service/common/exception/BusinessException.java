@@ -5,8 +5,8 @@ import fr.ece.project_management_service.configs.error.ErrorCode;
 /**
  * Exception métier de base portant un {@link ErrorCode}.
  *
- * <p>Elle est traduite en réponse HTTP par le gestionnaire global d'exceptions (BP-019). Aucune
- * donnée technique interne ne doit être placée dans le message exposé au client.
+ * <p>Elle est traduite en réponse HTTP par le gestionnaire global d'exceptions. Aucune donnée
+ * technique interne ne doit être placée dans le message exposé au client.
  */
 public class BusinessException extends RuntimeException {
 

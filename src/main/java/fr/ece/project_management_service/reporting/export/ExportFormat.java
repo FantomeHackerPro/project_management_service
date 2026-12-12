@@ -4,7 +4,7 @@ import fr.ece.project_management_service.common.exception.BusinessRuleViolationE
 import java.util.Locale;
 
 /**
- * Formats d'export retenus par défaut (OQ-010).
+ * Formats d'export retenus par défaut.
  *
  * <p>Formats ouverts et portables : {@link #CSV} (par défaut) et {@link #JSON}. De nouveaux formats
  * pourront être ajoutés en implémentant {@link Exporter}, sans modifier l'orchestration.

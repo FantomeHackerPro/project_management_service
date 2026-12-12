@@ -7,8 +7,8 @@ import org.springframework.validation.annotation.Validated;
 /**
  * Propriétés de validation des jetons JWT (Resource Server Keycloak).
  *
- * <p>L'absence d'une de ces propriétés fait échouer le démarrage (BP-042). {@code issuer}, {@code
- * audience} et {@code jwkSetUri} sont distincts par environnement (CON-007 / OQ-028).
+ * <p>L'absence d'une de ces propriétés fait échouer le démarrage. {@code issuer}, {@code audience}
+ * et {@code jwkSetUri} sont distincts par environnement.
  */
 @Validated
 @ConfigurationProperties(prefix = "app.security.jwt")

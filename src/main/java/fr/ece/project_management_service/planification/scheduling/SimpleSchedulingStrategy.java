@@ -17,7 +17,7 @@ import java.util.UUID;
 import org.springframework.stereotype.Component;
 
 /**
- * Implémentation provisoire de {@link SchedulingStrategy} (PMS-PLAN-007/009, OQ-006).
+ * Implémentation provisoire de {@link SchedulingStrategy}.
  *
  * <p>Algorithme : propagation <strong>avant</strong> des contraintes de dépendance (FS/SS/FF/SF
  * avec décalage), puis propagation <strong>arrière</strong> pour estimer la marge de chaque
@@ -25,8 +25,8 @@ import org.springframework.stereotype.Component;
  * est nulle.
  *
  * <p>La stratégie est une fonction pure : elle ne persiste rien. Les algorithmes exacts n'étant pas
- * fixés par le PRD (OQ-006), cette classe peut être remplacée sans impacter les services. La durée
- * est exprimée en <strong>heures</strong> (convention provisoire).
+ * figés, cette classe peut être remplacée sans impacter les services. La durée est exprimée en
+ * <strong>heures</strong> (convention provisoire).
  */
 @Component
 public class SimpleSchedulingStrategy implements SchedulingStrategy {
@@ -186,8 +186,9 @@ public class SimpleSchedulingStrategy implements SchedulingStrategy {
   }
 
   /**
-   * Ordonnancement topologique (Kahn). En cas de cycle résiduel (défensif — CON-004 l'interdit),
-   * les nœuds restants sont ajoutés dans un ordre arbitraire et un avertissement est émis.
+   * Ordonnancement topologique (Kahn). En cas de cycle résiduel (cas défensif, l'absence de cycle
+   * étant garantie en amont), les nœuds restants sont ajoutés dans un ordre arbitraire et un
+   * avertissement est émis.
    */
   private List<UUID> topologicalOrder(
       Set<UUID> nodes,

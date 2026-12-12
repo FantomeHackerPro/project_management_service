@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * Résolution de l'{@code actorId} : identifiant métier ASPEN préféré, repli déterministe sur le
- * sujet authentifié (SEC-INT-F-004, IT-007, OPEN-01).
+ * sujet authentifié.
  */
 class IdentityActorIdResolverTest {
 

@@ -1,13 +1,9 @@
 -- V6 — Module planification : dépendances, calendriers (+ exceptions), contraintes de dates,
--- baselines (+ items figés). Voir DB_MODEL.md §3.9..3.14. Colonnes techniques communes :
+-- baselines (+ items figés). Colonnes techniques communes :
 -- created_at/updated_at/created_by/updated_by/version/deleted_at.
 --
--- Numérotation : DB_MODEL.md indique « V5__planification.sql » à titre *indicatif*. La suite
--- séquentielle continue à V6 (V4 = audit, V5 = wbs).
---
--- Écart de nommage assumé : la table est nommée `date_constraint` (et non `constraint`) car
--- `CONSTRAINT` est un mot réservé SQL PostgreSQL, impossible à créer sans guillemets ; le nom
--- `date_constraint` reflète la « contrainte de dates » (DB_MODEL.md §3.12).
+-- La table est nommée `date_constraint` (et non `constraint`) car `CONSTRAINT` est un mot
+-- réservé SQL PostgreSQL, impossible à créer sans guillemets.
 
 CREATE TABLE dependency (
     id             uuid          PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -26,7 +22,7 @@ CREATE TABLE dependency (
 );
 
 -- UNIQUE partielle : une même arête peut être recréée après suppression logique.
--- Les cycles de dépendances sont interdits et vérifiés applicativement (CON-004).
+-- Les cycles de dépendances sont interdits et vérifiés applicativement.
 CREATE UNIQUE INDEX uq_dependency_edge
     ON dependency (predecessor_id, successor_id, type)
     WHERE deleted_at IS NULL;
@@ -102,7 +98,7 @@ CREATE TABLE baseline (
     deleted_at     timestamptz
 );
 
--- Plusieurs baselines approuvées possibles (CON-004) ; l'unicité ne porte que sur le libellé.
+-- Plusieurs baselines approuvées possibles ; l'unicité ne porte que sur le libellé.
 CREATE UNIQUE INDEX uq_baseline_label
     ON baseline (project_id, version_label)
     WHERE deleted_at IS NULL;

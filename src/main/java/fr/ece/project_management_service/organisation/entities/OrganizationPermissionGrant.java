@@ -9,10 +9,10 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * Permission explicite attribuée par l'Owner à un Admin (PMS-ORG-006).
+ * Permission explicite attribuée par l'Owner à un Admin.
  *
  * <p>Aucun droit n'est accordé implicitement : un Admin ne dispose que des codes de permission
- * présents dans cette table (CON-003). La liste exacte des codes est provisoire (OQ-001).
+ * présents dans cette table. La liste exacte des codes est provisoire.
  */
 @Getter
 @Setter

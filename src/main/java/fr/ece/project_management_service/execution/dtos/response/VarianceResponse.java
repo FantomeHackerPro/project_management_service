@@ -6,7 +6,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 /**
- * Écart planifié/réel d'une activité (PMS-EXEC-005).
+ * Écart planifié/réel d'une activité.
  *
  * <p>Compare les dates <strong>planifiées</strong> (module {@code wbs}) aux dates <strong>réelles
  * </strong> de la dernière mise à jour d'exécution. Les écarts sont exprimés en

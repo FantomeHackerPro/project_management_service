@@ -3,7 +3,7 @@ package fr.ece.project_management_service.integration.identity;
 import java.util.Locale;
 
 /**
- * Statut du compte ASPEN tel que fourni par Identity Service (KCB-009 / SEC-023).
+ * Statut du compte ASPEN tel que fourni par Identity Service.
  *
  * <p>Toute valeur absente, inconnue ou illisible devient {@link #UNKNOWN}, traité comme non actif :
  * les opérations protégées sont refusées (fail closed).

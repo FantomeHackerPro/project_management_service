@@ -6,20 +6,20 @@ import jakarta.validation.constraints.Size;
 import java.util.Map;
 
 /**
- * Demande d'autorisation adressée à Security Service (PRD §6.2 / SEC-INT-F-005 / F-010).
+ * Demande d'autorisation adressée à Security Service.
  *
- * <p>Le corps JSON est <strong>exactement</strong> le schéma décrit au PRD §6.2 : aucun champ
- * supplémentaire n'est ajouté (le service appelant est déduit du JWT côté Security — PRD §10,
- * jamais de champ {@code clientService}).
+ * <p>Le corps JSON est <strong>exactement</strong> le schéma attendu par Security : aucun champ
+ * supplémentaire n'est ajouté (le service appelant est déduit du JWT côté Security, jamais de champ
+ * {@code clientService}).
  *
- * <p>Règles de construction (PRD §2) : {@code actorId} provient d'un claim validé (jamais du
- * frontend) ; {@code resourceType}, {@code resourceId}, {@code scopeType} et {@code scopeId} sont
- * construits à partir des données détenues par le PMS ; {@code context} reste minimal et ne
- * contient aucune donnée sensible.
+ * <p>Règles de construction : {@code actorId} provient d'un claim validé (jamais du frontend) ;
+ * {@code resourceType}, {@code resourceId}, {@code scopeType} et {@code scopeId} sont construits à
+ * partir des données détenues par le PMS ; {@code context} reste minimal et ne contient aucune
+ * donnée sensible.
  *
  * <p>La cohérence {@code scopeType}/{@code scopeId} (obligatoire pour ORGANIZATION/PROJECT,
- * interdit pour PLATFORM — PRD §6.2) est vérifiée dès la construction : une demande incohérente
- * échoue immédiatement plutôt que d'être envoyée à Security (BP-004, « échouer vite »).
+ * interdit pour PLATFORM) est vérifiée dès la construction : une demande incohérente échoue
+ * immédiatement plutôt que d'être envoyée à Security (« échouer vite »).
  *
  * @param actorId identifiant stable de l'acteur authentifié (claim validé, max 128)
  * @param action action soumise à autorisation (code du catalogue, max 128)
@@ -42,11 +42,10 @@ public record AuthorizationDecisionRequest(
     context = context == null ? Map.of() : Map.copyOf(context);
     if (scopeType != null && scopeType.requiresScopeId() && isBlank(scopeId)) {
       throw new IllegalArgumentException(
-          "scopeId est obligatoire pour la portée " + scopeType + " (PRD §6.2).");
+          "scopeId est obligatoire pour la portée " + scopeType + ".");
     }
     if (scopeType == ScopeType.PLATFORM && !isBlank(scopeId)) {
-      throw new IllegalArgumentException(
-          "scopeId est interdit pour la portée PLATFORM (PRD §6.2).");
+      throw new IllegalArgumentException("scopeId est interdit pour la portée PLATFORM.");
     }
   }
 

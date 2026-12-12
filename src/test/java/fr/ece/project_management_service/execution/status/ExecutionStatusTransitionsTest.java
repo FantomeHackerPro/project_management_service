@@ -7,7 +7,7 @@ import fr.ece.project_management_service.common.exception.BusinessRuleViolationE
 import fr.ece.project_management_service.enums.ExecutionStatus;
 import org.junit.jupiter.api.Test;
 
-/** Transitions d'état d'exécution (PMS-EXEC-001). */
+/** Règles de transition entre états d'exécution. */
 class ExecutionStatusTransitionsTest {
 
   @Test

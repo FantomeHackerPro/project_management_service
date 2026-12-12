@@ -11,8 +11,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 
 /**
- * Vérifie le binding et la validation au démarrage des propriétés typées (PMS-NFR-008 / BP-041 /
- * BP-042) : une propriété obligatoire absente ou vide doit faire échouer le contexte.
+ * Vérifie le binding et la validation au démarrage des propriétés typées : une propriété
+ * obligatoire absente ou vide doit faire échouer le contexte.
  */
 class ConfigValidationTest {
 

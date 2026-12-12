@@ -6,11 +6,11 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Conflit de charge détecté sur une ressource (PMS-RES-004/005).
+ * Conflit de charge détecté sur une ressource.
  *
  * <p>La détection est <strong>non destructive</strong> : elle n'applique aucune modification. Les
  * {@code suggestions} sont explicables et soumises à validation (une exception de surcharge peut
- * ensuite être confirmée explicitement — PMS-RES-006).
+ * ensuite être confirmée explicitement).
  *
  * @param resourceId ressource concernée
  * @param resourceName nom de la ressource (lisibilité)

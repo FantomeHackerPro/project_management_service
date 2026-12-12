@@ -5,7 +5,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
 
-/** Représentation exposée d'une mise à jour d'exécution (jamais l'entité JPA — BP-003). */
+/** Représentation exposée d'une mise à jour d'exécution (jamais l'entité JPA). */
 public record ExecutionUpdateResponse(
     UUID id,
     UUID workItemId,

@@ -40,16 +40,15 @@ import org.springframework.test.web.servlet.ResultActions;
 
 /**
  * Tests d'intégration du client Security réel contre un <strong>serveur HTTP simulé
- * (WireMock)</strong> (PROMPT §6, SEC-INT-NF-006) : contrairement aux tests unitaires fondés sur
- * {@code MockRestServiceServer}, l'appel sortant traverse réellement la pile HTTP jusqu'à un socket
- * TCP, dans la chaîne complète contrôleur → garde métier → {@code AuthorizationService} → {@code
- * RestSecurityServiceClient}.
+ * (WireMock)</strong> : contrairement aux tests unitaires fondés sur {@code MockRestServiceServer},
+ * l'appel sortant traverse réellement la pile HTTP jusqu'à un socket TCP, dans la chaîne complète
+ * contrôleur → garde métier → {@code AuthorizationService} → {@code RestSecurityServiceClient}.
  *
- * <p>Couverture : IT-001 (ALLOW, opération exécutée), IT-002 (DENY, aucune mutation), IT-005
- * (Security indisponible), IT-006 (timeout), IT-007 ({@code actorId} issu du sujet validé, jamais
- * d'une entrée cliente), IT-008 (portée {@code PROJECT} cohérente construite depuis les faits
- * métier), IT-010 (aucun cache permissif), IT-011 (JSON invalide) et IT-012 (corrélation + en-tête
- * {@code Authorization} transmis à l'identique).
+ * <p>Couverture : décision ALLOW exécutant l'opération, décision DENY sans mutation, Security
+ * indisponible, expiration de délai, {@code actorId} issu du sujet validé (jamais d'une entrée
+ * cliente), portée {@code PROJECT} cohérente construite depuis les faits métier, absence de cache
+ * permissif, réponse JSON invalide, et transmission de la corrélation et de l'en-tête {@code
+ * Authorization} à l'identique.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
 @AutoConfigureMockMvc
@@ -110,11 +109,10 @@ class SecurityServiceClientWireMockIT extends AbstractPostgresIT {
                 .content("{\"name\":\"Org-" + UUID.randomUUID() + "\"}"))
         .andExpect(status().isCreated());
 
-    // IT-001 : la décision ALLOW reçue réellement par HTTP laisse l'opération s'exécuter.
+    // La décision ALLOW reçue réellement par HTTP laisse l'opération s'exécuter.
     assertThat(organizationRepository.count()).isEqualTo(before + 1);
 
-    // IT-012 / SEC-INT-F-002 : JWT utilisateur et corrélation transmis tels quels au contrat PRD
-    // §6.
+    // JWT utilisateur et corrélation transmis tels quels au contrat du Security Service.
     WIREMOCK.verify(
         postRequestedFor(urlEqualTo(DECISION_PATH))
             .withHeader(HttpHeaders.AUTHORIZATION, equalTo("Bearer alice"))
@@ -184,8 +182,7 @@ class SecurityServiceClientWireMockIT extends AbstractPostgresIT {
     stubDecision(200, "{\"decision\":\"ALLOW\"}");
     createOrganization("alice").andExpect(status().isCreated());
 
-    // Un rôle est révoqué : la décision suivante doit la refléter (aucun cache permissif,
-    // SEC-INT-NF-001 / OPEN-07).
+    // Un rôle est révoqué : la décision suivante doit la refléter (aucun cache permissif).
     WIREMOCK.resetAll();
     stubDecision(200, "{\"decision\":\"DENY\"}");
     createOrganization("alice").andExpect(status().isForbidden());
@@ -194,8 +191,8 @@ class SecurityServiceClientWireMockIT extends AbstractPostgresIT {
   }
 
   /**
-   * IT-007 : l'{@code actorId} transmis provient exclusivement du sujet du JWT validé — aucune
-   * valeur d'origine cliente (en-têtes forgés « frontend ») ne peut l'influencer (SEC-INT-F-004).
+   * L'{@code actorId} transmis provient exclusivement du sujet du JWT validé — aucune valeur
+   * d'origine cliente (en-têtes forgés « frontend ») ne peut l'influencer.
    */
   @Test
   void neverDerivesActorIdFromClientSuppliedInput() throws Exception {
@@ -219,11 +216,11 @@ class SecurityServiceClientWireMockIT extends AbstractPostgresIT {
   }
 
   /**
-   * IT-008 : la portée est construite depuis les <strong>faits métier</strong> du PMS, jamais
-   * depuis le frontend (SEC-INT-F-005 / PRD §9). Sur une opération projet, la demande transmise
-   * porte une portée {@code PROJECT} cohérente ({@code scopeId} = identifiant serveur du projet).
-   * La portée <em>incohérente</em> est par construction impossible : elle est rejetée dès
-   * l'instanciation du DTO (cf. {@code AuthorizationDecisionRequestTest}).
+   * La portée est construite depuis les <strong>faits métier</strong> du PMS, jamais depuis le
+   * frontend. Sur une opération projet, la demande transmise porte une portée {@code PROJECT}
+   * cohérente ({@code scopeId} = identifiant serveur du projet). La portée <em>incohérente</em> est
+   * par construction impossible : elle est rejetée dès l'instanciation du DTO (cf. {@code
+   * AuthorizationDecisionRequestTest}).
    */
   @Test
   void buildsCoherentProjectScopeFromServerFacts() throws Exception {

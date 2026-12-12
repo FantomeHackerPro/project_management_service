@@ -6,7 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 
-/** Mise à jour des métadonnées d'un projet (PMS-PRJ-003). */
+/** Mise à jour des métadonnées d'un projet. */
 public record ProjectUpdateRequest(
     @NotBlank(message = "Le nom est obligatoire.")
         @Size(max = 200, message = "Le nom est trop long.")

@@ -7,7 +7,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 /**
- * Ligne d'une vue de suivi planifié/réel d'une activité (PMS-REP-002).
+ * Ligne d'une vue de suivi planifié/réel d'une activité.
  *
  * <p>Expose, sous une forme directement exploitable par le frontend, les dates <strong>planifiées
  * </strong> (module {@code wbs}), les dates <strong>réelles</strong> et l'avancement issus du

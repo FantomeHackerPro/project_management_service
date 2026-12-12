@@ -5,11 +5,11 @@ import java.time.Instant;
 import java.util.List;
 
 /**
- * Format d'erreur unique de l'API (BP-014 / PMS-NFR-003).
+ * Format d'erreur unique de l'API.
  *
  * <p>Contient un code métier, un message lisible, l'identifiant de corrélation de la requête,
  * l'horodatage, le chemin de la requête et, le cas échéant, la liste des violations de champ.
- * Aucune donnée interne (stack trace, SQL, nom de classe) n'y est exposée (BP-020).
+ * Aucune donnée interne (stack trace, SQL, nom de classe) n'y est exposée.
  */
 public record ApiError(
     String code,

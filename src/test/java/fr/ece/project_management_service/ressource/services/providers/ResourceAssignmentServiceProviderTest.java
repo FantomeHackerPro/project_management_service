@@ -28,7 +28,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/** Règles métier du provider d'affectations de ressources (PMS-RES-002). */
+/** Règles métier du provider d'affectations de ressources. */
 @ExtendWith(MockitoExtension.class)
 class ResourceAssignmentServiceProviderTest {
 

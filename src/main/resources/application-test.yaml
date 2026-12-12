@@ -7,10 +7,9 @@ logging:
     root: WARN
     fr.ece.project_management_service: INFO
 
-# Profil de test : stub autorisé (KC-PM-008). Les stubs autorisent explicitement afin que les tests
-# portant sur d'autres règles (périmètre, isolation) ne soient pas court-circuités par le refus par
-# défaut de la chaîne d'autorisation (KC-PM-005/007). Les tests qui vérifient le refus de la chaîne
-# surchargent ces valeurs.
+# Profil de test : stub autorisé. Les stubs autorisent explicitement afin que les tests portant sur
+# d'autres règles (périmètre, isolation) ne soient pas court-circuités par le refus par défaut de la
+# chaîne d'autorisation. Les tests qui vérifient le refus de la chaîne surchargent ces valeurs.
 app:
   integration:
     identity:

@@ -11,10 +11,10 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * Organisation (racine du périmètre de cloisonnement — PMS-ORG-001).
+ * Organisation (racine du périmètre de cloisonnement).
  *
  * <p>Le propriétaire ({@code owner_user_id}) est un identifiant externe ASPEN, immuable : il est le
- * point d'ancrage des règles « accès Owner préservé » (CON-003 / PMS-ORG-007).
+ * point d'ancrage des règles « accès Owner préservé ».
  */
 @Getter
 @Setter
@@ -32,7 +32,7 @@ public class Organization extends AbstractAuditedEntity {
   @Column(name = "status", nullable = false, length = 32)
   private OrganizationStatus status;
 
-  /** Identifiant externe ASPEN du propriétaire — jamais de FK vers Identity (PMS §9). */
+  /** Identifiant externe ASPEN du propriétaire — jamais de FK vers Identity. */
   @Column(name = "owner_user_id", nullable = false, length = 255, updatable = false)
   private String ownerUserId;
 }

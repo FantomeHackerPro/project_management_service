@@ -6,21 +6,21 @@ import fr.ece.project_management_service.ressource.dtos.request.ResourceUpdateRe
 import fr.ece.project_management_service.ressource.dtos.response.ResourceResponse;
 import java.util.UUID;
 
-/** Contrat de gestion des ressources de projet (PMS-RES-001/003). */
+/** Contrat de gestion des ressources de projet. */
 public interface ResourceService {
 
-  /** Crée une ressource dans le périmètre d'un projet (PMS-RES-001). */
+  /** Crée une ressource dans le périmètre d'un projet. */
   ResourceResponse create(UUID projectId, ResourceCreateRequest request);
 
-  /** Consulte une ressource d'un projet (PMS-RES-001). */
+  /** Consulte une ressource d'un projet. */
   ResourceResponse get(UUID projectId, UUID resourceId);
 
-  /** Liste les ressources d'un projet (PMS-RES-001). */
+  /** Liste les ressources d'un projet. */
   PageResponse<ResourceResponse> list(UUID projectId, Integer page, Integer size, String sort);
 
-  /** Modifie une ressource (capacité, disponibilité, coût, calendrier — PMS-RES-001/003). */
+  /** Modifie une ressource (capacité, disponibilité, coût, calendrier). */
   ResourceResponse update(UUID projectId, UUID resourceId, ResourceUpdateRequest request);
 
-  /** Supprime logiquement une ressource (BP-027). */
+  /** Supprime logiquement une ressource. */
   void delete(UUID projectId, UUID resourceId);
 }

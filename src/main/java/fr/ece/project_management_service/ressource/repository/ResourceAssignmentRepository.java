@@ -8,14 +8,14 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-/** Accès aux affectations de ressources (PMS-RES-002). */
+/** Accès aux affectations de ressources. */
 public interface ResourceAssignmentRepository extends JpaRepository<ResourceAssignment, UUID> {
 
   Optional<ResourceAssignment> findByIdAndDeletedAtIsNull(UUID id);
 
   Page<ResourceAssignment> findByResourceIdAndDeletedAtIsNull(UUID resourceId, Pageable pageable);
 
-  /** Toutes les affectations actives d'une ressource (détection de charge) — PMS-RES-004. */
+  /** Toutes les affectations actives d'une ressource (détection de charge). */
   List<ResourceAssignment> findByResourceIdAndDeletedAtIsNull(UUID resourceId);
 
   boolean existsByResourceIdAndDeletedAtIsNull(UUID resourceId);

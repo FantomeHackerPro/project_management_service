@@ -13,10 +13,10 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * Baseline de planification approuvée (PMS-PLAN-010, DB_MODEL.md §3.13).
+ * Baseline de planification approuvée.
  *
- * <p>Plusieurs baselines peuvent être approuvées pour un même projet (CON-004). Le libellé de
- * version est unique par projet.
+ * <p>Plusieurs baselines peuvent être approuvées pour un même projet. Le libellé de version est
+ * unique par projet.
  */
 @Getter
 @Setter

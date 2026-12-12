@@ -17,7 +17,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Implémentation du contrat {@link VarianceService} (PMS-EXEC-005).
+ * Implémentation du contrat {@link VarianceService}.
  *
  * <p>Compare les dates planifiées ({@code wbs}) aux dates réelles de la dernière mise à jour
  * d'exécution. Les écarts sont exprimés en jours ; une valeur positive signale un décalage « en

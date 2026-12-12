@@ -9,14 +9,14 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-/** Accès aux dépendances d'activités (PMS-PLAN-002/003). */
+/** Accès aux dépendances d'activités. */
 public interface DependencyRepository extends JpaRepository<Dependency, UUID> {
 
   Optional<Dependency> findByIdAndDeletedAtIsNull(UUID id);
 
   Page<Dependency> findByProjectIdAndDeletedAtIsNull(UUID projectId, Pageable pageable);
 
-  /** Toutes les dépendances actives d'un projet (détection de cycle, recalcul) — CON-004. */
+  /** Toutes les dépendances actives d'un projet (détection de cycle, recalcul). */
   List<Dependency> findByProjectIdAndDeletedAtIsNull(UUID projectId);
 
   boolean existsByPredecessorIdAndSuccessorIdAndTypeAndDeletedAtIsNull(

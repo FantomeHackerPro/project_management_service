@@ -1,7 +1,7 @@
 package fr.ece.project_management_service.reporting.export;
 
 /**
- * Abstraction d'export remplaçable (OQ-010, PMS-REP-004).
+ * Abstraction d'export remplaçable.
  *
  * <p>Le module orchestre la constitution du jeu de données et délègue la sérialisation à
  * l'implémentation du format demandé. L'ajout d'un format se fait par une nouvelle implémentation,

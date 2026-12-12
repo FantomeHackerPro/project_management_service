@@ -3,7 +3,7 @@ package fr.ece.project_management_service.organisation.dtos.response;
 import java.time.Instant;
 import java.util.UUID;
 
-/** Représentation exposée d'une permission Admin explicite (PMS-ORG-006). */
+/** Représentation exposée d'une permission Admin explicite. */
 public record OrganizationPermissionResponse(
     UUID id,
     UUID organizationId,

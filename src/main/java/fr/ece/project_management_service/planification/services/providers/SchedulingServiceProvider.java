@@ -23,12 +23,12 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Implémentation du contrat {@link SchedulingService} (PMS-PLAN-007/009).
+ * Implémentation du contrat {@link SchedulingService}.
  *
  * <p>Assemble les entrées (activités du projet, dépendances, contraintes) puis délègue le calcul à
- * une {@link SchedulingStrategy} remplaçable (OQ-006). Les dates recalculées sont persistées via le
+ * une {@link SchedulingStrategy} remplaçable. Les dates recalculées sont persistées via le
  * <strong>contrat inter-modules</strong> {@link WorkItemService} — jamais par accès direct au
- * module {@code wbs} (ARC-012).
+ * module {@code wbs}.
  */
 @Service
 @Transactional

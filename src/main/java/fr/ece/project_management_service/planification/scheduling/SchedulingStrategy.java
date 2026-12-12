@@ -8,13 +8,12 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Stratégie de calcul des dates de planification (PMS-PLAN-007/009).
+ * Stratégie de calcul des dates de planification.
  *
- * <p>Les algorithmes exacts ne sont pas spécifiés par le PRD (<strong>OQ-006</strong>) : cette
- * interface isole l'implémentation provisoire (par défaut {@code SimpleSchedulingStrategy}) afin de
- * pouvoir la remplacer sans impacter les services. La stratégie est une <strong>fonction
- * pure</strong> : elle ne persiste rien et ne lit aucune donnée (le provider lui fournit un {@link
- * Input}).
+ * <p>Les algorithmes exacts ne sont pas figés : cette interface isole l'implémentation provisoire
+ * (par défaut {@code SimpleSchedulingStrategy}) afin de pouvoir la remplacer sans impacter les
+ * services. La stratégie est une <strong>fonction pure</strong> : elle ne persiste rien et ne lit
+ * aucune donnée (le provider lui fournit un {@link Input}).
  *
  * <p>Convention provisoire : la durée d'une activité est exprimée en <strong>heures</strong>.
  */

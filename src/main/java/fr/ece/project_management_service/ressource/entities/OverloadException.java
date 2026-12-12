@@ -10,11 +10,11 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * Exception de surcharge explicitement confirmée et auditée (PMS-RES-006, DB_MODEL.md §3.17).
+ * Exception de surcharge explicitement confirmée et auditée.
  *
  * <p>L'acceptation d'une surcharge dépend d'une permission et doit être traçable : cette entité
  * matérialise la confirmation (acteur + motif + période). Elle est elle-même auditée via le contrat
- * {@code AuditEventPublisher} (CON-004/CON-005).
+ * {@code AuditEventPublisher}.
  */
 @Getter
 @Setter

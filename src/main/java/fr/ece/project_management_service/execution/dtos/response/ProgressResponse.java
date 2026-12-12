@@ -5,13 +5,13 @@ import java.math.BigDecimal;
 import java.util.UUID;
 
 /**
- * Avancement d'une activité (PMS-EXEC-003).
+ * Avancement d'une activité.
  *
  * <p>{@code ownProgress} est la progression <strong>réelle</strong> enregistrée pour l'activité
  * elle-même (dernière mise à jour d'exécution). {@code progress} est la progression
  * <strong>effective</strong> : identique à {@code ownProgress} pour une feuille, et <strong>
  * calculée</strong> à partir des enfants pour une activité parente (règle hybride isolée derrière
- * {@code ProgressStrategy}, OQ-009).
+ * {@code ProgressStrategy}).
  *
  * @param workItemId activité concernée
  * @param name libellé de l'activité

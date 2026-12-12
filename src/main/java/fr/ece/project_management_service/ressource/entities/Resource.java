@@ -16,10 +16,10 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
 /**
- * Ressource de projet (PMS-RES-001, DB_MODEL.md §3.15).
+ * Ressource de projet.
  *
  * <p>La ressource est rattachée au périmètre projet. La disponibilité est stockée en JSONB ; la
- * sémantique exacte des règles de charge/capacité reste à valider (OQ-007).
+ * sémantique exacte des règles de charge/capacité reste à valider.
  */
 @Getter
 @Setter
@@ -48,7 +48,7 @@ public class Resource extends AbstractAuditedEntity {
   @Column(name = "cost", precision = 14, scale = 2)
   private BigDecimal cost;
 
-  /** Calendrier de portée ressource (facultatif — PMS-RES-003). */
+  /** Calendrier de portée ressource (facultatif). */
   @Column(name = "calendar_id")
   private UUID calendarId;
 }

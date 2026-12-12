@@ -6,7 +6,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-/** Accès aux données figées des baselines (PMS-PLAN-010). */
+/** Accès aux données figées des baselines. */
 public interface BaselineItemRepository extends JpaRepository<BaselineItem, UUID> {
 
   Page<BaselineItem> findByBaselineIdAndDeletedAtIsNull(UUID baselineId, Pageable pageable);

@@ -13,11 +13,11 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * Invitation d'un utilisateur à rejoindre une organisation (PMS-ORG-003/004).
+ * Invitation d'un utilisateur à rejoindre une organisation.
  *
  * <p>L'invitation porte un état ({@link InvitationStatus}), une échéance ({@code expires_at}) et
  * une trace de création ({@code invited_by_user_id}, {@code token_reference}). Le jeton en clair
- * n'est jamais persisté : seule son empreinte ({@code token_reference}) l'est (SEC-014).
+ * n'est jamais persisté : seule son empreinte ({@code token_reference}) l'est.
  */
 @Getter
 @Setter

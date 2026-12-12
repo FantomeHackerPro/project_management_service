@@ -8,10 +8,7 @@ import fr.ece.project_management_service.integration.security.dto.request.Author
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
-/**
- * Stub documenté du client Security : décision fixe, refus par défaut (CON-008 / OQ-002,
- * SEC-INT-F-008).
- */
+/** Stub documenté du client Security : décision fixe, refus par défaut. */
 class StubSecurityServiceClientTest {
 
   private static AuthorizationDecisionRequest request() {

@@ -23,7 +23,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Implémentation du contrat {@link OrganizationPermissionService} (PMS-ORG-006, Owner-only). */
+/** Implémentation du contrat {@link OrganizationPermissionService} (Owner-only). */
 @Service
 @Transactional
 public class OrganizationPermissionServiceProvider implements OrganizationPermissionService {
@@ -117,7 +117,7 @@ public class OrganizationPermissionServiceProvider implements OrganizationPermis
     permissionGrantRepository.delete(grant);
   }
 
-  /** Journalise l'octroi/retrait de permission d'organisation (CON-005, PMS §11). */
+  /** Journalise l'octroi/retrait de permission d'organisation. */
   private void publish(
       String actor,
       AuditAction action,

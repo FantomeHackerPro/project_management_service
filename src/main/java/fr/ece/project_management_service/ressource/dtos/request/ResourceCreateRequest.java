@@ -8,7 +8,7 @@ import java.math.BigDecimal;
 import java.util.Map;
 import java.util.UUID;
 
-/** Création d'une ressource de projet (PMS-RES-001). */
+/** Création d'une ressource de projet. */
 public record ResourceCreateRequest(
     @NotNull(message = "Le type de ressource est obligatoire.") ResourceType type,
     @NotBlank(message = "Le nom de la ressource est obligatoire.")

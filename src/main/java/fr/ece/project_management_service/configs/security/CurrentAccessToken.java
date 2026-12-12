@@ -7,14 +7,14 @@ import org.springframework.security.oauth2.server.resource.authentication.JwtAut
 import org.springframework.stereotype.Component;
 
 /**
- * Accès au jeton d'accès (JWT) brut de l'acteur authentifié (SEC-INT-F-002).
+ * Accès au jeton d'accès (JWT) brut de l'acteur authentifié.
  *
  * <p>Le PMS étant un Resource Server, le jeton transmis à Security Service est <strong>exactement
  * celui reçu et validé localement</strong> : il n'est ni reconstruit, ni décodé, ni échangé contre
- * un jeton de service (option B — PRD §4 / §10).
+ * un jeton de service.
  *
  * <p>Ce composant remet le jeton brut au seul client d'intégration ; le jeton n'est jamais
- * journalisé ni exposé dans une réponse API (PRD §10 / SEC-INT-NF-004).
+ * journalisé ni exposé dans une réponse API.
  */
 @Component
 public class CurrentAccessToken {

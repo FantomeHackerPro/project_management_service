@@ -32,7 +32,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.access.AccessDeniedException;
 
-/** Règles métier du provider d'invitation (PMS-ORG-003/004). */
+/** Règles métier du provider d'invitation. */
 @ExtendWith(MockitoExtension.class)
 class OrganizationInvitationServiceProviderTest {
 

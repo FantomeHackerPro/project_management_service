@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/** API REST des projets (PMS-PRJ-001..005). Aucune entité JPA n'est exposée (BP-003). */
+/** API REST des projets. Aucune entité JPA n'est exposée. */
 @RestController
 @RequestMapping(path = "/api/v1/projects", produces = MediaType.APPLICATION_JSON_VALUE)
 public class ProjectRestController {

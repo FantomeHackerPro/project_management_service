@@ -10,10 +10,10 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * Exception de calendrier : période non ouvrée ou spécifique (PMS-PLAN-005, DB_MODEL.md §3.11).
+ * Exception de calendrier : période non ouvrée ou spécifique.
  *
- * <p>{@code type} est une règle d'exception dont le vocabulaire n'est pas figé par le PRD (OQ-006)
- * : conservé en texte libre borné, sans énum inventée.
+ * <p>{@code type} est une règle d'exception dont le vocabulaire n'est pas figé : conservé en texte
+ * libre borné, sans énum inventée.
  */
 @Getter
 @Setter

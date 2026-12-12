@@ -30,12 +30,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Implémentation du contrat {@link WorkItemService} (PMS-WBS-001..005).
+ * Implémentation du contrat {@link WorkItemService}.
  *
- * <p>Garantit l'absence de <strong>cycle hiérarchique</strong> (CON-004) : avant tout déplacement,
- * la chaîne d'ancêtres du nouveau parent est parcourue ; si l'élément déplacé y apparaît, la règle
- * est violée (422). L'ordre des frères est maintenu contigu (0..n-1) à chaque création ou
- * déplacement (PMS-WBS-005).
+ * <p>Garantit l'absence de <strong>cycle hiérarchique</strong> : avant tout déplacement, la chaîne
+ * d'ancêtres du nouveau parent est parcourue ; si l'élément déplacé y apparaît, la règle est violée
+ * (422). L'ordre des frères est maintenu contigu (0..n-1) à chaque création ou déplacement.
  */
 @Service
 @Transactional
@@ -173,7 +172,7 @@ public class WorkItemServiceProvider implements WorkItemService {
     publish(actor, AuditAction.DELETE, saved, Map.of("name", saved.getName()));
   }
 
-  /** Position d'insertion à la fin des frères du parent visé (PMS-WBS-005). */
+  /** Position d'insertion à la fin des frères du parent visé. */
   private int nextSortOrder(UUID projectId, UUID parentId) {
     return findSiblings(projectId, parentId).size();
   }
@@ -206,9 +205,9 @@ public class WorkItemServiceProvider implements WorkItemService {
   }
 
   /**
-   * Refuse un déplacement qui ferait de l'élément son propre ancêtre (CON-004). Parcourt la chaîne
-   * des ancêtres du nouveau parent ; la détection est bornée par un ensemble de nœuds visités afin
-   * de rester sûre même en cas de données incohérentes.
+   * Refuse un déplacement qui ferait de l'élément son propre ancêtre. Parcourt la chaîne des
+   * ancêtres du nouveau parent ; la détection est bornée par un ensemble de nœuds visités afin de
+   * rester sûre même en cas de données incohérentes.
    */
   private void requireNoCycle(UUID projectId, UUID workItemId, UUID newParentId) {
     Set<UUID> visited = new HashSet<>();
@@ -226,7 +225,7 @@ public class WorkItemServiceProvider implements WorkItemService {
     }
   }
 
-  /** Journalise l'opération sensible dans la piste d'audit (CON-005, PMS §11). */
+  /** Journalise l'opération sensible dans la piste d'audit. */
   private void publish(
       String actor, AuditAction action, WorkItem item, Map<String, Object> summary) {
     auditPublisher.publish(

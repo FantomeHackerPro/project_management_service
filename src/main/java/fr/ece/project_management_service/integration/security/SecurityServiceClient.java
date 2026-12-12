@@ -5,22 +5,20 @@ import fr.ece.project_management_service.enums.Decision;
 import fr.ece.project_management_service.integration.security.dto.request.AuthorizationDecisionRequest;
 
 /**
- * Contrat d'accès à Security Service pour les décisions d'autorisation métier (SEC-INT-F-001 /
- * SEC-INT-NF-005).
+ * Contrat d'accès à Security Service pour les décisions d'autorisation métier.
  *
  * <p>Un JWT valide ne vaut pas autorisation métier : les opérations protégées interrogent ce client
  * avant exécution.
  *
- * <p><strong>Contrat d'interprétation (PRD §11)</strong> : la méthode renvoie {@link
- * Decision#ALLOW} ou {@link Decision#DENY} lorsque le Security Service a rendu une décision
- * exploitable, et lève {@link AuthorizationUnavailableException} dans tous les autres cas (réponse
- * invalide, 400/401/403/ 404/429/5xx, timeout, erreur réseau). Aucun repli permissif n'existe : une
- * exception interrompt l'opération protégée (fail closed, SEC-INT-F-008 / NF-001).
+ * <p><strong>Contrat d'interprétation</strong> : la méthode renvoie {@link Decision#ALLOW} ou
+ * {@link Decision#DENY} lorsque le Security Service a rendu une décision exploitable, et lève
+ * {@link AuthorizationUnavailableException} dans tous les autres cas (réponse invalide,
+ * 400/401/403/ 404/429/5xx, timeout, erreur réseau). Aucun repli permissif n'existe : une exception
+ * interrompt l'opération protégée (fail closed).
  *
- * <p>Le contrat REST/JSON implémenté est celui du PRD §6 (route {@code POST
- * /api/v1/authorization/decisions}). Deux implémentations coexistent : {@link
- * StubSecurityServiceClient} (documentée, sans appel réseau) et {@link RestSecurityServiceClient}
- * (réelle, transmission du JWT utilisateur).
+ * <p>Le contrat REST/JSON implémenté est la route {@code POST /api/v1/authorization/decisions}.
+ * Deux implémentations coexistent : {@link StubSecurityServiceClient} (documentée, sans appel
+ * réseau) et {@link RestSecurityServiceClient} (réelle, transmission du JWT utilisateur).
  */
 public interface SecurityServiceClient {
 

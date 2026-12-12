@@ -15,7 +15,7 @@ import org.springframework.data.repository.query.Param;
  *
  * <p>Les lectures excluent les enregistrements supprimés logiquement ({@code deleted_at}) et
  * cloisonnent le périmètre : un projet n'est visible que par son créateur ou l'un de ses membres
- * actifs (SEC-016/017).
+ * actifs.
  */
 public interface ProjectRepository extends JpaRepository<Project, UUID> {
 
@@ -25,7 +25,7 @@ public interface ProjectRepository extends JpaRepository<Project, UUID> {
    * Projets visibles par un acteur : ceux dont il est le créateur ou un membre actif.
    *
    * <p>Aucune jointure interservices : la relation créateur/membre repose uniquement sur les
-   * colonnes d'identifiants externes du PMS (PMS §9).
+   * colonnes d'identifiants externes du PMS.
    */
   @Query(
       """

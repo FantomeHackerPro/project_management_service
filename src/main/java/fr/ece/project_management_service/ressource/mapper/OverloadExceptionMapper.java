@@ -4,7 +4,7 @@ import fr.ece.project_management_service.ressource.dtos.response.OverloadExcepti
 import fr.ece.project_management_service.ressource.entities.OverloadException;
 import org.mapstruct.Mapper;
 
-/** Mapper entité → DTO d'une exception de surcharge (ARC-014). */
+/** Mapper entité → DTO d'une exception de surcharge. */
 @Mapper(componentModel = "spring")
 public interface OverloadExceptionMapper {
 

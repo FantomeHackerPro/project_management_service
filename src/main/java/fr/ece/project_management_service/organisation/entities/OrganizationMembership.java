@@ -13,10 +13,10 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * Adhésion d'un utilisateur à une organisation (PMS-ORG-005).
+ * Adhésion d'un utilisateur à une organisation.
  *
- * <p>Les adhésions organisation sont <strong>distinctes</strong> des adhésions projet (CON-003).
- * L'unicité {@code (organization_id, user_id)} est garantie en base.
+ * <p>Les adhésions organisation sont <strong>distinctes</strong> des adhésions projet. L'unicité
+ * {@code (organization_id, user_id)} est garantie en base.
  */
 @Getter
 @Setter

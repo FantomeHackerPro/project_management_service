@@ -16,10 +16,10 @@ import lombok.Setter;
 /**
  * Base commune des entités persistées du PMS.
  *
- * <p>Porte les colonnes techniques standard imposées par le modèle relationnel (DB_MODEL.md) :
- * identifiant technique {@code uuid}, horodatages d'audit, traçabilité de l'acteur externe ({@code
- * created_by}/{@code updated_by}, sans FK vers Identity), verrouillage optimiste ({@code @Version},
- * BP-028) et suppression logique ({@code deleted_at}, BP-027).
+ * <p>Porte les colonnes techniques standard imposées par le modèle relationnel : identifiant
+ * technique {@code uuid}, horodatages d'audit, traçabilité de l'acteur externe ({@code
+ * created_by}/{@code updated_by}, sans FK vers Identity), verrouillage optimiste ({@code @Version})
+ * et suppression logique ({@code deleted_at}).
  */
 @Getter
 @Setter

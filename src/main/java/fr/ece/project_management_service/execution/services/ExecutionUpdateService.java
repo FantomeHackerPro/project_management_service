@@ -6,10 +6,10 @@ import fr.ece.project_management_service.execution.dtos.response.ExecutionUpdate
 import java.util.UUID;
 
 /**
- * Contrat de suivi d'exécution (PMS-EXEC-001/002/004).
+ * Contrat de suivi d'exécution.
  *
  * <p>Également <strong>contrat inter-modules</strong> : le module {@code reporting} s'y réfère pour
- * lire l'historique d'exécution sans accéder au repository (ARC-012).
+ * lire l'historique d'exécution sans accéder au repository.
  */
 public interface ExecutionUpdateService {
 
@@ -17,7 +17,7 @@ public interface ExecutionUpdateService {
   ExecutionUpdateResponse create(UUID projectId, ExecutionUpdateCreateRequest request);
 
   /**
-   * Liste l'historique des mises à jour d'exécution d'un projet (PMS-EXEC-004).
+   * Liste l'historique des mises à jour d'exécution d'un projet.
    *
    * @param workItemId filtre facultatif sur une activité (doit appartenir au projet)
    */

@@ -29,7 +29,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 
-/** Règles de la piste d'audit (CON-005, PMS §11, SEC-014). */
+/** Règles de la piste d'audit. */
 @ExtendWith(MockitoExtension.class)
 class AuditServiceProviderTest {
 

@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * API REST de comparaison budget prévu / consommation réelle — PMS-FIN-004.
+ * API REST de comparaison budget prévu / consommation réelle.
  *
  * <p>Résultat calculé, en <strong>lecture seule</strong> : aucune donnée n'est modifiée.
  */

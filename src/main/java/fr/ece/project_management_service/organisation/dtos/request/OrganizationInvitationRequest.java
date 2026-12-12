@@ -4,7 +4,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-/** Invitation d'un utilisateur à rejoindre une organisation (PMS-ORG-003). */
+/** Invitation d'un utilisateur à rejoindre une organisation. */
 public record OrganizationInvitationRequest(
     @NotBlank(message = "L'identifiant de l'invité est obligatoire.")
         @Size(max = 255, message = "L'identifiant de l'invité est trop long.")

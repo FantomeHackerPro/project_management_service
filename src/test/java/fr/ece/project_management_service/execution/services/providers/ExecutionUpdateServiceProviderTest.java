@@ -32,7 +32,10 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.access.AccessDeniedException;
 
-/** Règles métier du provider de suivi d'exécution (PMS-EXEC-001/002/004). */
+/**
+ * Règles métier du provider de suivi d'exécution : transitions, saisie des données réelles et
+ * contrôles d'accès.
+ */
 @ExtendWith(MockitoExtension.class)
 class ExecutionUpdateServiceProviderTest {
 

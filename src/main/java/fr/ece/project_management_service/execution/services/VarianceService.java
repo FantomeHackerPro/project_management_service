@@ -5,13 +5,13 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Contrat de calcul des écarts planification/exécution (PMS-EXEC-005).
+ * Contrat de calcul des écarts planification/exécution.
  *
  * <p>Compare les données planifiées ({@code wbs}) aux données réelles d'exécution. Contrat
- * inter-modules consommé par {@code reporting} (ARC-012).
+ * inter-modules consommé par {@code reporting}.
  */
 public interface VarianceService {
 
-  /** Écarts dates/durée de toutes les activités d'un projet (PMS-EXEC-005). */
+  /** Écarts dates/durée de toutes les activités d'un projet. */
   List<VarianceResponse> variances(UUID projectId);
 }

@@ -4,11 +4,11 @@ import java.util.List;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
- * CORS explicite et restrictif (SEC-004, SEC-015, BP-047).
+ * CORS explicite et restrictif.
  *
  * <p>Par défaut, <strong>aucune</strong> origine n'est autorisée : l'ouverture est opt-in explicite
  * via {@code app.security.cors.allowed-origins} (liste). Le joker {@code *} est refusé lorsqu'il
- * est combiné à l'envoi d'identifiants (SEC-004), vérifié au démarrage.
+ * est combiné à l'envoi d'identifiants, vérifié au démarrage.
  */
 @ConfigurationProperties(prefix = "app.security.cors")
 public record CorsProperties(

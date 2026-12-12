@@ -4,7 +4,7 @@ import fr.ece.project_management_service.execution.dtos.response.ExecutionUpdate
 import fr.ece.project_management_service.execution.entities.ExecutionUpdate;
 import org.mapstruct.Mapper;
 
-/** Mapper entité → DTO d'une mise à jour d'exécution (ARC-014). */
+/** Mapper entité → DTO d'une mise à jour d'exécution. */
 @Mapper(componentModel = "spring")
 public interface ExecutionUpdateMapper {
 

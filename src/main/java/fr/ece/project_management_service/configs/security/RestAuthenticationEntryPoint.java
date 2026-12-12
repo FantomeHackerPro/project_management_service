@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 import tools.jackson.databind.ObjectMapper;
 
 /**
- * Point d'entrée 401 JSON (SEC-006 / Sécu §9).
+ * Point d'entrée 401 JSON.
  *
  * <p>Renvoie une erreur uniforme lorsqu'aucun jeton valide n'est présent (absent, invalide, expiré,
  * mauvaise audience).

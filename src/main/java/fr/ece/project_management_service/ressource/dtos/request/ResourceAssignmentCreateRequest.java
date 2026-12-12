@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
 
-/** Affectation d'une ressource à une activité (PMS-RES-002). */
+/** Affectation d'une ressource à une activité. */
 public record ResourceAssignmentCreateRequest(
     @NotNull(message = "L'activité affectée est obligatoire.") UUID workItemId,
     @NotNull(message = "Les unités de charge sont obligatoires.")

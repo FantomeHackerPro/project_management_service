@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
 
-/** Stub documenté du client Identity : statut fixe, UNKNOWN par défaut (CON-008 / OQ-002). */
+/** Stub documenté du client Identity : statut fixe, UNKNOWN par défaut. */
 class StubIdentityClientTest {
 
   @Test

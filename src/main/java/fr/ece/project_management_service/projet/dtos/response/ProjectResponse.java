@@ -5,7 +5,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.UUID;
 
-/** Représentation exposée d'un projet (jamais l'entité JPA — BP-003). */
+/** Représentation exposée d'un projet (jamais l'entité JPA). */
 public record ProjectResponse(
     UUID id,
     UUID organizationId,

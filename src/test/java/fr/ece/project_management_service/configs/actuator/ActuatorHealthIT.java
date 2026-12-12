@@ -12,10 +12,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
-/**
- * Vérifie le point de santé Actuator, y compris le contrôle de la base PostgreSQL (PMS-NFR-004 /
- * BP-038 / BP-039).
- */
+/** Vérifie le point de santé Actuator, y compris le contrôle de la base PostgreSQL. */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
 @AutoConfigureMockMvc
 @ActiveProfiles("test")

@@ -17,8 +17,8 @@ import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 
 /**
- * Maillon « décision Security » de la chaîne d'autorisation (KC-PM-005 / SEC-019) : un compte actif
- * dont la décision Security vaut {@code DENY} (ici stub) est refusé par un 403.
+ * Maillon « décision Security » de la chaîne d'autorisation : un compte actif dont la décision
+ * Security vaut {@code DENY} (ici stub) est refusé par un 403.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
 @AutoConfigureMockMvc

@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/** API REST des adhésions d'organisation (PMS-ORG-005). */
+/** API REST des adhésions d'organisation. */
 @RestController
 @RequestMapping(
     path = "/api/v1/organizations/{organizationId}/members",

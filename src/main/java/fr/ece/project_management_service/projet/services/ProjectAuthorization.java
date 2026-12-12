@@ -13,21 +13,21 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Component;
 
 /**
- * Garde d'autorisation locale du module {@code projet} (SEC-016/017, CON-003, PMS-PRJ-007).
+ * Garde d'autorisation locale du module {@code projet}.
  *
  * <p>Elle centralise les contrôles d'accès à un projet : existence (404), visibilité (créateur ou
  * membre actif) et opérations réservées au créateur (Owner). Tout refus lève {@link
  * AccessDeniedException} (fail closed → 403).
  *
- * <p>Depuis le câblage de la chaîne d'autorisation (KC-PM-005/007), les opérations protégées
- * commencent par {@link #requireAuthorized} qui vérifie le statut du compte ASPEN (Identity) puis
- * la décision du Security Service ({@code AuthorizationService}). Le périmètre local décrit
- * ci-dessus constitue le <strong>troisième maillon</strong>, appliqué ensuite.
+ * <p>Depuis le câblage de la chaîne d'autorisation, les opérations protégées commencent par {@link
+ * #requireAuthorized} qui vérifie le statut du compte ASPEN (Identity) puis la décision du Security
+ * Service ({@code AuthorizationService}). Le périmètre local décrit ci-dessus constitue le
+ * <strong>troisième maillon</strong>, appliqué ensuite.
  *
- * <p><strong>OQ-001</strong> : la matrice exacte des permissions et des opérations Owner-only est
- * un point ouvert. Le modèle ne prévoyant <strong>aucune table de permissions projet</strong>
- * (DB_MODEL.md), le défaut retenu est <strong>côté créateur uniquement</strong>, remplaçable : le
- * module {@code integration} déléguera à terme les décisions au Security Service.
+ * <p>La matrice exacte des permissions et des opérations Owner-only reste provisoire. Le modèle ne
+ * prévoyant <strong>aucune table de permissions projet</strong>, le défaut retenu est <strong>côté
+ * créateur uniquement</strong>, remplaçable : le module {@code integration} déléguera à terme les
+ * décisions au Security Service.
  */
 @Component
 public class ProjectAuthorization {
@@ -54,8 +54,8 @@ public class ProjectAuthorization {
   }
 
   /**
-   * Maillons 1 et 2 de la chaîne d'autorisation (statut du compte ASPEN puis décision Security —
-   * KC-PM-005/007) pour une opération du module {@code projet}.
+   * Maillons 1 et 2 de la chaîne d'autorisation (statut du compte ASPEN puis décision Security)
+   * pour une opération du module {@code projet}.
    *
    * <p>Le maillon 3 (périmètre local) est porté par {@link #requireViewable} et {@link
    * #requireCreator}, appliqués <strong>après</strong> cet appel.
@@ -98,8 +98,8 @@ public class ProjectAuthorization {
   }
 
   /**
-   * Exige que l'acteur soit le créateur du projet (opération structurelle non délégable — CON-003,
-   * PMS-PRJ-007). L'accès Owner créateur reste préservé malgré toute délégation.
+   * Exige que l'acteur soit le créateur du projet (opération structurelle non délégable). L'accès
+   * Owner créateur reste préservé malgré toute délégation.
    */
   public void requireCreator(Project project, String userId) {
     if (!isCreator(project, userId)) {

@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/** API REST des adhésions projet (PMS-PRJ-006). */
+/** API REST des adhésions projet. */
 @RestController
 @RequestMapping(
     path = "/api/v1/projects/{projectId}/members",

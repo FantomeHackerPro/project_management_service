@@ -31,7 +31,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/** Règles métier du provider de budgets (PMS-FIN-001/005). */
+/** Règles métier du provider de budgets. */
 @ExtendWith(MockitoExtension.class)
 class BudgetServiceProviderTest {
 

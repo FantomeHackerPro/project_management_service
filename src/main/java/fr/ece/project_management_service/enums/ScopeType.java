@@ -1,10 +1,10 @@
 package fr.ece.project_management_service.enums;
 
 /**
- * Portée d'une demande d'autorisation adressée à Security Service (PRD §6.2 / §9).
+ * Portée d'une demande d'autorisation adressée à Security Service.
  *
  * <p>La portée est toujours construite à partir des données détenues par le service métier
- * (organisation ou projet), jamais depuis le frontend (SEC-INT-F-005).
+ * (organisation ou projet), jamais depuis le frontend.
  */
 public enum ScopeType {
   PLATFORM,
@@ -13,7 +13,7 @@ public enum ScopeType {
 
   /**
    * La portée exige-t-elle un {@code scopeId} ? Il est obligatoire pour {@link #ORGANIZATION} et
-   * {@link #PROJECT}, et interdit pour {@link #PLATFORM} (PRD §6.2).
+   * {@link #PROJECT}, et interdit pour {@link #PLATFORM}.
    */
   public boolean requiresScopeId() {
     return this != PLATFORM;

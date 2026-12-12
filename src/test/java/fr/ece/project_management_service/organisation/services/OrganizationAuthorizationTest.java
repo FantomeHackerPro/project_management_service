@@ -27,7 +27,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.access.AccessDeniedException;
 
-/** Règles d'isolation et d'autorisation locales du module organisation (SEC-016/017, CON-003). */
+/** Règles d'isolation et d'autorisation locales du module organisation. */
 @ExtendWith(MockitoExtension.class)
 class OrganizationAuthorizationTest {
 

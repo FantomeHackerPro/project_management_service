@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
 
-/** Analyse du statut de compte ASPEN : toute valeur non reconnue devient UNKNOWN (SEC-023). */
+/** Analyse du statut de compte ASPEN : toute valeur non reconnue devient UNKNOWN. */
 class AspenAccountStatusTest {
 
   @Test

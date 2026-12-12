@@ -6,10 +6,9 @@ import org.springframework.stereotype.Service;
 /**
  * Implémentation par défaut de {@link ActorIdResolver} (MVP).
  *
- * <p>Elle reste déterministe (PRD §10) : l'identifiant métier ASPEN est préféré lorsqu'Identity
- * l'expose, sinon le claim {@code sub} du JWT validé sert de repli documenté tant que la
- * correspondance d'identité n'est pas finalisée (OQ-002 / OQ-B / OQ-C). Aucune valeur issue de la
- * requête cliente n'est lue.
+ * <p>Elle reste déterministe : l'identifiant métier ASPEN est préféré lorsqu'Identity l'expose,
+ * sinon le claim {@code sub} du JWT validé sert de repli documenté tant que la correspondance
+ * d'identité n'est pas finalisée. Aucune valeur issue de la requête cliente n'est lue.
  */
 @Service
 public class IdentityActorIdResolver implements ActorIdResolver {

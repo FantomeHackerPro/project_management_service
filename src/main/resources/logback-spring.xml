@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Configuration Logback du PMS (BP-036 / SEC-014).
+  Journalisation applicative : format console uniforme, identifiant de corrélation et masquage des
+  secrets.
 
   Format uniforme : horodatage, niveau, identifiant de corrélation (MDC, posé par
   CorrelationIdFilter ; « - » si absent), thread, logger, message.

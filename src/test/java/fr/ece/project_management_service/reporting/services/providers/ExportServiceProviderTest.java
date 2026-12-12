@@ -30,7 +30,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.access.AccessDeniedException;
 import tools.jackson.databind.ObjectMapper;
 
-/** Export CSV/JSON et garde de partage du provider d'export (PMS-REP-004/005). */
+/** Export CSV/JSON et garde de partage du provider d'export. */
 @ExtendWith(MockitoExtension.class)
 class ExportServiceProviderTest {
 

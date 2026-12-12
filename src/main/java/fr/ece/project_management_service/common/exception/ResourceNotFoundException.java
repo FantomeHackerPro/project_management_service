@@ -2,7 +2,7 @@ package fr.ece.project_management_service.common.exception;
 
 import fr.ece.project_management_service.configs.error.ErrorCode;
 
-/** Ressource introuvable (404) — voir BP-019. */
+/** Ressource introuvable (404). */
 public class ResourceNotFoundException extends BusinessException {
 
   public ResourceNotFoundException(String message) {

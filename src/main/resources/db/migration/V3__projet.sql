@@ -1,6 +1,5 @@
 -- V3 — Module projet : projets et adhésions projet.
--- Voir DB_MODEL.md §3.5..3.6. Colonnes techniques communes : created_at/updated_at/
--- created_by/updated_by/version/deleted_at.
+-- Colonnes techniques communes : created_at/updated_at/created_by/updated_by/version/deleted_at.
 
 CREATE TABLE project (
     id               uuid         PRIMARY KEY DEFAULT gen_random_uuid(),

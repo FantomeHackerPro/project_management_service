@@ -9,11 +9,11 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Component;
 
 /**
- * Garde d'autorisation locale du module {@code reporting} (SEC-016/017, PMS-REP-001/003).
+ * Garde d'autorisation locale du module {@code reporting}.
  *
  * <p>Le périmètre projet est vérifié <strong>exclusivement</strong> via le contrat inter-modules
  * {@link ProjectService} ({@code isAccessible}) — jamais par accès direct aux repositories des
- * autres modules (ARC-012). Les indicateurs et vues de reporting sont donc intrinsèquement
+ * autres modules. Les indicateurs et vues de reporting sont donc intrinsèquement
  * <strong>scopés</strong> au projet autorisé ; les filtres ne peuvent pas élargir ce périmètre.
  */
 @Component
@@ -38,8 +38,8 @@ public class ReportingAuthorization {
   }
 
   /**
-   * Maillons 1 et 2 de la chaîne d'autorisation (statut du compte ASPEN puis décision Security —
-   * KC-PM-005/007) pour une opération du module {@code reporting}.
+   * Maillons 1 et 2 de la chaîne d'autorisation (statut du compte ASPEN puis décision Security)
+   * pour une opération du module {@code reporting}.
    *
    * <p>Le maillon 3 (accès projet) est porté par {@link #requireProjectAccess}, appliqué
    * <strong>après</strong> cet appel.

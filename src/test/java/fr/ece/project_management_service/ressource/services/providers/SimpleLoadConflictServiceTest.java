@@ -20,7 +20,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/** Détection non destructive des conflits de charge (PMS-RES-004/005). */
+/** Détection non destructive des conflits de charge. */
 @ExtendWith(MockitoExtension.class)
 class SimpleLoadConflictServiceTest {
 

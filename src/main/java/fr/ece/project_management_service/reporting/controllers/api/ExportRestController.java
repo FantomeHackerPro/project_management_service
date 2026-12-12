@@ -14,10 +14,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * API REST d'export des rapports — PMS-REP-004/005.
+ * API REST d'export des rapports.
  *
- * <p>Format CSV par défaut, JSON alternatif (OQ-010). Le partage externe ({@code share=true}) est
- * refusé tant qu'il n'est pas explicitement activé par l'exploitation.
+ * <p>Format CSV par défaut, JSON alternatif. Le partage externe ({@code share=true}) est refusé
+ * tant qu'il n'est pas explicitement activé par l'exploitation.
  */
 @RestController
 @RequestMapping("/api/v1/projects/{projectId}/reports")

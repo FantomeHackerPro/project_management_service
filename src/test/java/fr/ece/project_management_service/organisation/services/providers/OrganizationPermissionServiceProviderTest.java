@@ -32,7 +32,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 
-/** Règles métier du provider de permissions explicites (PMS-ORG-006, Owner-only). */
+/** Règles métier du provider de permissions explicites, réservées au propriétaire. */
 @ExtendWith(MockitoExtension.class)
 class OrganizationPermissionServiceProviderTest {
 

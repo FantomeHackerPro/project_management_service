@@ -5,8 +5,8 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 /**
  * Propriétés applicatives préfixées par {@code app}.
  *
- * <p>Configuration externalisée (BP-041). Des valeurs par défaut sûres sont appliquées si une
- * propriété est absente.
+ * <p>Configuration externalisée. Des valeurs par défaut sûres sont appliquées si une propriété est
+ * absente.
  */
 @ConfigurationProperties(prefix = "app")
 public record AppProperties(Api api, CorrelationId correlationId, Payload payload) {

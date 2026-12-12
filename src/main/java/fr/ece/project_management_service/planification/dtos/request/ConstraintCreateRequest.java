@@ -6,7 +6,7 @@ import java.time.Instant;
 import java.util.Map;
 import java.util.UUID;
 
-/** Création d'une contrainte de dates (PMS-PLAN-006). */
+/** Création d'une contrainte de dates. */
 public record ConstraintCreateRequest(
     @NotNull(message = "L'activité concernée est obligatoire.") UUID workItemId,
     @NotNull(message = "Le type de contrainte est obligatoire.") ConstraintType type,

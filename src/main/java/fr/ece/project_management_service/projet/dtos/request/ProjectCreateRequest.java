@@ -7,7 +7,7 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 /**
- * Création d'un projet au sein d'une organisation (PMS-PRJ-001).
+ * Création d'un projet au sein d'une organisation.
  *
  * <p>Le créateur (Owner) est l'acteur authentifié, jamais fourni par le client (anti-IDOR).
  */

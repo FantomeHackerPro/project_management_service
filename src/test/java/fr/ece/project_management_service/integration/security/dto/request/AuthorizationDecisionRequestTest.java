@@ -10,8 +10,8 @@ import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 /**
- * Demande d'autorisation PRD §6.2 (SEC-INT-F-005 / F-010) : bornes de longueur des champs,
- * cohérence {@code scopeType}/{@code scopeId} et contexte minimal, fiable et immuable.
+ * Demande d'autorisation : bornes de longueur des champs, cohérence {@code scopeType}/{@code
+ * scopeId} et contexte minimal, fiable et immuable.
  */
 class AuthorizationDecisionRequestTest {
 

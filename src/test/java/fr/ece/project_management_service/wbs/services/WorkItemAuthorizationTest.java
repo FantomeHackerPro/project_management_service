@@ -26,7 +26,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.access.AccessDeniedException;
 
-/** Contrôles d'accès et de cloisonnement projet du module {@code wbs} (SEC-016/017). */
+/** Contrôles d'accès et de cloisonnement projet du module {@code wbs}. */
 @ExtendWith(MockitoExtension.class)
 class WorkItemAuthorizationTest {
 

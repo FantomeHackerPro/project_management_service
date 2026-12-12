@@ -5,7 +5,7 @@ import java.util.function.Function;
 import org.springframework.data.domain.Page;
 
 /**
- * Enveloppe de pagination exposée par l'API (BP-013).
+ * Enveloppe de pagination exposée par l'API.
  *
  * <p>Aucune collection n'est renvoyée non bornée : toute liste est encapsulée dans une {@code
  * PageResponse}. La conversion depuis un {@link Page} JPA garantit un contrat stable indépendant de

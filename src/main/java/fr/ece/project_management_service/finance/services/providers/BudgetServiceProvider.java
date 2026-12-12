@@ -28,7 +28,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Implémentation du contrat {@link BudgetService} (PMS-FIN-001/005). */
+/** Implémentation du contrat {@link BudgetService}. */
 @Service
 @Transactional
 public class BudgetServiceProvider implements BudgetService {

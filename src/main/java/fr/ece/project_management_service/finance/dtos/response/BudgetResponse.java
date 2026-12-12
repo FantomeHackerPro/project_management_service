@@ -6,7 +6,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.UUID;
 
-/** Représentation d'une enveloppe budgétaire renvoyée par l'API (jamais l'entité JPA — BP-003). */
+/** Représentation d'une enveloppe budgétaire renvoyée par l'API (jamais l'entité JPA). */
 public record BudgetResponse(
     UUID id,
     UUID projectId,

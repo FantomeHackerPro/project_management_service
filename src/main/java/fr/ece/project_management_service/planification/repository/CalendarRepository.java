@@ -7,7 +7,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-/** Accès aux calendriers projet/équipe/ressource (PMS-PLAN-004). */
+/** Accès aux calendriers projet/équipe/ressource. */
 public interface CalendarRepository extends JpaRepository<Calendar, UUID> {
 
   Optional<Calendar> findByIdAndDeletedAtIsNull(UUID id);

@@ -18,9 +18,9 @@ import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 
 /**
- * Maillon « statut du compte ASPEN » de la chaîne d'autorisation du module {@code planification}
- * (KC-PM-007 / SEC-023) : un JWT valide ne suffit pas, un compte non actif (ici stub {@code
- * INACTIVE}) est refusé par un 403.
+ * Maillon « statut du compte ASPEN » de la chaîne d'autorisation du module {@code planification} :
+ * un JWT valide ne suffit pas, un compte non actif (ici stub {@code INACTIVE}) est refusé par un
+ * 403.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
 @AutoConfigureMockMvc

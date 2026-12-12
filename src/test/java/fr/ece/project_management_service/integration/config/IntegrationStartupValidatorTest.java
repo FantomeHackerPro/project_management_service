@@ -14,9 +14,8 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.env.Environment;
 
 /**
- * Contrôle de démarrage du module {@code integration} (KC-PM-008) : le stub est autorisé sur
- * local/test, et le profil réel (staging/prod) échoue au démarrage en cas de stub ou de paramètre
- * requis manquant.
+ * Contrôle de démarrage du module {@code integration} : le stub est autorisé sur local/test, et le
+ * profil réel (staging/prod) échoue au démarrage en cas de stub ou de paramètre requis manquant.
  */
 class IntegrationStartupValidatorTest {
 

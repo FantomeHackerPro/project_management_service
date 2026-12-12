@@ -14,12 +14,11 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * Enveloppe budgétaire d'un projet (PMS-FIN-001, DB_MODEL.md §3.18).
+ * Enveloppe budgétaire d'un projet.
  *
  * <p>Un projet peut porter <strong>plusieurs</strong> budgets (types distincts, périodes
  * distinctes). Le montant est normalisé selon la politique monétaire retenue ({@code
- * MoneyRoundingPolicy}, OQ-008) : devise ISO 4217, précision 2, arrondi <em>half-up</em> par
- * défaut.
+ * MoneyRoundingPolicy}) : devise ISO 4217, précision 2, arrondi <em>half-up</em> par défaut.
  */
 @Getter
 @Setter

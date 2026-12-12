@@ -12,9 +12,9 @@ import org.junit.jupiter.api.Test;
 import org.slf4j.LoggerFactory;
 
 /**
- * Tests de non-fuite des secrets dans les logs (SEC-014 / KC-PM-010, PMS §15).
+ * Vérifie qu'aucun secret ne fuit dans les logs.
  *
- * <p>Vérifie que {@link MaskingConverter} masque les jetons Bearer, JWT et champs sensibles, et
+ * <p>Contrôle que {@link MaskingConverter} masque les jetons Bearer, JWT et champs sensibles, et
  * qu'aucune valeur en clair n'apparaît dans le rendu final du message journalisé.
  */
 class MaskingConverterTest {

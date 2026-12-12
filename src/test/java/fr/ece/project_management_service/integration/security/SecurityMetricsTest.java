@@ -30,10 +30,9 @@ import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
 
 /**
- * Métriques Micrometer des appels de décision (SEC-INT-NF-002 / NF-008) : comptage par issue
- * (ALLOW/DENY/UNAVAILABLE), distinction des expirations de délai, et exposition de la latence en
- * p50/p95/p99 (percentiles déclarés par {@code management.metrics.distribution.percentiles} et
- * exposés via Actuator).
+ * Métriques Micrometer des appels de décision : comptage par issue (ALLOW/DENY/UNAVAILABLE),
+ * distinction des expirations de délai, et exposition de la latence en p50/p95/p99 (percentiles
+ * déclarés par {@code management.metrics.distribution.percentiles} et exposés via Actuator).
  */
 class SecurityMetricsTest {
 

@@ -6,7 +6,7 @@ import org.springframework.http.HttpStatus;
  * Codes d'erreur métier applicatifs du PMS.
  *
  * <p>Chaque code porte le statut HTTP associé. Le format de réponse est unique et défini par {@link
- * ApiError} (voir BP-014 / PMS-NFR-003).
+ * ApiError}.
  */
 public enum ErrorCode {
   VALIDATION_ERROR(HttpStatus.BAD_REQUEST),

@@ -19,7 +19,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Calcul de l'écart budget prévu / consommation réelle — implémentation <strong>provisoire et
- * remplaçable</strong> (OQ-008).
+ * remplaçable</strong>.
  *
  * <p>Règle retenue par défaut : agrégation par <strong>devise</strong> ; {@code variance =
  * budgetTotal − actualCostTotal} (coûts <strong>réalisés</strong> uniquement). Les coûts planifiés

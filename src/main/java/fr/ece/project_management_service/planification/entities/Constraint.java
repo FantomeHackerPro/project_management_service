@@ -16,11 +16,11 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
 /**
- * Contrainte de dates pesant sur une activité (PMS-PLAN-006, DB_MODEL.md §3.12).
+ * Contrainte de dates pesant sur une activité.
  *
  * <p>La table est nommée {@code date_constraint} (et non {@code constraint}, mot réservé SQL). La
- * sémantique exacte des types est provisoire (OQ-006) ; {@code parameters} porte des réglages
- * libres (JSONB).
+ * sémantique exacte des types est provisoire ; {@code parameters} porte des réglages libres
+ * (JSONB).
  */
 @Getter
 @Setter

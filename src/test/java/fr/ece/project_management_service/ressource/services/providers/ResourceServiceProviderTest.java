@@ -29,7 +29,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/** Règles métier du provider de ressources (PMS-RES-001). */
+/** Règles métier du provider de ressources. */
 @ExtendWith(MockitoExtension.class)
 class ResourceServiceProviderTest {
 

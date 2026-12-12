@@ -6,13 +6,13 @@ spring:
   jpa:
     show-sql: false
 
-# TLS terminé en amont (ingress/LB) : le protocole réel est lu dans X-Forwarded-Proto (SEC-012).
+# TLS terminé en amont (ingress/LB) : le protocole réel est lu dans X-Forwarded-Proto.
 server:
   forward-headers-strategy: framework
 
 app:
   security:
-    # HTTPS exigé hors local (SEC-012) : toute requête non sécurisée est redirigée.
+    # HTTPS exigé hors local : toute requête non sécurisée est redirigée.
     require-https: true
 
 logging:

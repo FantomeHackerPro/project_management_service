@@ -3,13 +3,12 @@ package fr.ece.project_management_service.finance.dtos.response;
 import java.math.BigDecimal;
 
 /**
- * Écart prévu/réalisé agrégé par devise (PMS-FIN-004).
+ * Écart prévu/réalisé agrégé par devise.
  *
- * <p>Règle retenue par défaut (OQ-008) : {@code variance = budgetTotal − actualCostTotal}, soit
- * l'écart entre le total des enveloppes budgétaires et la consommation <strong>réelle</strong>
- * (coûts non planifiés). Un écart négatif signale un dépassement. Les règles exactes de devise,
- * précision et arrondi restent à valider (OQ-008) et sont isolées derrière {@code
- * MoneyRoundingPolicy}.
+ * <p>Règle retenue par défaut : {@code variance = budgetTotal − actualCostTotal}, soit l'écart
+ * entre le total des enveloppes budgétaires et la consommation <strong>réelle</strong> (coûts non
+ * planifiés). Un écart négatif signale un dépassement. Les règles exactes de devise, précision et
+ * arrondi restent à valider et sont isolées derrière {@code MoneyRoundingPolicy}.
  *
  * @param currency code devise ISO 4217 regroupant les montants
  * @param budgetTotal somme des enveloppes budgétaires de la devise

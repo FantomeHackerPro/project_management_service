@@ -5,10 +5,10 @@ import java.time.Instant;
 import java.util.UUID;
 
 /**
- * Représentation exposée d'une invitation (PMS-ORG-003/004).
+ * Représentation exposée d'une invitation.
  *
  * <p>Aucun jeton d'invitation (ni clair ni empreinte) n'est exposé : seule l'empreinte est
- * persistée et reste interne (SEC-014).
+ * persistée et reste interne.
  */
 public record OrganizationInvitationResponse(
     UUID id,

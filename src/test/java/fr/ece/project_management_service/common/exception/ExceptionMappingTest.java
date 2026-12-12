@@ -12,7 +12,7 @@ import org.springframework.mock.web.MockHttpServletRequest;
 
 /**
  * Vérifie la traduction des exceptions métier transverses en réponses HTTP via l'advice de {@code
- * configs} (BP-019).
+ * configs}.
  */
 class ExceptionMappingTest {
 

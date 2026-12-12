@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/** API REST de l'avancement effectif des activités — PMS-EXEC-003. */
+/** API REST de l'avancement effectif des activités. */
 @RestController
 @RequestMapping(
     path = "/api/v1/projects/{projectId}/progress",

@@ -8,7 +8,7 @@ import java.time.Duration;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 
-/** Binding des propriétés d'intégration et application de valeurs par défaut sûres (BP-041/042). */
+/** Binding des propriétés d'intégration et application de valeurs par défaut sûres. */
 class IntegrationPropertiesTest {
 
   private final ApplicationContextRunner runner =

@@ -9,7 +9,7 @@ import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 import tools.jackson.databind.ObjectMapper;
 
-/** Rejet des corps de requête surdimensionnés en 413 (plan L1 / BP-020). */
+/** Rejet des corps de requête surdimensionnés en 413. */
 class PayloadSizeLimitFilterTest {
 
   private static final long MAX = 10L;

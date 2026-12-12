@@ -10,7 +10,7 @@ import java.util.UUID;
 import org.springframework.stereotype.Component;
 
 /**
- * Stratégie de progression parente <strong>par défaut</strong> (OQ-009, remplaçable).
+ * Stratégie de progression parente <strong>par défaut</strong>, remplaçable.
  *
  * <p>Règle provisoire : la progression effective d'une <strong>feuille</strong> est sa progression
  * réelle (0 si non renseignée) ; celle d'un <strong>parent</strong> est la moyenne <strong>pondérée

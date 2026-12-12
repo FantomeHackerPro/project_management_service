@@ -9,7 +9,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * Configuration de la documentation OpenAPI (PMS-NFR-002 / BP-016).
+ * Configuration de la documentation OpenAPI.
  *
  * <p>Déclare le schéma d'authentification {@code bearer-jwt} (Resource Server Keycloak) appliqué
  * par défaut à toutes les opérations.

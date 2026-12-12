@@ -6,13 +6,12 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Stratégie de calcul de la progression effective des activités parentes (PMS-EXEC-003).
+ * Stratégie de calcul de la progression effective des activités parentes.
  *
- * <p>La règle d'agrégation exacte n'est pas spécifiée par le PRD (<strong>OQ-009</strong>) : cette
- * interface isole l'implémentation provisoire (par défaut {@code DurationWeightedProgressStrategy})
- * afin de pouvoir la remplacer sans impacter les services. La stratégie est une <strong>fonction
- * pure</strong> : elle ne persiste rien et ne lit aucune donnée (le provider lui fournit un {@link
- * Input}).
+ * <p>La règle d'agrégation exacte n'étant pas encore figée, cette interface isole l'implémentation
+ * provisoire (par défaut {@code DurationWeightedProgressStrategy}) afin de pouvoir la remplacer
+ * sans impacter les services. La stratégie est une <strong>fonction pure</strong> : elle ne
+ * persiste rien et ne lit aucune donnée (le provider lui fournit un {@link Input}).
  */
 public interface ProgressStrategy {
 

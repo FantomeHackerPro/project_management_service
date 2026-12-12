@@ -16,7 +16,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
- * Filtre de corrélation (BP-036).
+ * Filtre de corrélation.
  *
  * <p>Lit l'en-tête de corrélation entrant, le valide (protection contre l'injection dans les logs),
  * ou en génère un nouveau. L'identifiant est placé dans le MDC pour toute la durée de la requête,

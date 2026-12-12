@@ -1,11 +1,8 @@
--- V9 — Module execution : mise à jour d'avancement / exécution. Voir DB_MODEL.md §3.20.
+-- V9 — Module execution : mise à jour d'avancement / exécution.
 -- Colonnes techniques communes : created_at/updated_at/created_by/updated_by/version/deleted_at.
 --
--- Numérotation : DB_MODEL.md indique « V8__execution.sql » à titre *indicatif*. La suite
--- séquentielle continue à V9 (V8 = finance). **Numérotation = ordre de construction**.
---
--- Règles : données RÉELLES distinctes des planifiées (CON-004), historique conservé
--- (PMS-EXEC-004). Aucune notion de simulation (CON-006).
+-- Règles : données RÉELLES distinctes des planifiées, historique conservé. Aucune notion de
+-- simulation.
 
 CREATE TABLE execution_update (
     id             uuid          PRIMARY KEY DEFAULT gen_random_uuid(),

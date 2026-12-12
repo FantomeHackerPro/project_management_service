@@ -6,21 +6,21 @@ import fr.ece.project_management_service.wbs.dtos.request.MilestoneUpdateRequest
 import fr.ece.project_management_service.wbs.dtos.response.MilestoneResponse;
 import java.util.UUID;
 
-/** Contrat de gestion des jalons d'un projet (PMS-WBS-003). */
+/** Contrat de gestion des jalons d'un projet. */
 public interface MilestoneService {
 
-  /** Crée un jalon dans un projet (PMS-WBS-003). */
+  /** Crée un jalon dans un projet. */
   MilestoneResponse create(UUID projectId, MilestoneCreateRequest request);
 
-  /** Consulte un jalon d'un projet (PMS-WBS-003). */
+  /** Consulte un jalon d'un projet. */
   MilestoneResponse get(UUID projectId, UUID milestoneId);
 
   /** Liste les jalons d'un projet (ordre chronologique). */
   PageResponse<MilestoneResponse> list(UUID projectId, Integer page, Integer size, String sort);
 
-  /** Modifie un jalon (PMS-WBS-003). */
+  /** Modifie un jalon. */
   MilestoneResponse update(UUID projectId, UUID milestoneId, MilestoneUpdateRequest request);
 
-  /** Supprime logiquement un jalon (BP-027). */
+  /** Supprime logiquement un jalon. */
   void delete(UUID projectId, UUID milestoneId);
 }

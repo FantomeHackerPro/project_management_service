@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 
-/** Bornes de pagination et liste blanche de tri (BP-013). */
+/** Bornes de pagination et liste blanche de tri. */
 class PagingSupportTest {
 
   private static final Set<String> ALLOWED = Set.of("name", "createdAt");

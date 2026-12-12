@@ -10,16 +10,15 @@ import org.springframework.web.client.RestClient;
 
 /**
  * Implémentation réelle du client Identity : appel REST sortant avec identité de service (Client
- * Credentials) et résilience (Resilience4j) — KCB-006/009, SEC-020/023, BP-040.
+ * Credentials) et résilience (Resilience4j).
  *
  * <p><strong>Fail closed</strong> : toute exception ou réponse invalide produit un profil de statut
  * {@link AspenAccountStatus#UNKNOWN} (refus des opérations protégées). Aucun jeton n'est
  * journalisé.
  *
- * <p>L'identifiant de corrélation de la requête courante est propagé à l'appel sortant (BP-036 /
- * KC-PM-011).
+ * <p>L'identifiant de corrélation de la requête courante est propagé à l'appel sortant.
  *
- * <p>Le contrat REST/JSON reste provisoire (CON-008 / OQ-002) : chemin paramétré par {@code
+ * <p>Le contrat REST/JSON reste provisoire : chemin paramétré par {@code
  * app.integration.identity.profile-path}.
  */
 public class RestIdentityClient implements IdentityClient {
@@ -59,13 +58,13 @@ public class RestIdentityClient implements IdentityClient {
                       .retrieve()
                       .body(IdentityProfile.class));
       if (profile == null || profile.userId() == null) {
-        LOG.warn("Réponse Identity invalide : statut indéterminé (fail closed, SEC-023).");
+        LOG.warn("Réponse Identity invalide : statut indéterminé (fail closed).");
         return IdentityProfile.unknown(userId);
       }
       return profile;
     } catch (RuntimeException exception) {
       LOG.warn(
-          "Identity indisponible ou réponse illisible : statut indéterminé (fail closed, SEC-023) : {}",
+          "Identity indisponible ou réponse illisible : statut indéterminé (fail closed) : {}",
           exception.getMessage());
       return IdentityProfile.unknown(userId);
     }

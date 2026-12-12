@@ -23,7 +23,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Implémentation du contrat {@link ResourceAssignmentService} (PMS-RES-002). */
+/** Implémentation du contrat {@link ResourceAssignmentService}. */
 @Service
 @Transactional
 public class ResourceAssignmentServiceProvider implements ResourceAssignmentService {

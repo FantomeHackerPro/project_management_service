@@ -10,11 +10,11 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * Jalon d'un projet (PMS-WBS-003, DB_MODEL.md §3.8).
+ * Jalon d'un projet.
  *
  * <p>Modèle retenu : <strong>table dédiée</strong> plutôt qu'un élément WBS de durée nulle (modèle
- * à valider — OPEN_QUESTIONS). Un jalon est daté et peut référence l'élément WBS auquel il se
- * rattache ({@code workItemId}, nullable).
+ * à valider). Un jalon est daté et peut référencer l'élément WBS auquel il se rattache ({@code
+ * workItemId}, nullable).
  */
 @Getter
 @Setter

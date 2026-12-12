@@ -3,9 +3,9 @@ package fr.ece.project_management_service.finance.money;
 import java.math.BigDecimal;
 
 /**
- * Politique monétaire (devise/précision/arrondi) du module {@code finance} — PMS-FIN-005.
+ * Politique monétaire (devise/précision/arrondi) du module {@code finance}.
  *
- * <p>Les règles exactes de devise, précision et arrondi ne sont pas encore validées (OQ-008) :
+ * <p>Les règles exactes de devise, précision et arrondi ne sont pas encore validées :
  * l'implémentation par défaut est donc isolée derrière cette interface <strong>remplaçable</strong>
  * (arrondi <em>half-up</em> à 2 décimales). Toute évolution des règles métier monétaires se fait en
  * fournissant une autre implémentation, sans impacter les services appelants.

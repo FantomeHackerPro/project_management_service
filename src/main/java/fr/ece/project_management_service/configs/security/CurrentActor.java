@@ -10,9 +10,9 @@ import org.springframework.stereotype.Component;
  * Accès à l'identifiant de l'acteur authentifié (claim {@code sub} du jeton Keycloak).
  *
  * <p>Le PMS étant un Resource Server, l'identité de l'acteur provient exclusivement du jeton validé
- * par la chaîne de sécurité (KCB-004). Ce composant n'a aucune logique métier : il ne fait que
- * restituer l'identifiant externe de l'acteur courant, réutilisé par les providers pour les
- * contrôles d'isolation (SEC-016/017).
+ * par la chaîne de sécurité. Ce composant n'a aucune logique métier : il ne fait que restituer
+ * l'identifiant externe de l'acteur courant, réutilisé par les providers pour les contrôles
+ * d'isolation.
  */
 @Component
 public class CurrentActor {

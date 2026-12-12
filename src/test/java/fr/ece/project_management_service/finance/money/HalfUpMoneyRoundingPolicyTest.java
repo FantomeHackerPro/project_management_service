@@ -6,7 +6,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import java.math.BigDecimal;
 import org.junit.jupiter.api.Test;
 
-/** Règles monétaires par défaut — arrondi half-up à 2 décimales (PMS-FIN-005, OQ-008). */
+/** Règles monétaires par défaut — arrondi half-up à 2 décimales. */
 class HalfUpMoneyRoundingPolicyTest {
 
   private final HalfUpMoneyRoundingPolicy policy = new HalfUpMoneyRoundingPolicy();

@@ -24,12 +24,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Implémentation du contrat {@link ScheduleViewService} (PMS-REP-002/003).
+ * Implémentation du contrat {@link ScheduleViewService}.
  *
  * <p>La vue combine les données planifiées ({@code wbs}) et réelles ({@code execution}). Les
  * filtres (statut WBS, type) sont appliqués <strong>après</strong> la vérification d'accès et ne
- * portent que sur les activités du projet autorisé : ils ne peuvent pas élargir le périmètre
- * (PMS-REP-003).
+ * portent que sur les activités du projet autorisé : ils ne peuvent pas élargir le périmètre.
  */
 @Service
 @Transactional(readOnly = true)

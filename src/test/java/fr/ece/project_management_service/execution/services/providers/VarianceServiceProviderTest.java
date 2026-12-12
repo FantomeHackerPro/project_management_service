@@ -22,7 +22,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/** Calcul des écarts planifié/réel (PMS-EXEC-005). */
+/** Calcul des écarts entre dates planifiées et dates réelles. */
 @ExtendWith(MockitoExtension.class)
 class VarianceServiceProviderTest {
 

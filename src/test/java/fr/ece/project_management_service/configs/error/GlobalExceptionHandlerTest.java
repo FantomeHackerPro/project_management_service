@@ -8,7 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.mock.web.MockHttpServletRequest;
 
-/** Traduction des exceptions en {@link ApiError} (BP-014 / BP-018 / BP-020). */
+/** Traduction des exceptions en réponse {@link ApiError}. */
 class GlobalExceptionHandlerTest {
 
   private final GlobalExceptionHandler handler = new GlobalExceptionHandler();

@@ -16,13 +16,13 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Component;
 
 /**
- * Garde d'autorisation locale du module {@code finance} (SEC-016/017, CON-003).
+ * Garde d'autorisation locale du module {@code finance}.
  *
  * <p>Le périmètre projet est vérifié <strong>exclusivement</strong> via le contrat inter-modules
  * {@link ProjectService} ({@code isAccessible}), l'existence des activités via {@link
  * WorkItemService} (module {@code wbs}) et celle des ressources via {@link ResourceService} (module
- * {@code ressource}), jamais par accès direct aux repositories de ces modules (ARC-012). Tout
- * budget ou coût d'un autre projet est traité comme <strong>introuvable</strong> (404, anti-IDOR).
+ * {@code ressource}), jamais par accès direct aux repositories de ces modules. Tout budget ou coût
+ * d'un autre projet est traité comme <strong>introuvable</strong> (404, anti-IDOR).
  */
 @Component
 public class FinanceAuthorization {
@@ -58,8 +58,8 @@ public class FinanceAuthorization {
   }
 
   /**
-   * Maillons 1 et 2 de la chaîne d'autorisation (statut du compte ASPEN puis décision Security —
-   * KC-PM-005/007) pour une opération du module {@code finance}.
+   * Maillons 1 et 2 de la chaîne d'autorisation (statut du compte ASPEN puis décision Security)
+   * pour une opération du module {@code finance}.
    *
    * <p>Le maillon 3 (accès projet) est porté par {@link #requireProjectAccess}, appliqué
    * <strong>après</strong> cet appel.

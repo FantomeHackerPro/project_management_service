@@ -28,7 +28,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Implémentation du contrat {@link ProjectService} (PMS-PRJ-001..005). */
+/** Implémentation du contrat {@link ProjectService}. */
 @Service
 @Transactional
 public class ProjectServiceProvider implements ProjectService {
@@ -182,7 +182,7 @@ public class ProjectServiceProvider implements ProjectService {
     return mapper.toResponse(saved);
   }
 
-  /** Journalise l'opération sensible dans la piste d'audit (CON-005, PMS §11). */
+  /** Journalise l'opération sensible dans la piste d'audit. */
   private void publish(
       String actor, AuditAction action, Project project, Map<String, Object> summary) {
     auditPublisher.publish(
@@ -197,9 +197,9 @@ public class ProjectServiceProvider implements ProjectService {
   }
 
   /**
-   * Un projet ne peut être créé que par un acteur rattaché à l'organisation (Owner ou membre actif
-   * — PMS-PRJ-001 / PMS-ORG-008). Le contrôle passe par le contrat inter-modules {@link
-   * OrganizationService} (aucun accès aux repositories d'{@code organisation}).
+   * Un projet ne peut être créé que par un acteur rattaché à l'organisation (Owner ou membre
+   * actif). Le contrôle passe par le contrat inter-modules {@link OrganizationService} (aucun accès
+   * aux repositories d'{@code organisation}).
    */
   private void requireOrganizationAffiliation(UUID organizationId, String actor) {
     if (!organizationService.isOwner(organizationId, actor)

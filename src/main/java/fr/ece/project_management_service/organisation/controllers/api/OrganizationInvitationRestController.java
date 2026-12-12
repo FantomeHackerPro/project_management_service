@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/** API REST des invitations d'organisation (PMS-ORG-003/004). */
+/** API REST des invitations d'organisation. */
 @RestController
 @RequestMapping(
     path = "/api/v1/organizations/{organizationId}/invitations",

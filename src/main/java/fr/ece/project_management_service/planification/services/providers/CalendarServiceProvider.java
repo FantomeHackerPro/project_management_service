@@ -29,7 +29,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Implémentation du contrat {@link CalendarService} (PMS-PLAN-004/005).
+ * Implémentation du contrat {@link CalendarService}.
  *
  * <p>Supporte les trois catégories de calendriers (projet, équipe, ressource) et les exceptions de
  * période associées.

@@ -4,7 +4,7 @@ import fr.ece.project_management_service.wbs.dtos.response.MilestoneResponse;
 import fr.ece.project_management_service.wbs.entities.Milestone;
 import org.mapstruct.Mapper;
 
-/** Mapper entité → DTO d'un jalon (ARC-014). Aucune logique métier. */
+/** Mapper entité → DTO d'un jalon. Aucune logique métier. */
 @Mapper(componentModel = "spring")
 public interface MilestoneMapper {
 

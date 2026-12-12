@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/** API REST des exceptions de surcharge confirmées — PMS-RES-006. */
+/** API REST des exceptions de surcharge confirmées. */
 @RestController
 @RequestMapping(
     path = "/api/v1/projects/{projectId}/overload-exceptions",

@@ -4,7 +4,7 @@ import fr.ece.project_management_service.planification.dtos.response.CalendarExc
 import fr.ece.project_management_service.planification.entities.CalendarException;
 import org.mapstruct.Mapper;
 
-/** Mapper entité → DTO d'une exception de calendrier (ARC-014). */
+/** Mapper entité → DTO d'une exception de calendrier. */
 @Mapper(componentModel = "spring")
 public interface CalendarExceptionMapper {
 

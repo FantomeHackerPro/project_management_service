@@ -29,7 +29,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.access.AccessDeniedException;
 
-/** Vues de suivi et filtres non contournants du provider de reporting (PMS-REP-002/003). */
+/** Vues de suivi et filtres non contournants du provider de reporting. */
 @ExtendWith(MockitoExtension.class)
 class ScheduleViewServiceProviderTest {
 

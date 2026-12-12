@@ -5,12 +5,12 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Contrat de détection des conflits de charge (PMS-RES-004/005).
+ * Contrat de détection des conflits de charge.
  *
- * <p>Les formules exactes de charge/unités/capacité restent à valider (OQ-007) : l'implémentation
- * est donc isolée derrière cette interface <strong>remplaçable</strong>. La détection est
- * <strong>non destructive</strong> (aucune affectation n'est modifiée) et les pistes de résolution
- * sont explicables ; leur application reste soumise à validation explicite (PMS-RES-006).
+ * <p>Les formules exactes de charge/unités/capacité restent à valider : l'implémentation est donc
+ * isolée derrière cette interface <strong>remplaçable</strong>. La détection est <strong>non
+ * destructive</strong> (aucune affectation n'est modifiée) et les pistes de résolution sont
+ * explicables ; leur application reste soumise à validation explicite.
  */
 public interface LoadConflictService {
 

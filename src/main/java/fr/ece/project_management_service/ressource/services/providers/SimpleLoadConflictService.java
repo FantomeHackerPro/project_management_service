@@ -16,17 +16,16 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Détection de conflits de charge — implémentation <strong>provisoire et remplaçable</strong>
- * (OQ-007).
+ * Détection de conflits de charge — implémentation <strong>provisoire et remplaçable</strong>.
  *
  * <p>Règle retenue par défaut : pour une ressource dont la capacité est renseignée, on compare le
  * total des unités affectées à cette capacité ; si le total la dépasse, la ressource est en
  * surcharge sur la période couverte par ses affectations. La disponibilité ({@code availability})
- * est persistée mais ses modalités d'application restent à valider (OQ-007) : elles sont isolées
- * ici, derrière l'interface {@link LoadConflictService}, sans impacter les services appelants.
+ * est persistée mais ses modalités d'application restent à valider : elles sont isolées ici,
+ * derrière l'interface {@link LoadConflictService}, sans impacter les services appelants.
  *
  * <p>La détection est <strong>non destructive</strong> : aucune affectation n'est modifiée ; seules
- * des pistes de résolution explicables sont proposées (PMS-RES-004/005).
+ * des pistes de résolution explicables sont proposées.
  */
 @Service
 @Transactional(readOnly = true)
@@ -99,7 +98,7 @@ public class SimpleLoadConflictService implements LoadConflictService {
 
   /**
    * Capacité effective retenue pour le contrôle de charge. Point de remplacement : l'application de
-   * la disponibilité ({@code availability}) sera affinée ici (OQ-007).
+   * la disponibilité ({@code availability}) sera affinée ici.
    */
   private BigDecimal effectiveCapacity(Resource resource) {
     return resource.getCapacity();

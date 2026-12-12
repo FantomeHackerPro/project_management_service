@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-/** API REST des écarts planification/exécution — PMS-EXEC-005. */
+/** API REST des écarts planification/exécution. */
 @RestController
 @RequestMapping(
     path = "/api/v1/projects/{projectId}/variances",

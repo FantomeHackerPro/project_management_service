@@ -6,21 +6,21 @@ import fr.ece.project_management_service.planification.dtos.request.ConstraintUp
 import fr.ece.project_management_service.planification.dtos.response.ConstraintResponse;
 import java.util.UUID;
 
-/** Contrat de gestion des contraintes de dates pesant sur les activités (PMS-PLAN-006). */
+/** Contrat de gestion des contraintes de dates pesant sur les activités. */
 public interface ConstraintService {
 
-  /** Crée une contrainte sur une activité d'un projet (PMS-PLAN-006). */
+  /** Crée une contrainte sur une activité d'un projet. */
   ConstraintResponse create(UUID projectId, ConstraintCreateRequest request);
 
-  /** Consulte une contrainte d'un projet (PMS-PLAN-006). */
+  /** Consulte une contrainte d'un projet. */
   ConstraintResponse get(UUID projectId, UUID constraintId);
 
-  /** Liste les contraintes d'un projet (PMS-PLAN-006). */
+  /** Liste les contraintes d'un projet. */
   PageResponse<ConstraintResponse> list(UUID projectId, Integer page, Integer size, String sort);
 
-  /** Modifie une contrainte (PMS-PLAN-006). */
+  /** Modifie une contrainte. */
   ConstraintResponse update(UUID projectId, UUID constraintId, ConstraintUpdateRequest request);
 
-  /** Supprime logiquement une contrainte (BP-027). */
+  /** Supprime logiquement une contrainte. */
   void delete(UUID projectId, UUID constraintId);
 }

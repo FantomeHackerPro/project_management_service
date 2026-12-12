@@ -8,7 +8,7 @@ import java.math.BigDecimal;
 import java.util.Map;
 import java.util.UUID;
 
-/** Mise à jour d'une ressource (PMS-RES-001). Le périmètre projet n'est pas modifiable. */
+/** Mise à jour d'une ressource. Le périmètre projet n'est pas modifiable. */
 public record ResourceUpdateRequest(
     @NotNull(message = "Le type de ressource est obligatoire.") ResourceType type,
     @NotBlank(message = "Le nom de la ressource est obligatoire.")

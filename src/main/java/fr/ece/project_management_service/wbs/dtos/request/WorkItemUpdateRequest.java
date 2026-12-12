@@ -9,7 +9,7 @@ import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 import java.time.Instant;
 
-/** Modification des attributs d'un élément WBS (PMS-WBS-002). Le parent n'est pas modifié ici. */
+/** Modification des attributs d'un élément WBS. Le parent n'est pas modifié ici. */
 public record WorkItemUpdateRequest(
     @NotNull(message = "Le type d'élément WBS est obligatoire.") WorkItemType type,
     @NotBlank(message = "Le nom est obligatoire.")

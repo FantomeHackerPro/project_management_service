@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Résultat d'un recalcul de planification (PMS-PLAN-007/009).
+ * Résultat d'un recalcul de planification.
  *
  * <p>Renvoie le nombre d'activités dont les dates ont été modifiées, le <strong>chemin
  * critique</strong> recalculé (identifiants d'éléments WBS) et d'éventuels avertissements

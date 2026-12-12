@@ -10,7 +10,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
 import org.junit.jupiter.api.Test;
 
-/** Politique de résilience des appels sortants : retry + circuit breaker (BP-040 / PMS-NFR-006). */
+/** Politique de résilience des appels sortants : retry + circuit breaker. */
 class ResilienceExecutorTest {
 
   private static IntegrationProperties.Resilience resilience(

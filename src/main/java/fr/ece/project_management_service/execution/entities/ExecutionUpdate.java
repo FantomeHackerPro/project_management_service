@@ -14,12 +14,11 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * Mise à jour d'avancement / exécution d'une activité (PMS-EXEC-001/002/004, DB_MODEL.md §3.20).
+ * Mise à jour d'avancement / exécution d'une activité.
  *
  * <p>Porte uniquement des données <strong>réelles</strong> (progression, statut d'exécution, dates
- * réelles de début/fin), distinctes des données planifiées conservées par le module {@code wbs}
- * (CON-004). L'entité est <strong>historique</strong> : chaque mise à jour significative est
- * conservée (PMS-EXEC-004).
+ * réelles de début/fin), distinctes des données planifiées conservées par le module {@code wbs}.
+ * L'entité est <strong>historique</strong> : chaque mise à jour significative est conservée.
  */
 @Getter
 @Setter

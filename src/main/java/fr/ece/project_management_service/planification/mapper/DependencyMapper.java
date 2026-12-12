@@ -4,7 +4,7 @@ import fr.ece.project_management_service.planification.dtos.response.DependencyR
 import fr.ece.project_management_service.planification.entities.Dependency;
 import org.mapstruct.Mapper;
 
-/** Mapper entité → DTO d'une dépendance (ARC-014). */
+/** Mapper entité → DTO d'une dépendance. */
 @Mapper(componentModel = "spring")
 public interface DependencyMapper {
 

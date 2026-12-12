@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/** API REST des coûts planifiés/réalisés d'un projet — PMS-FIN-002/003. */
+/** API REST des coûts planifiés/réalisés d'un projet. */
 @RestController
 @RequestMapping(
     path = "/api/v1/projects/{projectId}/costs",

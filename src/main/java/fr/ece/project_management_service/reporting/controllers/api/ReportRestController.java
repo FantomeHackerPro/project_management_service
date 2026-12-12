@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-/** API REST des indicateurs et vues de reporting — PMS-REP-001/002/003. */
+/** API REST des indicateurs et vues de reporting. */
 @RestController
 @RequestMapping(
     path = "/api/v1/projects/{projectId}/reports",

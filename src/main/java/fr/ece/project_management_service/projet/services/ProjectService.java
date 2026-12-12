@@ -7,38 +7,38 @@ import fr.ece.project_management_service.projet.dtos.response.ProjectResponse;
 import java.util.UUID;
 
 /**
- * Contrat de gestion des projets (PMS-PRJ-001..005).
+ * Contrat de gestion des projets.
  *
  * <p>Cette interface est également le <strong>contrat inter-modules</strong> : les modules
  * postérieurs ({@code wbs}, {@code planification}, …) s'y réfèrent pour vérifier le périmètre
- * d'accès d'un projet, sans jamais accéder à ses repositories (ARC-012).
+ * d'accès d'un projet, sans jamais accéder à ses repositories.
  */
 public interface ProjectService {
 
-  /** Crée un projet au sein d'une organisation ; l'acteur en devient le créateur (PMS-PRJ-001). */
+  /** Crée un projet au sein d'une organisation ; l'acteur en devient le créateur. */
   ProjectResponse create(ProjectCreateRequest request);
 
-  /** Consulte un projet visible par l'acteur (PMS-PRJ-002). */
+  /** Consulte un projet visible par l'acteur. */
   ProjectResponse get(UUID projectId);
 
-  /** Modifie les métadonnées d'un projet (créateur — PMS-PRJ-003). */
+  /** Modifie les métadonnées d'un projet (créateur). */
   ProjectResponse update(UUID projectId, ProjectUpdateRequest request);
 
-  /** Archive un projet (créateur — PMS-PRJ-004). */
+  /** Archive un projet (créateur). */
   ProjectResponse archive(UUID projectId);
 
-  /** Restaure un projet archivé (créateur — PMS-PRJ-004). */
+  /** Restaure un projet archivé (créateur). */
   ProjectResponse restore(UUID projectId);
 
-  /** Supprime logiquement un projet (créateur — PMS-PRJ-005 / BP-027). */
+  /** Supprime logiquement un projet (créateur). */
   void delete(UUID projectId);
 
   /** Liste les projets visibles par l'acteur (créateur ou membre actif). */
   PageResponse<ProjectResponse> listVisible(Integer page, Integer size, String sort);
 
-  /** L'utilisateur est-il le créateur du projet ? (contrat inter-modules — PMS-PRJ-007). */
+  /** L'utilisateur est-il le créateur du projet ? (contrat inter-modules). */
   boolean isCreator(UUID projectId, String userId);
 
-  /** L'utilisateur peut-il accéder au projet ? (contrat inter-modules — PMS-PRJ-002). */
+  /** L'utilisateur peut-il accéder au projet ? (contrat inter-modules). */
   boolean isAccessible(UUID projectId, String userId);
 }

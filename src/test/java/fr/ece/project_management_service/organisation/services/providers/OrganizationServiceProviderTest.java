@@ -32,7 +32,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.access.AccessDeniedException;
 
-/** Règles métier du provider d'organisation (PMS-ORG-001/002). */
+/** Règles métier du provider d'organisation. */
 @ExtendWith(MockitoExtension.class)
 class OrganizationServiceProviderTest {
 

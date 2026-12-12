@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
 
-/** Représentation exposée d'un élément WBS (jamais l'entité JPA — BP-003). */
+/** Représentation exposée d'un élément WBS, jamais l'entité JPA. */
 public record WorkItemResponse(
     UUID id,
     UUID projectId,

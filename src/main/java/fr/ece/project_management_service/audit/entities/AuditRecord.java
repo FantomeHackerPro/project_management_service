@@ -19,12 +19,11 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
 /**
- * Entrée de la piste d'audit (table {@code audit_record}, DB_MODEL.md §3.21, CON-005).
+ * Entrée de la piste d'audit (table {@code audit_record}).
  *
  * <p>La table est <strong>append-only</strong> : elle ne porte que la colonne technique {@code
  * created_at} (pas de {@code updated_at}/{@code version}/{@code deleted_at}) et n'étend donc pas
- * {@code AbstractAuditedEntity}. Aucun secret ni jeton n'est stocké dans {@code change_summary}
- * (SEC-014).
+ * {@code AbstractAuditedEntity}. Aucun secret ni jeton n'est stocké dans {@code change_summary}.
  */
 @Getter
 @Setter
@@ -51,7 +50,7 @@ public class AuditRecord {
   @Column(name = "resource_id", length = 64)
   private String resourceId;
 
-  /** Portée organisation (facultative, sans FK — PAS de jointure interservices, PMS §9). */
+  /** Portée organisation (facultative, sans FK — PAS de jointure interservices). */
   @Column(name = "organization_id")
   private UUID organizationId;
 
@@ -59,11 +58,11 @@ public class AuditRecord {
   @Column(name = "project_id")
   private UUID projectId;
 
-  /** Identifiant de corrélation de la requête (BP-036). */
+  /** Identifiant de corrélation de la requête. */
   @Column(name = "correlation_id", length = 64)
   private String correlationId;
 
-  /** Résumé des changements, sans secret/token (SEC-014). */
+  /** Résumé des changements, sans secret/token. */
   @JdbcTypeCode(SqlTypes.JSON)
   @Column(name = "change_summary", columnDefinition = "jsonb")
   private Map<String, Object> changeSummary;

@@ -29,7 +29,7 @@ import org.springframework.security.access.AccessDeniedException;
 
 /**
  * Chaîne d'autorisation métier : statut du compte ASPEN, identité acteur, décision Security et fail
- * closed (KC-PM-005/007, SEC-INT-F-004 à F-008).
+ * closed.
  */
 @ExtendWith(MockitoExtension.class)
 class AuthorizationServiceProviderTest {
@@ -114,7 +114,7 @@ class AuthorizationServiceProviderTest {
         ArgumentCaptor.forClass(AuthorizationDecisionRequest.class);
     verify(securityServiceClient).decide(captor.capture());
     AuthorizationDecisionRequest request = captor.getValue();
-    // KC-PM-002 / OPEN-01 : Security reçoit l'identifiant métier ASPEN, pas le `sub`.
+    // Security reçoit l'identifiant métier ASPEN, pas le `sub`.
     assertThat(request.actorId()).isEqualTo("asp-uuid-1");
     assertThat(request.action()).isEqualTo("organization.update");
     assertThat(request.resourceType()).isEqualTo("ORGANIZATION");
@@ -132,7 +132,7 @@ class AuthorizationServiceProviderTest {
     ArgumentCaptor<AuthorizationDecisionRequest> captor =
         ArgumentCaptor.forClass(AuthorizationDecisionRequest.class);
     verify(securityServiceClient).decide(captor.capture());
-    // Contrat Identity provisoire (OQ-002 / OQ-B / OQ-C) : repli documenté sur le `sub`.
+    // Contrat Identity provisoire : repli documenté sur le `sub`.
     assertThat(captor.getValue().actorId()).isEqualTo("alice");
   }
 

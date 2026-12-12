@@ -23,12 +23,12 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
 
 /**
- * Configuration de sécurité du PMS (SEC-001..015).
+ * Configuration de sécurité du PMS.
  *
  * <p>Le PMS est un <strong>Resource Server</strong> : il valide localement les access tokens
  * Keycloak (signature JWKS, algorithme imposé, issuer, audience, expiration) et n'émet jamais de
- * jeton (CON-001 / OQ-021). La chaîne est <strong>sans état</strong>, CSRF désactivé, toutes les
- * routes autres que celles explicitement publiques exigent un jeton valide (SEC-003).
+ * jeton. La chaîne est <strong>sans état</strong>, CSRF désactivé, toutes les routes autres que
+ * celles explicitement publiques exigent un jeton valide.
  */
 @Configuration
 @EnableWebSecurity
@@ -90,7 +90,7 @@ public class SecurityConfig {
                     .authenticationEntryPoint(authenticationEntryPoint)
                     .accessDeniedHandler(accessDeniedHandler));
     if (securityProperties.isRequireHttps()) {
-      // TLS exigé hors local (SEC-012) : un canal non sécurisé est redirigé vers HTTPS.
+      // TLS exigé hors local : un canal non sécurisé est redirigé vers HTTPS.
       http.requiresChannel(channel -> channel.anyRequest().requiresSecure());
     }
     return http.build();
@@ -98,12 +98,11 @@ public class SecurityConfig {
 
   /**
    * Décodeur JWT validant la signature via le JWKS, l'algorithme RS256 imposé, l'émetteur,
-   * l'audience, l'expiration et la présence du claim {@code sub} (KCB-002/003, SEC-010/011,
-   * KC-PM-001).
+   * l'audience, l'expiration et la présence du claim {@code sub}.
    *
    * <p>Le JWKS est résolu paresseusement (au premier jeton), ce qui permet un démarrage sans
    * dépendance à la disponibilité immédiate de Keycloak. En cas d'indisponibilité du JWKS, le jeton
-   * est rejeté (fail closed) : aucune acceptation permissive (KC-PM-001).
+   * est rejeté (fail closed) : aucune acceptation permissive.
    */
   @Bean
   JwtDecoder jwtDecoder(JwtProperties properties) {

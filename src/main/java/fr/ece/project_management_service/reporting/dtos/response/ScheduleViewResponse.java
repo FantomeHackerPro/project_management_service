@@ -4,11 +4,10 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Vue de suivi planifié/réel d'un projet (PMS-REP-002/003).
+ * Vue de suivi planifié/réel d'un projet.
  *
  * <p>Les filtres appliqués (statut, type) ne font que <strong>réduire</strong> un jeu de données
- * déjà restreint au périmètre d'accès du projet : ils ne peuvent pas contourner les autorisations
- * (PMS-REP-003).
+ * déjà restreint au périmètre d'accès du projet : ils ne peuvent pas contourner les autorisations.
  *
  * @param projectId projet concerné
  * @param totalRows nombre de lignes après filtrage

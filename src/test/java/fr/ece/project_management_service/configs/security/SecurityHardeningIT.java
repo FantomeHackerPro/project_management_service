@@ -17,8 +17,8 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
 /**
- * Durcissement du transport et de la surface HTTP (SEC-004 / SEC-012 / SEC-015) : en-têtes de
- * sécurité sur canal sécurisé et CORS restreint aux origines explicitement autorisées.
+ * Durcissement du transport et de la surface HTTP : en-têtes de sécurité sur canal sécurisé et CORS
+ * restreint aux origines explicitement autorisées.
  */
 @SpringBootTest(
     webEnvironment = SpringBootTest.WebEnvironment.MOCK,

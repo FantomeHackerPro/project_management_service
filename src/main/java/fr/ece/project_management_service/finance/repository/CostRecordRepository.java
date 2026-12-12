@@ -8,13 +8,13 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-/** Accès aux coûts planifiés/réalisés d'un projet (PMS-FIN-002/003). */
+/** Accès aux coûts planifiés/réalisés d'un projet. */
 public interface CostRecordRepository extends JpaRepository<CostRecord, UUID> {
 
   Optional<CostRecord> findByIdAndDeletedAtIsNull(UUID id);
 
   Page<CostRecord> findByProjectIdAndDeletedAtIsNull(UUID projectId, Pageable pageable);
 
-  /** Tous les coûts actifs d'un projet (agrégation — PMS-FIN-003/004). */
+  /** Tous les coûts actifs d'un projet (agrégation). */
   List<CostRecord> findByProjectIdAndDeletedAtIsNull(UUID projectId);
 }

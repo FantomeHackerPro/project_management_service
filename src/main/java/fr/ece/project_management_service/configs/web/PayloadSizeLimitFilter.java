@@ -16,7 +16,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import tools.jackson.databind.ObjectMapper;
 
 /**
- * Filtre de limitation de taille des requêtes entrantes (BP-020 / plan L1).
+ * Filtre de limitation de taille des requêtes entrantes.
  *
  * <p>Rejette en {@code 413 Payload Too Large} toute requête dont l'en-tête {@code Content-Length}
  * dépasse la limite configurée, en renvoyant le format d'erreur unique. Les requêtes sans {@code

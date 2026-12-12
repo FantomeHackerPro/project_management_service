@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/** API REST des organisations (PMS-ORG-001/002). Aucune entité JPA n'est exposée (BP-003). */
+/** API REST des organisations. Aucune entité JPA n'est exposée. */
 @RestController
 @RequestMapping(path = "/api/v1/organizations", produces = MediaType.APPLICATION_JSON_VALUE)
 public class OrganizationRestController {

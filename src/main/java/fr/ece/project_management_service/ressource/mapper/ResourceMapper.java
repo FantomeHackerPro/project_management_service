@@ -4,7 +4,7 @@ import fr.ece.project_management_service.ressource.dtos.response.ResourceRespons
 import fr.ece.project_management_service.ressource.entities.Resource;
 import org.mapstruct.Mapper;
 
-/** Mapper entité → DTO d'une ressource (ARC-014). */
+/** Mapper entité → DTO d'une ressource. */
 @Mapper(componentModel = "spring")
 public interface ResourceMapper {
 

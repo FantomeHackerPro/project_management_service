@@ -18,7 +18,7 @@ import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 
 /**
  * Câblage du module {@code integration} : stubs documentés par défaut, implémentations réelles et
- * identité de service en mode {@code rest} (CON-008 / OQ-002).
+ * identité de service en mode {@code rest}.
  */
 class IntegrationConfigTest {
 

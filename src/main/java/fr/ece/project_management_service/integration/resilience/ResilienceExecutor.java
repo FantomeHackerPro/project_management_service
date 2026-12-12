@@ -10,7 +10,7 @@ import java.util.function.Supplier;
 
 /**
  * Applique la politique de résilience des appels sortants : <strong>retry</strong> (tentatives
- * successives) enveloppant un <strong>circuit breaker</strong> (BP-040 / PMS-NFR-006).
+ * successives) enveloppant un <strong>circuit breaker</strong>.
  *
  * <p>Les délais (timeouts) sont portés par la fabrique de requêtes HTTP sous-jacente. Combiné au «
  * fail closed » des clients, l'ouverture du circuit (ou le dépassement de délai) conduit au refus

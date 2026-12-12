@@ -8,11 +8,11 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Machine à états des transitions d'exécution (PMS-EXEC-001).
+ * Machine à états des transitions d'exécution.
  *
  * <p>Seules les transitions listées sont autorisées ; toute transition invalide lève une violation
- * de règle métier (422). Les valeurs de {@link ExecutionStatus} sont <strong> provisoires</strong>
- * (OQ-005) : le tableau ci-dessous est le point unique à réviser lors de l'arbitrage des statuts.
+ * de règle métier (422). Les valeurs de {@link ExecutionStatus} sont <strong>provisoires</strong> :
+ * le tableau ci-dessous est le point unique à réviser lors de l'arbitrage des statuts.
  *
  * <p>Une activité sans mise à jour préalable ({@code from == null}) peut être initialisée dans un
  * état non terminal ({@code TODO}, {@code IN_PROGRESS} ou {@code BLOCKED}) ; {@code DONE} ne peut
@@ -52,7 +52,7 @@ public final class ExecutionStatusTransitions {
     return ALLOWED.getOrDefault(from, EnumSet.noneOf(ExecutionStatus.class)).contains(to);
   }
 
-  /** Exige une transition valide, sinon 422 (PMS-EXEC-001). */
+  /** Exige une transition valide, sinon 422. */
   public static void requireTransition(ExecutionStatus from, ExecutionStatus to) {
     if (!isAllowed(from, to)) {
       String origin = from == null ? "AUCUN" : from.name();

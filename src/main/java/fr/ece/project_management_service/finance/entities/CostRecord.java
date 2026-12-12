@@ -14,11 +14,11 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * Coût planifié ou réalisé rattaché à un projet (PMS-FIN-002/003, DB_MODEL.md §3.19).
+ * Coût planifié ou réalisé rattaché à un projet.
  *
  * <p>Le coût peut référencer une activité (WBS) et/ou une ressource (facultatif) ; il est agrégé au
  * niveau projet. Le drapeau {@code planned} distingue les montants <strong>planifiés</strong> des
- * montants <strong>réalisés</strong> (historisation par enregistrement — PMS-FIN-002).
+ * montants <strong>réalisés</strong> (historisation par enregistrement).
  */
 @Getter
 @Setter

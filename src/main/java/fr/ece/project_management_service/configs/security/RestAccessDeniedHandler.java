@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 import tools.jackson.databind.ObjectMapper;
 
 /**
- * Gestionnaire 403 JSON (SEC-007 / Sécu §9).
+ * Gestionnaire 403 JSON.
  *
  * <p>Renvoie une erreur uniforme lorsqu'un utilisateur authentifié n'a pas les droits requis.
  */

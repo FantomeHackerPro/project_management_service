@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
-/** Progression parente pondérée par la durée (OQ-009, PMS-EXEC-003). */
+/** Calcul de la progression d'un parent par pondération des durées de ses enfants. */
 class DurationWeightedProgressStrategyTest {
 
   private final DurationWeightedProgressStrategy strategy = new DurationWeightedProgressStrategy();

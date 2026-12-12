@@ -5,7 +5,7 @@ import java.time.Instant;
 import java.util.Map;
 import java.util.UUID;
 
-/** Représentation exposée d'une entrée d'audit (jamais l'entité JPA — BP-003). */
+/** Représentation exposée d'une entrée d'audit (jamais l'entité JPA). */
 public record AuditRecordResponse(
     UUID id,
     String actorUserId,

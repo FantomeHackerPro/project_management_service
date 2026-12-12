@@ -4,11 +4,11 @@ import fr.ece.project_management_service.audit.dtos.response.AuditRecordResponse
 import fr.ece.project_management_service.configs.web.PageResponse;
 import java.util.UUID;
 
-/** Contrat de consultation de la piste d'audit (PMS §11). */
+/** Contrat de consultation de la piste d'audit. */
 public interface AuditService {
 
   /**
-   * Liste la piste d'audit d'un projet, dans le périmètre de l'acteur courant (PMS-REP-005).
+   * Liste la piste d'audit d'un projet, dans le périmètre de l'acteur courant.
    *
    * <p>L'accès au projet est vérifié en amont via {@link AuditScopeVerifier} : un acteur hors
    * périmètre reçoit un refus (403), un projet inconnu un 404 (anti-IDOR).

@@ -11,8 +11,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 /**
  * Accès aux éléments WBS (module {@code wbs}).
  *
- * <p>Toutes les lectures excluent les éléments supprimés logiquement ({@code deleted_at}, BP-027)
- * et sont bornées au projet : un élément d'un autre projet n'est jamais exposé (SEC-016/017).
+ * <p>Toutes les lectures excluent les éléments supprimés logiquement ({@code deleted_at}) et sont
+ * bornées au projet : un élément d'un autre projet n'est jamais exposé.
  */
 public interface WorkItemRepository extends JpaRepository<WorkItem, UUID> {
 

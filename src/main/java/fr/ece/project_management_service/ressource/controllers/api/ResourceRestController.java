@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/** API REST des ressources de projet — PMS-RES-001. */
+/** API REST des ressources de projet. */
 @RestController
 @RequestMapping(
     path = "/api/v1/projects/{projectId}/resources",

@@ -4,7 +4,7 @@ import fr.ece.project_management_service.finance.dtos.response.CostRecordRespons
 import fr.ece.project_management_service.finance.entities.CostRecord;
 import org.mapstruct.Mapper;
 
-/** Mapper entité → DTO d'un coût (ARC-014). */
+/** Mapper entité → DTO d'un coût. */
 @Mapper(componentModel = "spring")
 public interface CostRecordMapper {
 

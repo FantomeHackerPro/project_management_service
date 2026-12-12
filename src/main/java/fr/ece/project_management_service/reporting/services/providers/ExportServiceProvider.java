@@ -20,12 +20,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Implémentation du contrat {@link ExportService} (PMS-REP-004/005).
+ * Implémentation du contrat {@link ExportService}.
  *
  * <p>La constitution du jeu de données est indépendante du format : la sérialisation est déléguée à
- * l'{@link Exporter} correspondant (CSV/JSON par défaut — OQ-010). Le <strong>partage
- * externe</strong> est désactivé par défaut : toute demande de partage tant que le drapeau est
- * inactif est refusée (PMS-REP-005).
+ * l'{@link Exporter} correspondant (CSV/JSON par défaut). Le <strong>partage externe</strong> est
+ * désactivé par défaut : toute demande de partage tant que le drapeau est inactif est refusée.
  */
 @Service
 @Transactional(readOnly = true)
@@ -77,8 +76,7 @@ public class ExportServiceProvider implements ExportService {
       throw new BusinessRuleViolationException("Format d'export non pris en charge : " + resolved);
     }
     if (share && !properties.isExternalSharingEnabled()) {
-      throw new BusinessRuleViolationException(
-          "Le partage externe des rapports est désactivé (OQ-010).");
+      throw new BusinessRuleViolationException("Le partage externe des rapports est désactivé.");
     }
 
     ScheduleViewResponse view = scheduleViewService.scheduleView(projectId, null, null);
